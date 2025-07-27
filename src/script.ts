@@ -1,10 +1,17 @@
-import { getSpaces } from "./api.ts";
+import { getPages, getSpaces } from "./api.ts";
 import { isAxiosError } from "axios";
 import { prettifyError, ZodError } from "zod";
+import { DocNodeSchema } from "@jonas-lundahl/adf-builder";
 
 try {
-  const response = await getSpaces();
-  console.log(response);
+  console.log(await getSpaces());
+  console.log(await getPages());
+
+  const page = await getPages("33208");
+  const doc = DocNodeSchema.parse(
+    JSON.parse(page?.body?.atlas_doc_format?.value),
+  );
+  console.log(JSON.stringify(doc, null, 2));
 } catch (e) {
   if (isAxiosError(e)) {
     console.error(`Axios failed with status ${e.response?.status}\n`);
@@ -15,7 +22,7 @@ try {
   } else if (e instanceof ZodError) {
     console.error(prettifyError(e));
   } else {
-    console.error(JSON.stringify(e));
+    console.error(e);
   }
 }
 
