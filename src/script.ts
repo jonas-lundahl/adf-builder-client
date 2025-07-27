@@ -1,9 +1,10 @@
 import { getSpaces } from "./api.ts";
 import { isAxiosError } from "axios";
+import { prettifyError, ZodError } from "zod";
 
 try {
   const response = await getSpaces();
-  console.log(JSON.stringify(response.data, null, 2));
+  console.log(response);
 } catch (e) {
   if (isAxiosError(e)) {
     console.error(`Axios failed with status ${e.response?.status}\n`);
@@ -11,6 +12,8 @@ try {
     console.error(truncateHeaders(e.request._header));
     console.error("==== Response ====\n");
     console.error(JSON.stringify(e.response?.data, null, 2));
+  } else if (e instanceof ZodError) {
+    console.error(prettifyError(e));
   } else {
     console.error(JSON.stringify(e));
   }
