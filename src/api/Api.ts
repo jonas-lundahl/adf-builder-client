@@ -2240,7 +2240,7 @@ export class HttpClient<SecurityDataType = unknown> {
  *
  * This document describes Confluence's v2 APIs. This is intended to be an iteration on the existing Confluence Cloud REST API with improvements in both endpoint definitions and performance.
  */
-export class Api<
+export class ConfluenceAPI<
   SecurityDataType extends unknown,
 > extends HttpClient<SecurityDataType> {
   adminKey = {

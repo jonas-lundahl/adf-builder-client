@@ -10,6 +10,7 @@ const api = await generateApi({
   output: path.resolve(__dirname, "./src/api"),
   generateResponses: true,
   generateUnionEnums: true,
+  apiClassName: "ConfluenceAPI",
 });
 
 console.log(api.configuration.config);
