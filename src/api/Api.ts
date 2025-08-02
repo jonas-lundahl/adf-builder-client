@@ -10,9 +10,9 @@
  * ---------------------------------------------------------------
  */
 
-export type ClassificationLevelStatus = "DRAFT" | "PUBLISHED" | "ARCHIVED";
+export type APIClassificationLevelStatus = "DRAFT" | "PUBLISHED" | "ARCHIVED";
 
-export type ClassificationLevelColor =
+export type APIClassificationLevelColor =
   | "RED"
   | "RED_BOLD"
   | "ORANGE"
@@ -26,20 +26,26 @@ export type ClassificationLevelColor =
   | "LIME";
 
 /** Inline comment resolution status */
-export type InlineCommentResolutionStatus =
+export type APIInlineCommentResolutionStatus =
   | "open"
   | "reopened"
   | "resolved"
   | "dangling";
 
 /** The sort fields for versions. The default sort direction is ascending. To sort in descending order, append a `-` character before the sort field. For example, `fieldName` or `-fieldName`. */
-export type VersionSortOrder = "modified-date" | "-modified-date";
+export type APIVersionSortOrder = "modified-date" | "-modified-date";
 
 /** The sort fields for spaces. The default sort direction is ascending. To sort in descending order, append a `-` character before the sort field. For example, `fieldName` or `-fieldName`. */
-export type SpaceSortOrder = "id" | "-id" | "key" | "-key" | "name" | "-name";
+export type APISpaceSortOrder =
+  | "id"
+  | "-id"
+  | "key"
+  | "-key"
+  | "name"
+  | "-name";
 
 /** The sort fields for pages. The default sort direction is ascending. To sort in descending order, append a `-` character before the sort field. For example, `fieldName` or `-fieldName`. */
-export type PageSortOrder =
+export type APIPageSortOrder =
   | "id"
   | "-id"
   | "created-date"
@@ -50,7 +56,7 @@ export type PageSortOrder =
   | "-title";
 
 /** The sort fields for custom content. The default sort direction is ascending. To sort in descending order, append a `-` character before the sort field. For example, `fieldName` or `-fieldName`. */
-export type CustomContentSortOrder =
+export type APICustomContentSortOrder =
   | "id"
   | "-id"
   | "created-date"
@@ -61,7 +67,7 @@ export type CustomContentSortOrder =
   | "-title";
 
 /** The sort fields for child custom content. The default sort direction is ascending by id. To sort in descending order, append a `-` character before the sort field. For example, `fieldName` or `-fieldName`. */
-export type ChildCustomContentSortOrder =
+export type APIChildCustomContentSortOrder =
   | "created-date"
   | "-created-date"
   | "id"
@@ -70,7 +76,7 @@ export type ChildCustomContentSortOrder =
   | "-modified-date";
 
 /** The sort fields for child pages. The default sort direction is ascending by child-position. To sort in descending order, append a `-` character before the sort field. For example, `fieldName` or `-fieldName`. */
-export type ChildPageSortOrder =
+export type APIChildPageSortOrder =
   | "created-date"
   | "-created-date"
   | "id"
@@ -81,7 +87,7 @@ export type ChildPageSortOrder =
   | "-modified-date";
 
 /** The sort fields for labels. The default sort direction is ascending. To sort in descending order, append a `-` character before the sort field. For example, `fieldName` or `-fieldName`. */
-export type LabelSortOrder =
+export type APILabelSortOrder =
   | "created-date"
   | "-created-date"
   | "id"
@@ -90,7 +96,7 @@ export type LabelSortOrder =
   | "-name";
 
 /** The sort fields for hierarchical content types. The default sort direction is ascending. To sort in descending order, append a `-` character before the sort field. For example, `fieldName` or `-fieldName`. */
-export type ContentSortOrder =
+export type APIContentSortOrder =
   | "created-date"
   | "-created-date"
   | "id"
@@ -103,17 +109,17 @@ export type ContentSortOrder =
   | "-title";
 
 /** The sort fields for content properties. The default sort direction is ascending. To sort in descending order, append a `-` character before the sort field. For example, `fieldName` or `-fieldName`. */
-export type ContentPropertySortOrder = "key" | "-key";
+export type APIContentPropertySortOrder = "key" | "-key";
 
 /** The sort fields for comments. The default sort direction is ascending. To sort in descending order, append a `-` character before the sort field. For example, `fieldName` or `-fieldName`. */
-export type CommentSortOrder =
+export type APICommentSortOrder =
   | "created-date"
   | "-created-date"
   | "modified-date"
   | "-modified-date";
 
 /** The sort fields for blog posts. The default sort direction is ascending. To sort in descending order, append a `-` character before the sort field. For example, `fieldName` or `-fieldName`. */
-export type BlogPostSortOrder =
+export type APIBlogPostSortOrder =
   | "id"
   | "-id"
   | "created-date"
@@ -122,36 +128,36 @@ export type BlogPostSortOrder =
   | "-modified-date";
 
 /** The sort fields for attachments. The default sort direction is ascending. To sort in descending order, append a `-` character before the sort field. For example, `fieldName` or `-fieldName`. */
-export type AttachmentSortOrder =
+export type APIAttachmentSortOrder =
   | "created-date"
   | "-created-date"
   | "modified-date"
   | "-modified-date";
 
 /** The account status of the user. */
-export type AccountStatus = "active" | "inactive" | "closed" | "unknown";
+export type APIAccountStatus = "active" | "inactive" | "closed" | "unknown";
 
 /** The account type of the user. */
-export type AccountType = "atlassian" | "app" | "customer" | "unknown";
+export type APIAccountType = "atlassian" | "app" | "customer" | "unknown";
 
 /** The status of the space. */
-export type SpaceStatus = "current" | "archived";
+export type APISpaceStatus = "current" | "archived";
 
 /** The type of space. */
-export type SpaceType =
+export type APISpaceType =
   | "global"
   | "collaboration"
   | "knowledge_base"
   | "personal";
 
 /** The role type. */
-export type RoleType = "SYSTEM" | "CUSTOM";
+export type APIRoleType = "SYSTEM" | "CUSTOM";
 
 /** The principal type. */
-export type PrincipalType = "USER" | "GROUP" | "ACCESS_CLASS";
+export type APIPrincipalType = "USER" | "GROUP" | "ACCESS_CLASS";
 
 /** The type of ancestor. */
-export type AncestorType =
+export type APIAncestorType =
   | "page"
   | "whiteboard"
   | "database"
@@ -159,7 +165,7 @@ export type AncestorType =
   | "folder";
 
 /** Content type of the parent, or null if there is no parent. */
-export type ParentContentType =
+export type APIParentContentType =
   | "page"
   | "whiteboard"
   | "database"
@@ -167,10 +173,10 @@ export type ParentContentType =
   | "folder";
 
 /** The status of the content. */
-export type OnlyArchivedAndCurrentContentStatus = "current" | "archived";
+export type APIOnlyArchivedAndCurrentContentStatus = "current" | "archived";
 
 /** The status of the content. */
-export type BlogPostContentStatus =
+export type APIBlogPostContentStatus =
   | "current"
   | "draft"
   | "historical"
@@ -179,7 +185,7 @@ export type BlogPostContentStatus =
   | "any";
 
 /** The status of the content. */
-export type ContentStatus =
+export type APIContentStatus =
   | "current"
   | "draft"
   | "archived"
@@ -189,10 +195,10 @@ export type ContentStatus =
   | "any";
 
 /** The formats a space description can be represented as. A subset of BodyRepresentation. */
-export type SpaceDescriptionBodyRepresentation = "plain" | "view";
+export type APISpaceDescriptionBodyRepresentation = "plain" | "view";
 
 /** The formats a custom content body can be represented as. A subset of BodyRepresentation. */
-export type CustomContentBodyRepresentationSingle =
+export type APICustomContentBodyRepresentationSingle =
   | "raw"
   | "storage"
   | "atlas_doc_format"
@@ -201,13 +207,13 @@ export type CustomContentBodyRepresentationSingle =
   | "anonymous_export_view";
 
 /** The formats a custom content body can be represented as. A subset of BodyRepresentation. */
-export type CustomContentBodyRepresentation =
+export type APICustomContentBodyRepresentation =
   | "raw"
   | "storage"
   | "atlas_doc_format";
 
 /** The primary formats a body can be represented as. A subset of BodyRepresentation. These formats are the only allowed formats in certain use cases. */
-export type PrimaryBodyRepresentationSingle =
+export type APIPrimaryBodyRepresentationSingle =
   | "storage"
   | "atlas_doc_format"
   | "view"
@@ -217,9 +223,9 @@ export type PrimaryBodyRepresentationSingle =
   | "editor";
 
 /** The primary formats a body can be represented as. A subset of BodyRepresentation. These formats are the only allowed formats in certain use cases. */
-export type PrimaryBodyRepresentation = "storage" | "atlas_doc_format";
+export type APIPrimaryBodyRepresentation = "storage" | "atlas_doc_format";
 
-export interface AdminKeyResponse {
+export interface APIAdminKeyResponse {
   /** User identifier. */
   accountId?: string;
   /**
@@ -229,11 +235,11 @@ export interface AdminKeyResponse {
   expirationTime?: string;
 }
 
-export interface AttachmentSingle {
+export interface APIAttachmentSingle {
   /** ID of the attachment. */
   id?: string;
   /** The status of the content. */
-  status?: ContentStatus;
+  status?: APIContentStatus;
   /** Title of the comment. */
   title?: string;
   /**
@@ -276,35 +282,35 @@ export interface AttachmentSingle {
   webuiLink?: string;
   /** Download link of the attachment. */
   downloadLink?: string;
-  version?: Version;
+  version?: APIVersion;
   labels?: {
-    results?: Label[];
-    meta?: OptionalFieldMeta;
-    _links?: OptionalFieldLinks;
+    results?: APILabel[];
+    meta?: APIOptionalFieldMeta;
+    _links?: APIOptionalFieldLinks;
   };
   properties?: {
-    results?: ContentProperty[];
-    meta?: OptionalFieldMeta;
-    _links?: OptionalFieldLinks;
+    results?: APIContentProperty[];
+    meta?: APIOptionalFieldMeta;
+    _links?: APIOptionalFieldLinks;
   };
   operations?: {
-    results?: Operation[];
-    meta?: OptionalFieldMeta;
-    _links?: OptionalFieldLinks;
+    results?: APIOperation[];
+    meta?: APIOptionalFieldMeta;
+    _links?: APIOptionalFieldLinks;
   };
   versions?: {
-    results?: Version[];
-    meta?: OptionalFieldMeta;
-    _links?: OptionalFieldLinks;
+    results?: APIVersion[];
+    meta?: APIOptionalFieldMeta;
+    _links?: APIOptionalFieldLinks;
   };
-  _links?: AttachmentLinks;
+  _links?: APIAttachmentLinks;
 }
 
-export interface AttachmentBulk {
+export interface APIAttachmentBulk {
   /** ID of the attachment. */
   id?: string;
   /** The status of the content. */
-  status?: ContentStatus;
+  status?: APIContentStatus;
   /** Title of the comment. */
   title?: string;
   /**
@@ -347,15 +353,15 @@ export interface AttachmentBulk {
   webuiLink?: string;
   /** Download link of the attachment. */
   downloadLink?: string;
-  version?: Version;
-  _links?: AttachmentLinks;
+  version?: APIVersion;
+  _links?: APIAttachmentLinks;
 }
 
-export interface BlogPostSingle {
+export interface APIBlogPostSingle {
   /** ID of the blog post. */
   id?: string;
   /** The status of the content. */
-  status?: BlogPostContentStatus;
+  status?: APIBlogPostContentStatus;
   /** Title of the blog post. */
   title?: string;
   /** ID of the space the blog post is in. */
@@ -367,44 +373,44 @@ export interface BlogPostSingle {
    * @format date-time
    */
   createdAt?: string;
-  version?: Version;
+  version?: APIVersion;
   /** Contains fields for each representation type requested. */
-  body?: BodySingle;
+  body?: APIBodySingle;
   labels?: {
-    results?: Label[];
-    meta?: OptionalFieldMeta;
-    _links?: OptionalFieldLinks;
+    results?: APILabel[];
+    meta?: APIOptionalFieldMeta;
+    _links?: APIOptionalFieldLinks;
   };
   properties?: {
-    results?: ContentProperty[];
-    meta?: OptionalFieldMeta;
-    _links?: OptionalFieldLinks;
+    results?: APIContentProperty[];
+    meta?: APIOptionalFieldMeta;
+    _links?: APIOptionalFieldLinks;
   };
   operations?: {
-    results?: Operation[];
-    meta?: OptionalFieldMeta;
-    _links?: OptionalFieldLinks;
+    results?: APIOperation[];
+    meta?: APIOptionalFieldMeta;
+    _links?: APIOptionalFieldLinks;
   };
   likes?: {
-    results?: Like[];
-    meta?: OptionalFieldMeta;
-    _links?: OptionalFieldLinks;
+    results?: APILike[];
+    meta?: APIOptionalFieldMeta;
+    _links?: APIOptionalFieldLinks;
   };
   versions?: {
-    results?: Version[];
-    meta?: OptionalFieldMeta;
-    _links?: OptionalFieldLinks;
+    results?: APIVersion[];
+    meta?: APIOptionalFieldMeta;
+    _links?: APIOptionalFieldLinks;
   };
   /** Whether the blog post has been favorited by the current user. */
   isFavoritedByCurrentUser?: boolean;
-  _links?: AbstractPageLinks;
+  _links?: APIAbstractPageLinks;
 }
 
-export interface BlogPostBulk {
+export interface APIBlogPostBulk {
   /** ID of the blog post. */
   id?: string;
   /** The status of the content. */
-  status?: BlogPostContentStatus;
+  status?: APIBlogPostContentStatus;
   /** Title of the blog post. */
   title?: string;
   /** ID of the space the blog post is in. */
@@ -416,39 +422,39 @@ export interface BlogPostBulk {
    * @format date-time
    */
   createdAt?: string;
-  version?: Version;
+  version?: APIVersion;
   /** Contains fields for each representation type requested. */
-  body?: BodyBulk;
-  _links?: AbstractPageLinks;
+  body?: APIBodyBulk;
+  _links?: APIAbstractPageLinks;
 }
 
 /** Contains fields for each representation type requested. */
-export interface TaskBodySingle {
-  storage?: BodyType;
-  atlas_doc_format?: BodyType;
+export interface APITaskBodySingle {
+  storage?: APIBodyType;
+  atlas_doc_format?: APIBodyType;
 }
 
 /** Contains fields for each representation type requested. */
-export interface BodySingle {
-  storage?: BodyType;
-  atlas_doc_format?: BodyType;
-  view?: BodyType;
+export interface APIBodySingle {
+  storage?: APIBodyType;
+  atlas_doc_format?: APIBodyType;
+  view?: APIBodyType;
 }
 
 /** Contains fields for each representation type requested. */
-export interface BodyBulk {
-  storage?: BodyType;
-  atlas_doc_format?: BodyType;
+export interface APIBodyBulk {
+  storage?: APIBodyType;
+  atlas_doc_format?: APIBodyType;
 }
 
-export interface BodyType {
+export interface APIBodyType {
   /** Type of content representation used for the value field. */
   representation?: string;
   /** Body of the content, in the format found in the representation field. */
   value?: string;
 }
 
-export interface ContentIdToContentTypeResponse {
+export interface APIContentIdToContentTypeResponse {
   /**
    * JSON object containing all requested content ids as keys and their associated content types as the values.
    * Duplicate content ids in the request will be returned under a single key in the response. For built-in content
@@ -465,24 +471,24 @@ export interface ContentIdToContentTypeResponse {
   >;
 }
 
-export interface ContentProperty {
+export interface APIContentProperty {
   /** ID of the property */
   id?: string;
   /** Key of the property */
   key?: string;
   /** Value of the property. Must be a valid JSON value. */
   value?: any;
-  version?: Version;
+  version?: APIVersion;
 }
 
-export interface ContentPropertyCreateRequest {
+export interface APIContentPropertyCreateRequest {
   /** Key of the content property */
   key?: string;
   /** Value of the content property. */
   value?: any;
 }
 
-export interface ContentPropertyUpdateRequest {
+export interface APIContentPropertyUpdateRequest {
   /** Key of the content property */
   key?: string;
   /** Value of the content property. */
@@ -499,13 +505,13 @@ export interface ContentPropertyUpdateRequest {
   };
 }
 
-export interface CustomContentSingle {
+export interface APICustomContentSingle {
   /** ID of the custom content. */
   id?: string;
   /** The type of custom content. */
   type?: string;
   /** The status of the content. */
-  status?: ContentStatus;
+  status?: APIContentStatus;
   /** Title of the custom content. */
   title?: string;
   /**
@@ -539,39 +545,39 @@ export interface CustomContentSingle {
    * @format date-time
    */
   createdAt?: string;
-  version?: Version;
+  version?: APIVersion;
   labels?: {
-    results?: Label[];
-    meta?: OptionalFieldMeta;
-    _links?: OptionalFieldLinks;
+    results?: APILabel[];
+    meta?: APIOptionalFieldMeta;
+    _links?: APIOptionalFieldLinks;
   };
   properties?: {
-    results?: ContentProperty[];
-    meta?: OptionalFieldMeta;
-    _links?: OptionalFieldLinks;
+    results?: APIContentProperty[];
+    meta?: APIOptionalFieldMeta;
+    _links?: APIOptionalFieldLinks;
   };
   operations?: {
-    results?: Operation[];
-    meta?: OptionalFieldMeta;
-    _links?: OptionalFieldLinks;
+    results?: APIOperation[];
+    meta?: APIOptionalFieldMeta;
+    _links?: APIOptionalFieldLinks;
   };
   versions?: {
-    results?: Version[];
-    meta?: OptionalFieldMeta;
-    _links?: OptionalFieldLinks;
+    results?: APIVersion[];
+    meta?: APIOptionalFieldMeta;
+    _links?: APIOptionalFieldLinks;
   };
   /** Contains fields for each representation type requested. */
-  body?: CustomContentBodySingle;
-  _links?: CustomContentLinks;
+  body?: APICustomContentBodySingle;
+  _links?: APICustomContentLinks;
 }
 
-export interface CustomContentBulk {
+export interface APICustomContentBulk {
   /** ID of the custom content. */
   id?: string;
   /** The type of custom content. */
   type?: string;
   /** The status of the content. */
-  status?: ContentStatus;
+  status?: APIContentStatus;
   /** Title of the custom content. */
   title?: string;
   /**
@@ -605,28 +611,28 @@ export interface CustomContentBulk {
    * @format date-time
    */
   createdAt?: string;
-  version?: Version;
+  version?: APIVersion;
   /** Contains fields for each representation type requested. */
-  body?: CustomContentBodyBulk;
-  _links?: CustomContentLinks;
+  body?: APICustomContentBodyBulk;
+  _links?: APICustomContentLinks;
 }
 
 /** Contains fields for each representation type requested. */
-export interface CustomContentBodySingle {
-  raw?: BodyType;
-  storage?: BodyType;
-  atlas_doc_format?: BodyType;
-  view?: BodyType;
+export interface APICustomContentBodySingle {
+  raw?: APIBodyType;
+  storage?: APIBodyType;
+  atlas_doc_format?: APIBodyType;
+  view?: APIBodyType;
 }
 
 /** Contains fields for each representation type requested. */
-export interface CustomContentBodyBulk {
-  raw?: BodyType;
-  storage?: BodyType;
-  atlas_doc_format?: BodyType;
+export interface APICustomContentBodyBulk {
+  raw?: APIBodyType;
+  storage?: APIBodyType;
+  atlas_doc_format?: APIBodyType;
 }
 
-export interface DetailedVersion {
+export interface APIDetailedVersion {
   /**
    * The current version number.
    * @format int32
@@ -659,7 +665,7 @@ export interface DetailedVersion {
   nextVersion?: number;
 }
 
-export interface Label {
+export interface APILabel {
   /** ID of the label. */
   id?: string;
   /** Name of the label. */
@@ -668,12 +674,12 @@ export interface Label {
   prefix?: string;
 }
 
-export interface Like {
+export interface APILike {
   /** Account ID. */
   accountId?: string;
 }
 
-export interface Operation {
+export interface APIOperation {
   /** The type of operation. */
   operation?: string;
   /** The type of entity the operation type targets. */
@@ -681,15 +687,15 @@ export interface Operation {
 }
 
 /** The list of operations permitted on entity. */
-export interface PermittedOperationsResponse {
-  operations?: Operation[];
+export interface APIPermittedOperationsResponse {
+  operations?: APIOperation[];
 }
 
-export interface PageSingle {
+export interface APIPageSingle {
   /** ID of the page. */
   id?: string;
   /** The status of the content. */
-  status?: ContentStatus;
+  status?: APIContentStatus;
   /** Title of the page. */
   title?: string;
   /** ID of the space the page is in. */
@@ -697,7 +703,7 @@ export interface PageSingle {
   /** ID of the parent page, or null if there is no parent page. */
   parentId?: string;
   /** Content type of the parent, or null if there is no parent. */
-  parentType?: ParentContentType;
+  parentType?: APIParentContentType;
   /**
    * Position of child page within the given parent page tree.
    * @format int32
@@ -714,44 +720,44 @@ export interface PageSingle {
    * @format date-time
    */
   createdAt?: string;
-  version?: Version;
+  version?: APIVersion;
   /** Contains fields for each representation type requested. */
-  body?: BodySingle;
+  body?: APIBodySingle;
   labels?: {
-    results?: Label[];
-    meta?: OptionalFieldMeta;
-    _links?: OptionalFieldLinks;
+    results?: APILabel[];
+    meta?: APIOptionalFieldMeta;
+    _links?: APIOptionalFieldLinks;
   };
   properties?: {
-    results?: ContentProperty[];
-    meta?: OptionalFieldMeta;
-    _links?: OptionalFieldLinks;
+    results?: APIContentProperty[];
+    meta?: APIOptionalFieldMeta;
+    _links?: APIOptionalFieldLinks;
   };
   operations?: {
-    results?: Operation[];
-    meta?: OptionalFieldMeta;
-    _links?: OptionalFieldLinks;
+    results?: APIOperation[];
+    meta?: APIOptionalFieldMeta;
+    _links?: APIOptionalFieldLinks;
   };
   likes?: {
-    results?: Like[];
-    meta?: OptionalFieldMeta;
-    _links?: OptionalFieldLinks;
+    results?: APILike[];
+    meta?: APIOptionalFieldMeta;
+    _links?: APIOptionalFieldLinks;
   };
   versions?: {
-    results?: Version[];
-    meta?: OptionalFieldMeta;
-    _links?: OptionalFieldLinks;
+    results?: APIVersion[];
+    meta?: APIOptionalFieldMeta;
+    _links?: APIOptionalFieldLinks;
   };
   /** Whether the page has been favorited by the current user. */
   isFavoritedByCurrentUser?: boolean;
-  _links?: AbstractPageLinks;
+  _links?: APIAbstractPageLinks;
 }
 
-export interface PageBulk {
+export interface APIPageBulk {
   /** ID of the page. */
   id?: string;
   /** The status of the content. */
-  status?: ContentStatus;
+  status?: APIContentStatus;
   /** Title of the page. */
   title?: string;
   /** ID of the space the page is in. */
@@ -759,7 +765,7 @@ export interface PageBulk {
   /** ID of the parent page, or null if there is no parent page. */
   parentId?: string;
   /** Content type of the parent, or null if there is no parent. */
-  parentType?: ParentContentType;
+  parentType?: APIParentContentType;
   /**
    * Position of child page within the given parent page tree.
    * @format int32
@@ -778,13 +784,13 @@ export interface PageBulk {
    * @format date-time
    */
   createdAt?: string;
-  version?: Version;
+  version?: APIVersion;
   /** Contains fields for each representation type requested. */
-  body?: BodyBulk;
-  _links?: AbstractPageLinks;
+  body?: APIBodyBulk;
+  _links?: APIAbstractPageLinks;
 }
 
-export interface PageBodyWrite {
+export interface APIPageBodyWrite {
   /** Type of content representation used for the value field. */
   representation?: "storage" | "atlas_doc_format" | "wiki";
   /** Body of the page, in the format found in the representation field. */
@@ -795,13 +801,13 @@ export interface PageBodyWrite {
  * Body of the page. Only one body format should be specified as the property
  * for this object, e.g. `storage`.
  */
-export interface PageNestedBodyWrite {
-  storage?: PageBodyWrite;
-  atlas_doc_format?: PageBodyWrite;
-  wiki?: PageBodyWrite;
+export interface APIPageNestedBodyWrite {
+  storage?: APIPageBodyWrite;
+  atlas_doc_format?: APIPageBodyWrite;
+  wiki?: APIPageBodyWrite;
 }
 
-export interface BlogPostBodyWrite {
+export interface APIBlogPostBodyWrite {
   /** Type of content representation used for the value field. */
   representation?: "storage" | "atlas_doc_format" | "wiki";
   /** Body of the blog post, in the format found in the representation field. */
@@ -812,13 +818,13 @@ export interface BlogPostBodyWrite {
  * Body of the blog post. Only one body format should be specified as the property
  * for this object, e.g. `storage`.
  */
-export interface BlogPostNestedBodyWrite {
-  storage?: BlogPostBodyWrite;
-  atlas_doc_format?: BlogPostBodyWrite;
-  wiki?: BlogPostBodyWrite;
+export interface APIBlogPostNestedBodyWrite {
+  storage?: APIBlogPostBodyWrite;
+  atlas_doc_format?: APIBlogPostBodyWrite;
+  wiki?: APIBlogPostBodyWrite;
 }
 
-export interface CommentBodyWrite {
+export interface APICommentBodyWrite {
   /** Type of content representation used for the value field. */
   representation?: "storage" | "atlas_doc_format" | "wiki";
   /** Body of the comment, in the format found in the representation field. */
@@ -829,13 +835,13 @@ export interface CommentBodyWrite {
  * Body of the comment. Only one body format should be specified as the property
  * for this object, e.g. `storage`.
  */
-export interface CommentNestedBodyWrite {
-  storage?: CommentBodyWrite;
-  atlas_doc_format?: CommentBodyWrite;
-  wiki?: CommentBodyWrite;
+export interface APICommentNestedBodyWrite {
+  storage?: APICommentBodyWrite;
+  atlas_doc_format?: APICommentBodyWrite;
+  wiki?: APICommentBodyWrite;
 }
 
-export interface CustomContentBodyWrite {
+export interface APICustomContentBodyWrite {
   /** Type of content representation used for the value field. */
   representation?: "storage" | "atlas_doc_format" | "raw";
   /** Body of the custom content, in the format found in the representation field. */
@@ -846,17 +852,17 @@ export interface CustomContentBodyWrite {
  * Body of the custom content. Only one body format should be specified as the property
  * for this object, e.g. `storage`.
  */
-export interface CustomContentNestedBodyWrite {
-  storage?: CustomContentBodyWrite;
-  atlas_doc_format?: CustomContentBodyWrite;
-  raw?: CustomContentBodyWrite;
+export interface APICustomContentNestedBodyWrite {
+  storage?: APICustomContentBodyWrite;
+  atlas_doc_format?: APICustomContentBodyWrite;
+  raw?: APICustomContentBodyWrite;
 }
 
-export interface ChildPage {
+export interface APIChildPage {
   /** ID of the page. */
   id?: string;
   /** The status of the content. */
-  status?: OnlyArchivedAndCurrentContentStatus;
+  status?: APIOnlyArchivedAndCurrentContentStatus;
   /** Title of the page. */
   title?: string;
   /** ID of the space the page is in. */
@@ -868,11 +874,11 @@ export interface ChildPage {
   childPosition?: number | null;
 }
 
-export interface ChildCustomContent {
+export interface APIChildCustomContent {
   /** ID of the child custom content. */
   id?: string;
   /** The status of the content. */
-  status?: OnlyArchivedAndCurrentContentStatus;
+  status?: APIOnlyArchivedAndCurrentContentStatus;
   /** Title of the custom content. */
   title?: string;
   /** Custom content type. */
@@ -881,11 +887,11 @@ export interface ChildCustomContent {
   spaceId?: string;
 }
 
-export interface ChildrenResponse {
+export interface APIChildrenResponse {
   /** ID of the child content. */
   id?: string;
   /** The status of the content. */
-  status?: OnlyArchivedAndCurrentContentStatus;
+  status?: APIOnlyArchivedAndCurrentContentStatus;
   /** Title of the child content. */
   title?: string;
   /** Hierarchical content type (database/embed/folder/page/whiteboard). */
@@ -900,11 +906,11 @@ export interface ChildrenResponse {
   childPosition?: number | null;
 }
 
-export interface DescendantsResponse {
+export interface APIDescendantsResponse {
   /** ID of the descendant. */
   id?: string;
   /** The status of the content. */
-  status?: OnlyArchivedAndCurrentContentStatus;
+  status?: APIOnlyArchivedAndCurrentContentStatus;
   /** Title of the descendant. */
   title?: string;
   /** Hierarchical content type (database/embed/folder/page/whiteboard). */
@@ -924,19 +930,19 @@ export interface DescendantsResponse {
   childPosition?: number | null;
 }
 
-export interface WhiteboardSingle {
+export interface APIWhiteboardSingle {
   /** ID of the whiteboard. */
   id?: string;
   /** The content type of the object. */
   type?: string;
   /** The status of the content. */
-  status?: ContentStatus;
+  status?: APIContentStatus;
   /** Title of the whiteboard. */
   title?: string;
   /** ID of the parent content, or null if there is no parent content. */
   parentId?: string;
   /** Content type of the parent, or null if there is no parent. */
-  parentType?: ParentContentType;
+  parentType?: APIParentContentType;
   /**
    * Position of the whiteboard within the given parent page tree.
    * @format int32
@@ -951,23 +957,23 @@ export interface WhiteboardSingle {
    * @format date-time
    */
   createdAt?: string;
-  version?: Version;
-  _links?: WhiteboardLinks;
+  version?: APIVersion;
+  _links?: APIWhiteboardLinks;
 }
 
-export interface DatabaseSingle {
+export interface APIDatabaseSingle {
   /** ID of the database. */
   id?: string;
   /** The content type of the object. */
   type?: string;
   /** The status of the content. */
-  status?: ContentStatus;
+  status?: APIContentStatus;
   /** Title of the database. */
   title?: string;
   /** ID of the parent content, or null if there is no parent content. */
   parentId?: string;
   /** Content type of the parent, or null if there is no parent. */
-  parentType?: ParentContentType;
+  parentType?: APIParentContentType;
   /**
    * Position of the database within the given parent page tree.
    * @format int32
@@ -982,23 +988,23 @@ export interface DatabaseSingle {
    * @format date-time
    */
   createdAt?: string;
-  version?: Version;
-  _links?: DatabaseLinks;
+  version?: APIVersion;
+  _links?: APIDatabaseLinks;
 }
 
-export interface SmartLinkSingle {
+export interface APISmartLinkSingle {
   /** ID of the Smart Link in the content tree. */
   id?: string;
   /** The content type of the object. */
   type?: string;
   /** The status of the content. */
-  status?: ContentStatus;
+  status?: APIContentStatus;
   /** Title of the Smart Link in the content tree. */
   title?: string;
   /** ID of the parent content, or null if there is no parent content. */
   parentId?: string;
   /** Content type of the parent, or null if there is no parent. */
-  parentType?: ParentContentType;
+  parentType?: APIParentContentType;
   /**
    * Position of the Smart Link within the given parent page tree.
    * @format int32
@@ -1015,23 +1021,23 @@ export interface SmartLinkSingle {
   createdAt?: string;
   /** The embedded URL of the Smart Link. If the Smart Link does not have an embedded URL, this property will not be included in the response. */
   embedUrl?: string;
-  version?: Version;
-  _links?: SmartLinkLinks;
+  version?: APIVersion;
+  _links?: APISmartLinkLinks;
 }
 
-export interface FolderSingle {
+export interface APIFolderSingle {
   /** ID of the folder. */
   id?: string;
   /** The content type of the object. */
   type?: string;
   /** The status of the content. */
-  status?: ContentStatus;
+  status?: APIContentStatus;
   /** Title of the folder. */
   title?: string;
   /** ID of the parent content, or null if there is no parent content. */
   parentId?: string;
   /** Content type of the parent, or null if there is no parent. */
-  parentType?: ParentContentType;
+  parentType?: APIParentContentType;
   /**
    * Position of the folder within the given parent page tree.
    * @format int32
@@ -1046,23 +1052,23 @@ export interface FolderSingle {
    * @format date-time
    */
   createdAt?: string;
-  version?: Version;
-  _links?: FolderLinks;
+  version?: APIVersion;
+  _links?: APIFolderLinks;
 }
 
-export interface Ancestor {
+export interface APIAncestor {
   /** ID of the ancestor */
   id?: string;
   /** The type of ancestor. */
-  type?: AncestorType;
+  type?: APIAncestorType;
 }
 
-export interface Redaction {
+export interface APIRedaction {
   /** List of specific text ranges to redact within this section */
-  redactions?: RedactionPointer[];
+  redactions?: APIRedactionPointer[];
 }
 
-export interface RedactionPointer {
+export interface APIRedactionPointer {
   /**
    * JSON pointer indicating the exact location within the content structure
    * where redaction should be applied. Points to the text node containing the content to redact.
@@ -1087,17 +1093,17 @@ export interface RedactionPointer {
  * Response containing details of all redactions that were applied to the content.
  * Each redaction includes a unique ID for restoration, except that code block redactions cannot be restored.
  */
-export interface RedactionResponse {
-  body?: RedactionSectionResponse;
-  title?: RedactionSectionResponse;
+export interface APIRedactionResponse {
+  body?: APIRedactionSectionResponse;
+  title?: APIRedactionSectionResponse;
 }
 
-export interface RedactionSectionResponse {
+export interface APIRedactionSectionResponse {
   /** List of redactions that were applied to this section */
-  redactions?: RedactionPointerResponse[];
+  redactions?: APIRedactionPointerResponse[];
 }
 
-export interface RedactionPointerResponse {
+export interface APIRedactionPointerResponse {
   /** JSON pointer indicating where the redaction was applied */
   pointer?: string;
   /** Starting character index where redaction was applied */
@@ -1113,7 +1119,7 @@ export interface RedactionPointerResponse {
   redactionId?: string;
 }
 
-export interface SpaceSingle {
+export interface APISpaceSingle {
   /** ID of the space. */
   id?: string;
   /** Key of the space. */
@@ -1121,9 +1127,9 @@ export interface SpaceSingle {
   /** Name of the space. */
   name?: string;
   /** The type of space. */
-  type?: SpaceType;
+  type?: APISpaceType;
   /** The status of the space. */
-  status?: SpaceStatus;
+  status?: APISpaceStatus;
   /** The account ID of the user who created this space originally. */
   authorId?: string;
   /**
@@ -1134,33 +1140,33 @@ export interface SpaceSingle {
   /** ID of the space's homepage. */
   homepageId?: string;
   /** Contains fields for each representation type requested. */
-  description?: SpaceDescription;
+  description?: APISpaceDescription;
   /** The icon of the space */
-  icon?: SpaceIcon;
+  icon?: APISpaceIcon;
   labels?: {
-    results?: Label[];
-    meta?: OptionalFieldMeta;
-    _links?: OptionalFieldLinks;
+    results?: APILabel[];
+    meta?: APIOptionalFieldMeta;
+    _links?: APIOptionalFieldLinks;
   };
   properties?: {
-    results?: SpaceProperty[];
-    meta?: OptionalFieldMeta;
-    _links?: OptionalFieldLinks;
+    results?: APISpaceProperty[];
+    meta?: APIOptionalFieldMeta;
+    _links?: APIOptionalFieldLinks;
   };
   operations?: {
-    results?: Operation[];
-    meta?: OptionalFieldMeta;
-    _links?: OptionalFieldLinks;
+    results?: APIOperation[];
+    meta?: APIOptionalFieldMeta;
+    _links?: APIOptionalFieldLinks;
   };
   permissions?: {
-    results?: SpacePermissionAssignment[];
-    meta?: OptionalFieldMeta;
-    _links?: OptionalFieldLinks;
+    results?: APISpacePermissionAssignment[];
+    meta?: APIOptionalFieldMeta;
+    _links?: APIOptionalFieldLinks;
   };
-  _links?: SpaceLinks;
+  _links?: APISpaceLinks;
 }
 
-export interface SpaceBulk {
+export interface APISpaceBulk {
   /** ID of the space. */
   id?: string;
   /** Key of the space. */
@@ -1168,9 +1174,9 @@ export interface SpaceBulk {
   /** Name of the space. */
   name?: string;
   /** The type of space. */
-  type?: SpaceType;
+  type?: APISpaceType;
   /** The status of the space. */
-  status?: SpaceStatus;
+  status?: APISpaceStatus;
   /** The account ID of the user who created this space originally. */
   authorId?: string;
   /**
@@ -1181,20 +1187,20 @@ export interface SpaceBulk {
   /** ID of the space's homepage. */
   homepageId?: string;
   /** Contains fields for each representation type requested. */
-  description?: SpaceDescription;
+  description?: APISpaceDescription;
   /** The icon of the space */
-  icon?: SpaceIcon;
-  _links?: SpaceLinks;
+  icon?: APISpaceIcon;
+  _links?: APISpaceLinks;
 }
 
 /** Contains fields for each representation type requested. */
-export interface SpaceDescription {
-  plain?: BodyType;
-  view?: BodyType;
+export interface APISpaceDescription {
+  plain?: APIBodyType;
+  view?: APIBodyType;
 }
 
 /** The icon of the space */
-export interface SpaceIcon {
+export interface APISpaceIcon {
   /** The path (relative to base URL) at which the space's icon can be retrieved. The format should be like `/wiki/download/...` or `/wiki/aa-avatar/...` */
   path?: string;
   /**
@@ -1206,7 +1212,7 @@ export interface SpaceIcon {
   apiDownloadLink?: string;
 }
 
-export interface SpacePermission {
+export interface APISpacePermission {
   /** The identifier for the space permission. */
   id?: string;
   /** The display name for the space permission. */
@@ -1217,7 +1223,7 @@ export interface SpacePermission {
   requiredPermissionIds?: string[];
 }
 
-export interface SpacePermissionAssignment {
+export interface APISpacePermissionAssignment {
   /** ID of the space permission. */
   id?: string;
   /** The entity the space permissions corresponds to. */
@@ -1261,11 +1267,11 @@ export interface SpacePermissionAssignment {
   };
 }
 
-export interface SpaceRole {
+export interface APISpaceRole {
   /** The identifier for the space role. */
   id?: string;
   /** The role type. */
-  type?: RoleType;
+  type?: APIRoleType;
   /** The display name for the space role. */
   displayName?: string;
   /** The description for the space role’s usage. */
@@ -1274,22 +1280,22 @@ export interface SpaceRole {
   spacePermissions?: string[];
 }
 
-export interface SpaceRoleAssignment {
+export interface APISpaceRoleAssignment {
   /** The principal of the role assignment. */
-  principal?: Principal;
+  principal?: APIPrincipal;
   /** The role to which the principal is assigned. */
   roleId?: string;
 }
 
 /** The principal of the role assignment. */
-export interface Principal {
+export interface APIPrincipal {
   /** The principal type. */
-  principalType?: PrincipalType;
+  principalType?: APIPrincipalType;
   /** The principal ID. */
   principalId?: string;
 }
 
-export interface SpaceProperty {
+export interface APISpaceProperty {
   /** ID of the space property. */
   id?: string;
   /** Key of the space property. */
@@ -1321,14 +1327,14 @@ export interface SpaceProperty {
   };
 }
 
-export interface SpacePropertyCreateRequest {
+export interface APISpacePropertyCreateRequest {
   /** Key of the space property */
   key?: string;
   /** Value of the space property. */
   value?: any;
 }
 
-export interface SpacePropertyUpdateRequest {
+export interface APISpacePropertyUpdateRequest {
   /** Key of the space property */
   key?: string;
   /** Value of the space property. */
@@ -1345,7 +1351,7 @@ export interface SpacePropertyUpdateRequest {
   };
 }
 
-export interface Task {
+export interface APITask {
   /** ID of the task. */
   id?: string;
   /** Local ID of the task. This ID is local to the corresponding page or blog post. */
@@ -1359,7 +1365,7 @@ export interface Task {
   /** Status of the task. */
   status?: "complete" | "incomplete";
   /** Contains fields for each representation type requested. */
-  body?: TaskBodySingle;
+  body?: APITaskBodySingle;
   /** Account ID of the user who created this task. */
   createdBy?: string;
   /** Account ID of the user to whom this task is assigned. */
@@ -1389,12 +1395,12 @@ export interface Task {
 }
 
 /** This object represents an icon. If used as a profilePicture, this may be returned as null, depending on the user's privacy setting. */
-export type Icon = {
+export type APIIcon = {
   path: string;
   isDefault: boolean;
 } | null;
 
-export interface User {
+export interface APIUser {
   /** Display name of the user. */
   displayName?: string;
   /**
@@ -1407,20 +1413,20 @@ export interface User {
   /** Whether the user is an external collaborator. */
   isExternalCollaborator?: boolean;
   /** The account status of the user. */
-  accountStatus?: AccountStatus;
+  accountStatus?: APIAccountStatus;
   /** Account ID of the user. */
   accountId?: string;
   /** The email address of the user. Depending on the user's privacy setting, this may return an empty string. */
   email?: string;
   /** The account type of the user. */
-  accountType?: AccountType;
+  accountType?: APIAccountType;
   /** Public name of the user. */
   publicName?: string;
   /** This object represents an icon. If used as a profilePicture, this may be returned as null, depending on the user's privacy setting. */
-  profilePicture?: Icon;
+  profilePicture?: APIIcon;
 }
 
-export interface Version {
+export interface APIVersion {
   /**
    * Date and time when the version was created. In format "YYYY-MM-DDTHH:mm:ss.sssZ".
    * @format date-time
@@ -1439,7 +1445,7 @@ export interface Version {
   authorId?: string;
 }
 
-export interface AttachmentVersion {
+export interface APIAttachmentVersion {
   /**
    * Date and time when the version was created. In format "YYYY-MM-DDTHH:mm:ss.sssZ".
    * @format date-time
@@ -1456,10 +1462,10 @@ export interface AttachmentVersion {
   minorEdit?: boolean;
   /** The account ID of the user who created this version. */
   authorId?: string;
-  attachment?: VersionedEntity;
+  attachment?: APIVersionedEntity;
 }
 
-export interface BlogPostVersion {
+export interface APIBlogPostVersion {
   /**
    * Date and time when the version was created. In format "YYYY-MM-DDTHH:mm:ss.sssZ".
    * @format date-time
@@ -1476,10 +1482,10 @@ export interface BlogPostVersion {
   minorEdit?: boolean;
   /** The account ID of the user who created this version. */
   authorId?: string;
-  blogpost?: VersionedEntity;
+  blogpost?: APIVersionedEntity;
 }
 
-export interface PageVersion {
+export interface APIPageVersion {
   /**
    * Date and time when the version was created. In format "YYYY-MM-DDTHH:mm:ss.sssZ".
    * @format date-time
@@ -1496,10 +1502,10 @@ export interface PageVersion {
   minorEdit?: boolean;
   /** The account ID of the user who created this version. */
   authorId?: string;
-  page?: VersionedEntity;
+  page?: APIVersionedEntity;
 }
 
-export interface CustomContentVersion {
+export interface APICustomContentVersion {
   /**
    * Date and time when the version was created. In format "YYYY-MM-DDTHH:mm:ss.sssZ".
    * @format date-time
@@ -1516,10 +1522,10 @@ export interface CustomContentVersion {
   minorEdit?: boolean;
   /** The account ID of the user who created this version. */
   authorId?: string;
-  custom?: VersionedEntity;
+  custom?: APIVersionedEntity;
 }
 
-export interface CommentVersion {
+export interface APICommentVersion {
   /**
    * Date and time when the version was created. In format "YYYY-MM-DDTHH:mm:ss.sssZ".
    * @format date-time
@@ -1536,19 +1542,19 @@ export interface CommentVersion {
   minorEdit?: boolean;
   /** The account ID of the user who created this version. */
   authorId?: string;
-  comment?: VersionedEntity;
+  comment?: APIVersionedEntity;
 }
 
-export interface VersionedEntity {
+export interface APIVersionedEntity {
   /** Title of the entity. */
   title?: string;
   /** ID of the entity. */
   id?: string;
   /** Contains fields for each representation type requested. */
-  body?: BodyBulk;
+  body?: APIBodyBulk;
 }
 
-export interface InlineCommentProperties {
+export interface APIInlineCommentProperties {
   /** Property value used to reference the highlighted element in DOM. */
   inlineMarkerRef?: string;
   /** Text that is highlighted. */
@@ -1565,140 +1571,140 @@ export interface InlineCommentProperties {
   "inline-original-selection"?: string;
 }
 
-export interface PageCommentModel {
+export interface APIPageCommentModel {
   /** ID of the comment. */
   id?: string;
   /** The status of the content. */
-  status?: ContentStatus;
+  status?: APIContentStatus;
   /** Title of the comment. */
   title?: string;
   /** ID of the page the comment is in. */
   pageId?: string;
-  version?: Version;
+  version?: APIVersion;
   /** Contains fields for each representation type requested. */
-  body?: BodyBulk;
-  _links?: CommentLinks;
+  body?: APIBodyBulk;
+  _links?: APICommentLinks;
 }
 
-export interface PageInlineCommentModel {
+export interface APIPageInlineCommentModel {
   /** ID of the comment. */
   id?: string;
   /** The status of the content. */
-  status?: ContentStatus;
+  status?: APIContentStatus;
   /** Title of the comment. */
   title?: string;
   /** ID of the page the comment is in. */
   pageId?: string;
-  version?: Version;
+  version?: APIVersion;
   /** Contains fields for each representation type requested. */
-  body?: BodyBulk;
+  body?: APIBodyBulk;
   /** Inline comment resolution status */
-  resolutionStatus?: InlineCommentResolutionStatus;
-  properties?: InlineCommentProperties;
-  _links?: CommentLinks;
+  resolutionStatus?: APIInlineCommentResolutionStatus;
+  properties?: APIInlineCommentProperties;
+  _links?: APICommentLinks;
 }
 
-export interface BlogPostCommentModel {
+export interface APIBlogPostCommentModel {
   /** ID of the comment. */
   id?: string;
   /** The status of the content. */
-  status?: ContentStatus;
+  status?: APIContentStatus;
   /** Title of the comment. */
   title?: string;
   /** ID of the blog post the comment is in. */
   blogPostId?: string;
-  version?: Version;
+  version?: APIVersion;
   /** Contains fields for each representation type requested. */
-  body?: BodyBulk;
-  _links?: CommentLinks;
+  body?: APIBodyBulk;
+  _links?: APICommentLinks;
 }
 
-export interface BlogPostInlineCommentModel {
+export interface APIBlogPostInlineCommentModel {
   /** ID of the comment. */
   id?: string;
   /** The status of the content. */
-  status?: ContentStatus;
+  status?: APIContentStatus;
   /** Title of the comment. */
   title?: string;
   /** ID of the blog post the comment is in. */
   blogPostId?: string;
-  version?: Version;
+  version?: APIVersion;
   /** Contains fields for each representation type requested. */
-  body?: BodyBulk;
+  body?: APIBodyBulk;
   /** Inline comment resolution status */
-  resolutionStatus?: InlineCommentResolutionStatus;
-  properties?: InlineCommentProperties;
-  _links?: CommentLinks;
+  resolutionStatus?: APIInlineCommentResolutionStatus;
+  properties?: APIInlineCommentProperties;
+  _links?: APICommentLinks;
 }
 
-export interface ChildrenCommentModel {
+export interface APIChildrenCommentModel {
   /** ID of the comment. */
   id?: string;
   /** The status of the content. */
-  status?: ContentStatus;
+  status?: APIContentStatus;
   /** Title of the comment. */
   title?: string;
   /** ID of the parent comment the child comment is in. */
   parentCommentId?: string;
-  version?: Version;
+  version?: APIVersion;
   /** Contains fields for each representation type requested. */
-  body?: BodyBulk;
-  _links?: CommentLinks;
+  body?: APIBodyBulk;
+  _links?: APICommentLinks;
 }
 
-export interface InlineCommentChildrenModel {
+export interface APIInlineCommentChildrenModel {
   /** ID of the comment. */
   id?: string;
   /** The status of the content. */
-  status?: ContentStatus;
+  status?: APIContentStatus;
   /** Title of the comment. */
   title?: string;
   /** ID of the parent comment the child comment is in. */
   parentCommentId?: string;
-  version?: Version;
+  version?: APIVersion;
   /** Contains fields for each representation type requested. */
-  body?: BodyBulk;
+  body?: APIBodyBulk;
   /** Inline comment resolution status */
-  resolutionStatus?: InlineCommentResolutionStatus;
-  properties?: InlineCommentProperties;
-  _links?: CommentLinks;
+  resolutionStatus?: APIInlineCommentResolutionStatus;
+  properties?: APIInlineCommentProperties;
+  _links?: APICommentLinks;
 }
 
-export interface AttachmentCommentModel {
+export interface APIAttachmentCommentModel {
   /** ID of the comment. */
   id?: string;
   /** The status of the content. */
-  status?: ContentStatus;
+  status?: APIContentStatus;
   /** Title of the comment. */
   title?: string;
   /** ID of the attachment containing the comment. */
   attachmentId?: string;
-  version?: Version;
+  version?: APIVersion;
   /** Contains fields for each representation type requested. */
-  body?: BodySingle;
-  _links?: CommentLinks;
+  body?: APIBodySingle;
+  _links?: APICommentLinks;
 }
 
-export interface CustomContentCommentModel {
+export interface APICustomContentCommentModel {
   /** ID of the comment. */
   id?: string;
   /** The status of the content. */
-  status?: ContentStatus;
+  status?: APIContentStatus;
   /** Title of the comment. */
   title?: string;
   /** ID of the custom content containing the comment. */
   customContentId?: string;
-  version?: Version;
+  version?: APIVersion;
   /** Contains fields for each representation type requested. */
-  body?: BodySingle;
-  _links?: CommentLinks;
+  body?: APIBodySingle;
+  _links?: APICommentLinks;
 }
 
-export interface FooterCommentModel {
+export interface APIFooterCommentModel {
   /** ID of the comment. */
   id?: string;
   /** The status of the content. */
-  status?: ContentStatus;
+  status?: APIContentStatus;
   /** Title of the comment. */
   title?: string;
   /** ID of the blog post containing the comment if the comment is on a blog post. */
@@ -1711,37 +1717,37 @@ export interface FooterCommentModel {
   customContentId?: string;
   /** ID of the parent comment if the comment is a reply. */
   parentCommentId?: string;
-  version?: Version;
+  version?: APIVersion;
   properties?: {
-    results?: ContentProperty[];
-    meta?: OptionalFieldMeta;
-    _links?: OptionalFieldLinks;
+    results?: APIContentProperty[];
+    meta?: APIOptionalFieldMeta;
+    _links?: APIOptionalFieldLinks;
   };
   operations?: {
-    results?: Operation[];
-    meta?: OptionalFieldMeta;
-    _links?: OptionalFieldLinks;
+    results?: APIOperation[];
+    meta?: APIOptionalFieldMeta;
+    _links?: APIOptionalFieldLinks;
   };
   likes?: {
-    results?: Like[];
-    meta?: OptionalFieldMeta;
-    _links?: OptionalFieldLinks;
+    results?: APILike[];
+    meta?: APIOptionalFieldMeta;
+    _links?: APIOptionalFieldLinks;
   };
   versions?: {
-    results?: Version[];
-    meta?: OptionalFieldMeta;
-    _links?: OptionalFieldLinks;
+    results?: APIVersion[];
+    meta?: APIOptionalFieldMeta;
+    _links?: APIOptionalFieldLinks;
   };
   /** Contains fields for each representation type requested. */
-  body?: BodySingle;
-  _links?: CommentLinks;
+  body?: APIBodySingle;
+  _links?: APICommentLinks;
 }
 
-export interface InlineCommentModel {
+export interface APIInlineCommentModel {
   /** ID of the comment. */
   id?: string;
   /** The status of the content. */
-  status?: ContentStatus;
+  status?: APIContentStatus;
   /** Title of the comment. */
   title?: string;
   /** ID of the blog post containing the comment if the comment is on a blog post. */
@@ -1750,9 +1756,9 @@ export interface InlineCommentModel {
   pageId?: string;
   /** ID of the parent comment if the comment is a reply. */
   parentCommentId?: string;
-  version?: Version;
+  version?: APIVersion;
   /** Contains fields for each representation type requested. */
-  body?: BodySingle;
+  body?: APIBodySingle;
   /** Atlassian Account ID of last person who modified the resolve state of the comment. Null until comment is resolved or reopened. */
   resolutionLastModifierId?: string;
   /**
@@ -1761,11 +1767,11 @@ export interface InlineCommentModel {
    */
   resolutionLastModifiedAt?: string;
   /** Inline comment resolution status */
-  resolutionStatus?: InlineCommentResolutionStatus;
+  resolutionStatus?: APIInlineCommentResolutionStatus;
   properties?: {
-    results?: ContentProperty[];
-    meta?: OptionalFieldMeta;
-    _links?: OptionalFieldLinks;
+    results?: APIContentProperty[];
+    meta?: APIOptionalFieldMeta;
+    _links?: APIOptionalFieldLinks;
     /** Property value used to reference the highlighted element in DOM. */
     inlineMarkerRef?: string;
     /** Text that is highlighted. */
@@ -1782,24 +1788,24 @@ export interface InlineCommentModel {
     "inline-original-selection"?: string;
   };
   operations?: {
-    results?: Operation[];
-    meta?: OptionalFieldMeta;
-    _links?: OptionalFieldLinks;
+    results?: APIOperation[];
+    meta?: APIOptionalFieldMeta;
+    _links?: APIOptionalFieldLinks;
   };
   likes?: {
-    results?: Like[];
-    meta?: OptionalFieldMeta;
-    _links?: OptionalFieldLinks;
+    results?: APILike[];
+    meta?: APIOptionalFieldMeta;
+    _links?: APIOptionalFieldLinks;
   };
   versions?: {
-    results?: Version[];
-    meta?: OptionalFieldMeta;
-    _links?: OptionalFieldLinks;
+    results?: APIVersion[];
+    meta?: APIOptionalFieldMeta;
+    _links?: APIOptionalFieldLinks;
   };
-  _links?: CommentLinks;
+  _links?: APICommentLinks;
 }
 
-export interface CreateFooterCommentModel {
+export interface APICreateFooterCommentModel {
   /** ID of the containing blog post, if intending to create a top level footer comment. Do not provide if creating a reply. */
   blogPostId?: string;
   /** ID of the containing page, if intending to create a top level footer comment. Do not provide if creating a reply. */
@@ -1810,17 +1816,17 @@ export interface CreateFooterCommentModel {
   attachmentId?: string;
   /** ID of the custom content, if intending to create a comment against a custom content. */
   customContentId?: string;
-  body?: CommentBodyWrite | CommentNestedBodyWrite;
+  body?: APICommentBodyWrite | APICommentNestedBodyWrite;
 }
 
-export interface CreateInlineCommentModel {
+export interface APICreateInlineCommentModel {
   /** ID of the containing blog post, if intending to create a top level footer comment. Do not provide if creating a reply. */
   blogPostId?: string;
   /** ID of the containing page, if intending to create a top level footer comment. Do not provide if creating a reply. */
   pageId?: string;
   /** ID of the parent comment, if intending to create a reply. Do not provide if creating a top level comment. */
   parentCommentId?: string;
-  body?: CommentBodyWrite | CommentNestedBodyWrite;
+  body?: APICommentBodyWrite | APICommentNestedBodyWrite;
   /** Object describing the text to highlight on the page/blog post. Only applicable for top level inline comments (not replies) and required in that case. */
   inlineCommentProperties?: {
     /** The text to highlight */
@@ -1835,24 +1841,24 @@ export interface CreateInlineCommentModel {
   };
 }
 
-export interface UpdateFooterCommentModel {
+export interface APIUpdateFooterCommentModel {
   version?: {
     /** Number of new version. Should be 1 higher than current version of the comment. */
     number?: number;
     /** Optional message store for the new version. */
     message?: string;
   };
-  body?: CommentBodyWrite | CommentNestedBodyWrite;
+  body?: APICommentBodyWrite | APICommentNestedBodyWrite;
 }
 
-export interface UpdateInlineCommentModel {
+export interface APIUpdateInlineCommentModel {
   version?: {
     /** Number of new version. Should be 1 higher than current version of the comment. */
     number?: number;
     /** Optional message store for the new version. */
     message?: string;
   };
-  body?: CommentBodyWrite | CommentNestedBodyWrite;
+  body?: APICommentBodyWrite | APICommentNestedBodyWrite;
   /**
    * Resolved state of the comment. Set to true to resolve the comment, set to false to reopen it. If
    * matching the existing state (i.e. true -> resolved or false -> open/reopened) , no change will occur. A dangling
@@ -1861,7 +1867,7 @@ export interface UpdateInlineCommentModel {
   resolved?: boolean;
 }
 
-export interface AbstractPageLinks {
+export interface APIAbstractPageLinks {
   /** Web UI link of the content. */
   webui?: string;
   /** Edit UI link of the content. */
@@ -1870,44 +1876,44 @@ export interface AbstractPageLinks {
   tinyui?: string;
 }
 
-export interface AttachmentLinks {
+export interface APIAttachmentLinks {
   /** Web UI link of the content. */
   webui?: string;
   /** Download link of the content. */
   download?: string;
 }
 
-export interface CustomContentLinks {
+export interface APICustomContentLinks {
   /** Web UI link of the content. */
   webui?: string;
 }
 
-export interface CommentLinks {
+export interface APICommentLinks {
   /** Web UI link of the content. */
   webui?: string;
 }
 
-export interface DatabaseLinks {
+export interface APIDatabaseLinks {
   /** Web UI link of the content. */
   webui?: string;
 }
 
-export interface FolderLinks {
+export interface APIFolderLinks {
   /** Web UI link of the content. */
   webui?: string;
 }
 
-export interface SmartLinkLinks {
+export interface APISmartLinkLinks {
   /** Web UI link of the content. */
   webui?: string;
 }
 
-export interface SpaceLinks {
+export interface APISpaceLinks {
   /** Web UI link of the space. */
   webui?: string;
 }
 
-export interface WhiteboardLinks {
+export interface APIWhiteboardLinks {
   /** Web UI link of the content. */
   webui?: string;
   /** Edit UI link of the content. */
@@ -1915,12 +1921,12 @@ export interface WhiteboardLinks {
 }
 
 /** Details about data policies. */
-export interface DataPolicyMetadata {
+export interface APIDataPolicyMetadata {
   /** Whether the workspace contains any content blocked for (inaccessible to) the requesting client application. */
   anyContentBlocked?: boolean;
 }
 
-export interface DataPolicySpace {
+export interface APIDataPolicySpace {
   /** ID of the space. */
   id?: string;
   /** Key of the space. */
@@ -1928,29 +1934,29 @@ export interface DataPolicySpace {
   /** Name of the space. */
   name?: string;
   /** Contains fields for each representation type requested. */
-  description?: SpaceDescription;
+  description?: APISpaceDescription;
   dataPolicy?: {
     /** Whether the space contains any content blocked for (inaccessible to) the requesting client application. */
     anyContentBlocked?: boolean;
   };
   /** The icon of the space */
-  icon?: SpaceIcon;
-  _links?: SpaceLinks;
+  icon?: APISpaceIcon;
+  _links?: APISpaceLinks;
 }
 
-export interface OptionalFieldMeta {
+export interface APIOptionalFieldMeta {
   /** Indicates if there are more available results that can be fetched. */
   hasMore?: boolean;
   /** A token that can be used in the query parameter of the endpoint returned in the `_links` property to retrieve the next set of results. */
   cursor?: string;
 }
 
-export interface OptionalFieldLinks {
+export interface APIOptionalFieldLinks {
   /** A relative URL that can be used to fetch results beyond what this include parameter retrieves. */
   self?: string;
 }
 
-export interface MultiEntityLinks {
+export interface APIMultiEntityLinks {
   /**
    * Used for pagination. Contains the relative URL for the next set of results, using a cursor query parameter.
    * This property will not be present if there is no additional data available.
@@ -1965,11 +1971,11 @@ export interface MultiEntityLinks {
  * A unit of [data classification](https://support.atlassian.com/security-and-access-policies/docs/what-is-data-classification/) defined by an organiation.
  * A classification level may be associated with specific storage and handling requirements or expectations.
  */
-export interface ClassificationLevel {
+export interface APIClassificationLevel {
   /** The ID of the classification level. */
   id?: string;
   /** The status of the classification level. */
-  status?: ClassificationLevelStatus;
+  status?: APIClassificationLevelStatus;
   /** The order of the classification level object. */
   order?: number;
   /** The name of the classification level object. */
@@ -1979,7 +1985,7 @@ export interface ClassificationLevel {
   /** The guideline of the classification level object. */
   guideline?: string;
   /** The color of the classification level object. */
-  color?: ClassificationLevelColor;
+  color?: APIClassificationLevelColor;
 }
 
 export type QueryParamsType = Record<string | number, any>;
@@ -2251,12 +2257,12 @@ export class ConfluenceAPI<
      * @name GetAdminKey
      * @summary Get Admin Key
      * @request GET:/admin-key
-     * @response `200` `AdminKeyResponse` Returned if an admin key is currently enabled for the calling user.
+     * @response `200` `APIAdminKeyResponse` Returned if an admin key is currently enabled for the calling user.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not currently have an admin key, if the calling user does not have permission to use admin keys, or if the site is not a Confluence Cloud Premium or Enterprise instance.
      */
     getAdminKey: (params: RequestParams = {}) =>
-      this.request<AdminKeyResponse, void>({
+      this.request<APIAdminKeyResponse, void>({
         path: `/admin-key`,
         method: "GET",
         format: "json",
@@ -2270,7 +2276,7 @@ export class ConfluenceAPI<
      * @name EnableAdminKey
      * @summary Enable Admin Key
      * @request POST:/admin-key
-     * @response `200` `AdminKeyResponse` Returned if a new admin key is successfully issued for the calling user.
+     * @response `200` `APIAdminKeyResponse` Returned if a new admin key is successfully issued for the calling user.
      * @response `400` `void` Returned if the request body contains an invalid `durationInMinutes`.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to use admin keys or if the site is not a Confluence Cloud Premium or Enterprise instance.
@@ -2286,7 +2292,7 @@ export class ConfluenceAPI<
       },
       params: RequestParams = {},
     ) =>
-      this.request<AdminKeyResponse, void>({
+      this.request<APIAdminKeyResponse, void>({
         path: `/admin-key`,
         method: "POST",
         body: data,
@@ -2322,8 +2328,8 @@ export class ConfluenceAPI<
  * @request GET:/attachments
  * @secure
  * @response `200` `{
-    results?: (AttachmentBulk)[],
-    _links?: MultiEntityLinks,
+    results?: (APIAttachmentBulk)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested attachments are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -2332,7 +2338,7 @@ export class ConfluenceAPI<
     getAttachments: (
       query?: {
         /** Used to sort the result by a particular field. */
-        sort?: AttachmentSortOrder;
+        sort?: APIAttachmentSortOrder;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /** Filter the results to attachments based on their status. By default, `current` and `archived` are used. */
@@ -2354,8 +2360,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: AttachmentBulk[];
-          _links?: MultiEntityLinks;
+          results?: APIAttachmentBulk[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -2375,7 +2381,7 @@ export class ConfluenceAPI<
  * @summary Get attachment by id
  * @request GET:/attachments/{id}
  * @secure
- * @response `200` `(AttachmentSingle & {
+ * @response `200` `(APIAttachmentSingle & {
     _links?: {
   \** Base url of the Confluence site. *\
     base?: string,
@@ -2435,7 +2441,7 @@ export class ConfluenceAPI<
       params: RequestParams = {},
     ) =>
       this.request<
-        AttachmentSingle & {
+        APIAttachmentSingle & {
           _links?: {
             /** Base url of the Confluence site. */
             base?: string;
@@ -2492,8 +2498,8 @@ export class ConfluenceAPI<
  * @request GET:/attachments/{id}/labels
  * @secure
  * @response `200` `{
-    results?: (Label)[],
-    _links?: MultiEntityLinks,
+    results?: (APILabel)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested labels are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -2522,8 +2528,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: Label[];
-          _links?: MultiEntityLinks;
+          results?: APILabel[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -2543,13 +2549,13 @@ export class ConfluenceAPI<
      * @summary Get permitted operations for attachment
      * @request GET:/attachments/{id}/operations
      * @secure
-     * @response `200` `PermittedOperationsResponse` Returned if the requested operations are returned.
+     * @response `200` `APIPermittedOperationsResponse` Returned if the requested operations are returned.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the parent content of the requested attachment or the attachment was not found.
      */
     getAttachmentOperations: (id: string, params: RequestParams = {}) =>
-      this.request<PermittedOperationsResponse, void>({
+      this.request<APIPermittedOperationsResponse, void>({
         path: `/attachments/${id}/operations`,
         method: "GET",
         secure: true,
@@ -2566,8 +2572,8 @@ export class ConfluenceAPI<
  * @request GET:/attachments/{attachment-id}/properties
  * @secure
  * @response `200` `{
-    results?: (ContentProperty)[],
-    _links?: MultiEntityLinks,
+    results?: (APIContentProperty)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested content properties are successfully retrieved.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -2580,7 +2586,7 @@ export class ConfluenceAPI<
         /** Filters the response to return a specific content property with matching key (case sensitive). */
         key?: string;
         /** Used to sort the result by a particular field. */
-        sort?: ContentPropertySortOrder;
+        sort?: APIContentPropertySortOrder;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /**
@@ -2596,8 +2602,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: ContentProperty[];
-          _links?: MultiEntityLinks;
+          results?: APIContentProperty[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -2617,17 +2623,17 @@ export class ConfluenceAPI<
      * @summary Create content property for attachment
      * @request POST:/attachments/{attachment-id}/properties
      * @secure
-     * @response `200` `ContentProperty` Returned if the content property was created successfully.
+     * @response `200` `APIContentProperty` Returned if the content property was created successfully.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the specified attachment or the attachment was not found.
      */
     createAttachmentProperty: (
       attachmentId: string,
-      data: ContentPropertyCreateRequest,
+      data: APIContentPropertyCreateRequest,
       params: RequestParams = {},
     ) =>
-      this.request<ContentProperty, void>({
+      this.request<APIContentProperty, void>({
         path: `/attachments/${attachmentId}/properties`,
         method: "POST",
         body: data,
@@ -2645,7 +2651,7 @@ export class ConfluenceAPI<
      * @summary Get content property for attachment by id
      * @request GET:/attachments/{attachment-id}/properties/{property-id}
      * @secure
-     * @response `200` `ContentProperty` Returned if the requested content property is successfully retrieved.
+     * @response `200` `APIContentProperty` Returned if the requested content property is successfully retrieved.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the specified attachment,the attachment was not found, or the property was not found.
@@ -2655,7 +2661,7 @@ export class ConfluenceAPI<
       propertyId: number,
       params: RequestParams = {},
     ) =>
-      this.request<ContentProperty, void>({
+      this.request<APIContentProperty, void>({
         path: `/attachments/${attachmentId}/properties/${propertyId}`,
         method: "GET",
         secure: true,
@@ -2671,7 +2677,7 @@ export class ConfluenceAPI<
      * @summary Update content property for attachment by id
      * @request PUT:/attachments/{attachment-id}/properties/{property-id}
      * @secure
-     * @response `200` `ContentProperty` Returned if the content property was updated successfully.
+     * @response `200` `APIContentProperty` Returned if the content property was updated successfully.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the specified attachment or the attachment was not found.
@@ -2679,10 +2685,10 @@ export class ConfluenceAPI<
     updateAttachmentPropertyById: (
       attachmentId: string,
       propertyId: number,
-      data: ContentPropertyUpdateRequest,
+      data: APIContentPropertyUpdateRequest,
       params: RequestParams = {},
     ) =>
-      this.request<ContentProperty, void>({
+      this.request<APIContentProperty, void>({
         path: `/attachments/${attachmentId}/properties/${propertyId}`,
         method: "PUT",
         body: data,
@@ -2726,8 +2732,8 @@ export class ConfluenceAPI<
  * @request GET:/attachments/{id}/versions
  * @secure
  * @response `200` `{
-    results?: (AttachmentVersion)[],
-    _links?: MultiEntityLinks,
+    results?: (APIAttachmentVersion)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested attachment versions are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -2748,14 +2754,14 @@ export class ConfluenceAPI<
          */
         limit?: number;
         /** Used to sort the result by a particular field. */
-        sort?: VersionSortOrder;
+        sort?: APIVersionSortOrder;
       },
       params: RequestParams = {},
     ) =>
       this.request<
         {
-          results?: AttachmentVersion[];
-          _links?: MultiEntityLinks;
+          results?: APIAttachmentVersion[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -2775,7 +2781,7 @@ export class ConfluenceAPI<
      * @summary Get version details for attachment version
      * @request GET:/attachments/{attachment-id}/versions/{version-number}
      * @secure
-     * @response `200` `DetailedVersion` Returned if the requested version details are successfully retrieved.
+     * @response `200` `APIDetailedVersion` Returned if the requested version details are successfully retrieved.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the specified attachment, the attachment was not found, or the version number does not exist.
@@ -2785,7 +2791,7 @@ export class ConfluenceAPI<
       versionNumber: number,
       params: RequestParams = {},
     ) =>
-      this.request<DetailedVersion, void>({
+      this.request<APIDetailedVersion, void>({
         path: `/attachments/${attachmentId}/versions/${versionNumber}`,
         method: "GET",
         secure: true,
@@ -2802,8 +2808,8 @@ export class ConfluenceAPI<
  * @request GET:/attachments/{id}/footer-comments
  * @secure
  * @response `200` `{
-    results?: (AttachmentCommentModel)[],
-    _links?: MultiEntityLinks,
+    results?: (APIAttachmentCommentModel)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the attachment comments were successfully retrieved
  * @response `400` `void` Returned if an invalid request is provided.
@@ -2814,7 +2820,7 @@ export class ConfluenceAPI<
       id: string,
       query?: {
         /** The content format type to be returned in the `body` field of the response. If available, the representation will be available under a response field of the same name under the `body` field. */
-        "body-format"?: PrimaryBodyRepresentation;
+        "body-format"?: APIPrimaryBodyRepresentation;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /**
@@ -2826,7 +2832,7 @@ export class ConfluenceAPI<
          */
         limit?: number;
         /** Used to sort the result by a particular field. */
-        sort?: CommentSortOrder;
+        sort?: APICommentSortOrder;
         /**
          * Version number of the attachment to retrieve comments for. If no version provided, retrieves comments for the latest version.
          * @format int64
@@ -2837,8 +2843,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: AttachmentCommentModel[];
-          _links?: MultiEntityLinks;
+          results?: APIAttachmentCommentModel[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -2860,8 +2866,8 @@ export class ConfluenceAPI<
  * @request GET:/blogposts
  * @secure
  * @response `200` `{
-    results?: (BlogPostBulk)[],
-    _links?: MultiEntityLinks,
+    results?: (APIBlogPostBulk)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested blog posts are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -2880,13 +2886,13 @@ export class ConfluenceAPI<
          */
         "space-id"?: number[];
         /** Used to sort the result by a particular field. */
-        sort?: BlogPostSortOrder;
+        sort?: APIBlogPostSortOrder;
         /** Filter the results to blog posts based on their status. By default, `current` is used. */
         status?: ("current" | "deleted" | "trashed")[];
         /** Filter the results to blog posts based on their title. */
         title?: string;
         /** The content format types to be returned in the `body` field of the response. If available, the representation will be available under a response field of the same name under the `body` field. */
-        "body-format"?: PrimaryBodyRepresentation;
+        "body-format"?: APIPrimaryBodyRepresentation;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /**
@@ -2902,8 +2908,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: BlogPostBulk[];
-          _links?: MultiEntityLinks;
+          results?: APIBlogPostBulk[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -2923,7 +2929,7 @@ export class ConfluenceAPI<
  * @summary Create blog post
  * @request POST:/blogposts
  * @secure
- * @response `200` `(BlogPostSingle & {
+ * @response `200` `(APIBlogPostSingle & {
     _links?: {
   \** Base url of the Confluence site. *\
     base?: string,
@@ -2944,7 +2950,7 @@ export class ConfluenceAPI<
         status?: "current" | "draft";
         /** Title of the blog post, required if creating non-draft. */
         title?: string;
-        body?: BlogPostBodyWrite | BlogPostNestedBodyWrite;
+        body?: APIBlogPostBodyWrite | APIBlogPostNestedBodyWrite;
         /** Created date of the blog post in the format of "yyyy-MM-ddTHH:mm:ss.SSSZ". */
         createdAt?: string;
       },
@@ -2958,7 +2964,7 @@ export class ConfluenceAPI<
       params: RequestParams = {},
     ) =>
       this.request<
-        BlogPostSingle & {
+        APIBlogPostSingle & {
           _links?: {
             /** Base url of the Confluence site. */
             base?: string;
@@ -2983,7 +2989,7 @@ export class ConfluenceAPI<
  * @summary Get blog post by id
  * @request GET:/blogposts/{id}
  * @secure
- * @response `200` `(BlogPostSingle & {
+ * @response `200` `(APIBlogPostSingle & {
     _links?: {
   \** Base url of the Confluence site. *\
     base?: string,
@@ -2999,7 +3005,7 @@ export class ConfluenceAPI<
       id: number,
       query?: {
         /** The content format types to be returned in the `body` field of the response. If available, the representation will be available under a response field of the same name under the `body` field. */
-        "body-format"?: PrimaryBodyRepresentationSingle;
+        "body-format"?: APIPrimaryBodyRepresentationSingle;
         /**
          * Retrieve the draft version of this blog post.
          * @default false
@@ -3069,7 +3075,7 @@ export class ConfluenceAPI<
       params: RequestParams = {},
     ) =>
       this.request<
-        BlogPostSingle & {
+        APIBlogPostSingle & {
           _links?: {
             /** Base url of the Confluence site. */
             base?: string;
@@ -3093,7 +3099,7 @@ export class ConfluenceAPI<
  * @summary Update blog post
  * @request PUT:/blogposts/{id}
  * @secure
- * @response `200` `(BlogPostSingle & {
+ * @response `200` `(APIBlogPostSingle & {
     _links?: {
   \** Base url of the Confluence site. *\
     base?: string,
@@ -3125,7 +3131,7 @@ export class ConfluenceAPI<
          * This currently **does not support moving the blog post to a different space**.
          */
         spaceId?: string;
-        body: BlogPostBodyWrite | BlogPostNestedBodyWrite;
+        body: APIBlogPostBodyWrite | APIBlogPostNestedBodyWrite;
         version: {
           /**
            * The new version number of the updated blog post.
@@ -3144,7 +3150,7 @@ export class ConfluenceAPI<
       params: RequestParams = {},
     ) =>
       this.request<
-        BlogPostSingle & {
+        APIBlogPostSingle & {
           _links?: {
             /** Base url of the Confluence site. */
             base?: string;
@@ -3206,8 +3212,8 @@ export class ConfluenceAPI<
  * @request GET:/blogposts/{id}/attachments
  * @secure
  * @response `200` `{
-    results?: (AttachmentBulk)[],
-    _links?: MultiEntityLinks,
+    results?: (APIAttachmentBulk)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested attachments are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -3218,7 +3224,7 @@ export class ConfluenceAPI<
       id: number,
       query?: {
         /** Used to sort the result by a particular field. */
-        sort?: AttachmentSortOrder;
+        sort?: APIAttachmentSortOrder;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /** Filter the results to attachments based on their status. By default, `current` and `archived` are used. */
@@ -3240,8 +3246,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: AttachmentBulk[];
-          _links?: MultiEntityLinks;
+          results?: APIAttachmentBulk[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -3262,8 +3268,8 @@ export class ConfluenceAPI<
  * @request GET:/blogposts/{id}/custom-content
  * @secure
  * @response `200` `{
-    results?: (CustomContentBulk)[],
-    _links?: MultiEntityLinks,
+    results?: (APICustomContentBulk)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested custom content is returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -3276,7 +3282,7 @@ export class ConfluenceAPI<
         /** The type of custom content being requested. See: https://developer.atlassian.com/cloud/confluence/custom-content/ for additional details on custom content. */
         type: string;
         /** Used to sort the result by a particular field. */
-        sort?: CustomContentSortOrder;
+        sort?: APICustomContentSortOrder;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /**
@@ -3292,14 +3298,14 @@ export class ConfluenceAPI<
          *
          * Note: If the custom content body type is `storage`, the `storage` and `atlas_doc_format` body formats are able to be returned. If the custom content body type is `raw`, only the `raw` body format is able to be returned.
          */
-        "body-format"?: CustomContentBodyRepresentation;
+        "body-format"?: APICustomContentBodyRepresentation;
       },
       params: RequestParams = {},
     ) =>
       this.request<
         {
-          results?: CustomContentBulk[];
-          _links?: MultiEntityLinks;
+          results?: APICustomContentBulk[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -3320,8 +3326,8 @@ export class ConfluenceAPI<
  * @request GET:/blogposts/{id}/labels
  * @secure
  * @response `200` `{
-    results?: (Label)[],
-    _links?: MultiEntityLinks,
+    results?: (APILabel)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested labels are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -3350,8 +3356,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: Label[];
-          _links?: MultiEntityLinks;
+          results?: APILabel[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -3410,8 +3416,8 @@ export class ConfluenceAPI<
  * @request GET:/blogposts/{id}/likes/users
  * @secure
  * @response `200` `{
-    results?: (Like)[],
-    _links?: MultiEntityLinks,
+    results?: (APILike)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested account IDs are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -3436,8 +3442,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: Like[];
-          _links?: MultiEntityLinks;
+          results?: APILike[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -3458,8 +3464,8 @@ export class ConfluenceAPI<
  * @request GET:/blogposts/{blogpost-id}/properties
  * @secure
  * @response `200` `{
-    results?: (ContentProperty)[],
-    _links?: MultiEntityLinks,
+    results?: (APIContentProperty)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested content properties are successfully retrieved.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -3472,7 +3478,7 @@ export class ConfluenceAPI<
         /** Filters the response to return a specific content property with matching key (case sensitive). */
         key?: string;
         /** Used to sort the result by a particular field. */
-        sort?: ContentPropertySortOrder;
+        sort?: APIContentPropertySortOrder;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /**
@@ -3488,8 +3494,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: ContentProperty[];
-          _links?: MultiEntityLinks;
+          results?: APIContentProperty[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -3509,17 +3515,17 @@ export class ConfluenceAPI<
      * @summary Create content property for blog post
      * @request POST:/blogposts/{blogpost-id}/properties
      * @secure
-     * @response `200` `ContentProperty` Returned if the content property was created successfully.
+     * @response `200` `APIContentProperty` Returned if the content property was created successfully.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the specified blog post or the blog post was not found.
      */
     createBlogpostProperty: (
       blogpostId: number,
-      data: ContentPropertyCreateRequest,
+      data: APIContentPropertyCreateRequest,
       params: RequestParams = {},
     ) =>
-      this.request<ContentProperty, void>({
+      this.request<APIContentProperty, void>({
         path: `/blogposts/${blogpostId}/properties`,
         method: "POST",
         body: data,
@@ -3537,7 +3543,7 @@ export class ConfluenceAPI<
      * @summary Get content property for blog post by id
      * @request GET:/blogposts/{blogpost-id}/properties/{property-id}
      * @secure
-     * @response `200` `ContentProperty` Returned if the requested content property is successfully retrieved.
+     * @response `200` `APIContentProperty` Returned if the requested content property is successfully retrieved.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the specified blog post,the blog post was not found, or the property was not found.
@@ -3547,7 +3553,7 @@ export class ConfluenceAPI<
       propertyId: number,
       params: RequestParams = {},
     ) =>
-      this.request<ContentProperty, void>({
+      this.request<APIContentProperty, void>({
         path: `/blogposts/${blogpostId}/properties/${propertyId}`,
         method: "GET",
         secure: true,
@@ -3563,7 +3569,7 @@ export class ConfluenceAPI<
      * @summary Update content property for blog post by id
      * @request PUT:/blogposts/{blogpost-id}/properties/{property-id}
      * @secure
-     * @response `200` `ContentProperty` Returned if the content property was updated successfully.
+     * @response `200` `APIContentProperty` Returned if the content property was updated successfully.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the specified blog post or the blog post was not found.
@@ -3571,10 +3577,10 @@ export class ConfluenceAPI<
     updateBlogpostPropertyById: (
       blogpostId: number,
       propertyId: number,
-      data: ContentPropertyUpdateRequest,
+      data: APIContentPropertyUpdateRequest,
       params: RequestParams = {},
     ) =>
-      this.request<ContentProperty, void>({
+      this.request<APIContentProperty, void>({
         path: `/blogposts/${blogpostId}/properties/${propertyId}`,
         method: "PUT",
         body: data,
@@ -3617,13 +3623,13 @@ export class ConfluenceAPI<
      * @summary Get permitted operations for blog post
      * @request GET:/blogposts/{id}/operations
      * @secure
-     * @response `200` `PermittedOperationsResponse` Returned if the requested operations are returned.
+     * @response `200` `APIPermittedOperationsResponse` Returned if the requested operations are returned.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the parent content of the requested blog post or the blog post was not found.
      */
     getBlogPostOperations: (id: number, params: RequestParams = {}) =>
-      this.request<PermittedOperationsResponse, void>({
+      this.request<APIPermittedOperationsResponse, void>({
         path: `/blogposts/${id}/operations`,
         method: "GET",
         secure: true,
@@ -3640,8 +3646,8 @@ export class ConfluenceAPI<
  * @request GET:/blogposts/{id}/versions
  * @secure
  * @response `200` `{
-    results?: (BlogPostVersion)[],
-    _links?: MultiEntityLinks,
+    results?: (APIBlogPostVersion)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested blog post versions are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -3652,7 +3658,7 @@ export class ConfluenceAPI<
       id: number,
       query?: {
         /** The content format types to be returned in the `body` field of the response. If available, the representation will be available under a response field of the same name under the `body` field. */
-        "body-format"?: PrimaryBodyRepresentation;
+        "body-format"?: APIPrimaryBodyRepresentation;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /**
@@ -3664,14 +3670,14 @@ export class ConfluenceAPI<
          */
         limit?: number;
         /** Used to sort the result by a particular field. */
-        sort?: VersionSortOrder;
+        sort?: APIVersionSortOrder;
       },
       params: RequestParams = {},
     ) =>
       this.request<
         {
-          results?: BlogPostVersion[];
-          _links?: MultiEntityLinks;
+          results?: APIBlogPostVersion[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -3691,7 +3697,7 @@ export class ConfluenceAPI<
      * @summary Get version details for blog post version
      * @request GET:/blogposts/{blogpost-id}/versions/{version-number}
      * @secure
-     * @response `200` `DetailedVersion` Returned if the requested version details are successfully retrieved.
+     * @response `200` `APIDetailedVersion` Returned if the requested version details are successfully retrieved.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the specified blog post, the blog post was not found, or the version number does not exist.
@@ -3701,7 +3707,7 @@ export class ConfluenceAPI<
       versionNumber: number,
       params: RequestParams = {},
     ) =>
-      this.request<DetailedVersion, void>({
+      this.request<APIDetailedVersion, void>({
         path: `/blogposts/${blogpostId}/versions/${versionNumber}`,
         method: "GET",
         secure: true,
@@ -3717,7 +3723,7 @@ export class ConfluenceAPI<
      * @summary Redact Content in a Confluence Blog Post
      * @request POST:/blogposts/{id}/redact
      * @secure
-     * @response `202` `RedactionResponse` Redaction Accepted. The response contains details about the redactions that were applied.
+     * @response `202` `APIRedactionResponse` Redaction Accepted. The response contains details about the redactions that were applied.
      * @response `400` `void` Invalid request. This can be thrown if - createdAt field is out of date - JSON pointers are invalid
      */
     postRedactBlog: (
@@ -3731,15 +3737,15 @@ export class ConfluenceAPI<
         /** Whether to clean up previous versions containing the redaction. When true, historical versions of the content that contain the redacted text will be squashed. */
         cleanHistory: boolean;
         body?: {
-          redactions?: Redaction[];
+          redactions?: APIRedaction[];
         };
         title?: {
-          redactions?: Redaction[];
+          redactions?: APIRedaction[];
         };
       },
       params: RequestParams = {},
     ) =>
-      this.request<RedactionResponse, void>({
+      this.request<APIRedactionResponse, void>({
         path: `/blogposts/${id}/redact`,
         method: "POST",
         body: data,
@@ -3757,8 +3763,8 @@ export class ConfluenceAPI<
  * @request GET:/blogposts/{id}/footer-comments
  * @secure
  * @response `200` `{
-    results?: (BlogPostCommentModel)[],
-    _links?: MultiEntityLinks,
+    results?: (APIBlogPostCommentModel)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested footer comments are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -3769,11 +3775,11 @@ export class ConfluenceAPI<
       id: number,
       query?: {
         /** The content format type to be returned in the `body` field of the response. If available, the representation will be available under a response field of the same name under the `body` field. */
-        "body-format"?: PrimaryBodyRepresentation;
+        "body-format"?: APIPrimaryBodyRepresentation;
         /** Filter the footer comment being retrieved by its status. */
         status?: ("current" | "deleted" | "trashed" | "historical" | "draft")[];
         /** Used to sort the result by a particular field. */
-        sort?: CommentSortOrder;
+        sort?: APICommentSortOrder;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /**
@@ -3789,8 +3795,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: BlogPostCommentModel[];
-          _links?: MultiEntityLinks;
+          results?: APIBlogPostCommentModel[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -3811,8 +3817,8 @@ export class ConfluenceAPI<
  * @request GET:/blogposts/{id}/inline-comments
  * @secure
  * @response `200` `{
-    results?: (BlogPostInlineCommentModel)[],
-    _links?: MultiEntityLinks,
+    results?: (APIBlogPostInlineCommentModel)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested inline comments are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -3823,13 +3829,13 @@ export class ConfluenceAPI<
       id: number,
       query?: {
         /** The content format type to be returned in the `body` field of the response. If available, the representation will be available under a response field of the same name under the `body` field. */
-        "body-format"?: PrimaryBodyRepresentation;
+        "body-format"?: APIPrimaryBodyRepresentation;
         /** Filter the inline comment being retrieved by its status. */
         status?: ("current" | "deleted" | "trashed" | "historical" | "draft")[];
         /** Filter the inline comment being retrieved by its resolution status. */
         "resolution-status"?: ("resolved" | "open" | "dangling" | "reopened")[];
         /** Used to sort the result by a particular field. */
-        sort?: CommentSortOrder;
+        sort?: APICommentSortOrder;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /**
@@ -3845,8 +3851,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: BlogPostInlineCommentModel[];
-          _links?: MultiEntityLinks;
+          results?: APIBlogPostInlineCommentModel[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -3866,7 +3872,7 @@ export class ConfluenceAPI<
      * @summary Get blog post classification level
      * @request GET:/blogposts/{id}/classification-level
      * @secure
-     * @response `200` `ClassificationLevel` Returned if the requested classification level for a blog post is returned.
+     * @response `200` `APIClassificationLevel` Returned if the requested classification level for a blog post is returned.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if: - Blog post does not have a classification level applied - Site's edition does not have entitlement(s) for [data classification](https://support.atlassian.com/security-and-access-policies/docs/what-is-data-classification/) - The calling user does not have permission to view the specified blog post or the blog post was not found - The calling user does not have permission to edit the specified blog post when trying to fetch classification level for a draft
@@ -3882,7 +3888,7 @@ export class ConfluenceAPI<
       },
       params: RequestParams = {},
     ) =>
-      this.request<ClassificationLevel, void>({
+      this.request<APIClassificationLevel, void>({
         path: `/blogposts/${id}/classification-level`,
         method: "GET",
         query: query,
@@ -3960,7 +3966,7 @@ export class ConfluenceAPI<
      * @summary Convert content ids to content types
      * @request POST:/content/convert-ids-to-types
      * @secure
-     * @response `200` `ContentIdToContentTypeResponse` Returned if the requested content ids are successfully converted to their content types
+     * @response `200` `APIContentIdToContentTypeResponse` Returned if the requested content ids are successfully converted to their content types
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      */
@@ -3974,7 +3980,7 @@ export class ConfluenceAPI<
       },
       params: RequestParams = {},
     ) =>
-      this.request<ContentIdToContentTypeResponse, void>({
+      this.request<APIContentIdToContentTypeResponse, void>({
         path: `/content/convert-ids-to-types`,
         method: "POST",
         body: data,
@@ -3993,8 +3999,8 @@ export class ConfluenceAPI<
  * @request GET:/custom-content
  * @secure
  * @response `200` `{
-    results?: (CustomContentBulk)[],
-    _links?: MultiEntityLinks,
+    results?: (APICustomContentBulk)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested custom content is returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -4016,7 +4022,7 @@ export class ConfluenceAPI<
          */
         "space-id"?: number[];
         /** Used to sort the result by a particular field. */
-        sort?: CustomContentSortOrder;
+        sort?: APICustomContentSortOrder;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /**
@@ -4032,14 +4038,14 @@ export class ConfluenceAPI<
          *
          * Note: If the custom content body type is `storage`, the `storage` and `atlas_doc_format` body formats are able to be returned. If the custom content body type is `raw`, only the `raw` body format is able to be returned.
          */
-        "body-format"?: CustomContentBodyRepresentation;
+        "body-format"?: APICustomContentBodyRepresentation;
       },
       params: RequestParams = {},
     ) =>
       this.request<
         {
-          results?: CustomContentBulk[];
-          _links?: MultiEntityLinks;
+          results?: APICustomContentBulk[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -4059,7 +4065,7 @@ export class ConfluenceAPI<
  * @summary Create custom content
  * @request POST:/custom-content
  * @secure
- * @response `201` `(CustomContentSingle & {
+ * @response `201` `(APICustomContentSingle & {
     _links?: {
   \** Base url of the Confluence site. *\
     base?: string,
@@ -4087,12 +4093,12 @@ export class ConfluenceAPI<
         customContentId?: string;
         /** Title of the custom content. */
         title: string;
-        body: CustomContentBodyWrite | CustomContentNestedBodyWrite;
+        body: APICustomContentBodyWrite | APICustomContentNestedBodyWrite;
       },
       params: RequestParams = {},
     ) =>
       this.request<
-        CustomContentSingle & {
+        APICustomContentSingle & {
           _links?: {
             /** Base url of the Confluence site. */
             base?: string;
@@ -4116,7 +4122,7 @@ export class ConfluenceAPI<
  * @summary Get custom content by id
  * @request GET:/custom-content/{id}
  * @secure
- * @response `200` `(CustomContentSingle & {
+ * @response `200` `(APICustomContentSingle & {
     _links?: {
   \** Base url of the Confluence site. *\
     base?: string,
@@ -4136,7 +4142,7 @@ export class ConfluenceAPI<
          *
          * Note: If the custom content body type is `storage`, the `storage` and `atlas_doc_format` body formats are able to be returned. If the custom content body type is `raw`, only the `raw` body format is able to be returned.
          */
-        "body-format"?: CustomContentBodyRepresentationSingle;
+        "body-format"?: APICustomContentBodyRepresentationSingle;
         /** Allows you to retrieve a previously published version. Specify the previous version's number to retrieve its details. */
         version?: number;
         /**
@@ -4182,7 +4188,7 @@ export class ConfluenceAPI<
       params: RequestParams = {},
     ) =>
       this.request<
-        CustomContentSingle & {
+        APICustomContentSingle & {
           _links?: {
             /** Base url of the Confluence site. */
             base?: string;
@@ -4206,7 +4212,7 @@ export class ConfluenceAPI<
  * @summary Update custom content
  * @request PUT:/custom-content/{id}
  * @secure
- * @response `200` `(CustomContentSingle & {
+ * @response `200` `(APICustomContentSingle & {
     _links?: {
   \** Base url of the Confluence site. *\
     base?: string,
@@ -4237,7 +4243,7 @@ export class ConfluenceAPI<
         customContentId?: string;
         /** Title of the custom content. */
         title: string;
-        body: CustomContentBodyWrite | CustomContentNestedBodyWrite;
+        body: APICustomContentBodyWrite | APICustomContentNestedBodyWrite;
         version: {
           /**
            * The version number, must be incremented by one.
@@ -4251,7 +4257,7 @@ export class ConfluenceAPI<
       params: RequestParams = {},
     ) =>
       this.request<
-        CustomContentSingle & {
+        APICustomContentSingle & {
           _links?: {
             /** Base url of the Confluence site. */
             base?: string;
@@ -4308,8 +4314,8 @@ export class ConfluenceAPI<
  * @request GET:/custom-content/{id}/attachments
  * @secure
  * @response `200` `{
-    results?: (AttachmentBulk)[],
-    _links?: MultiEntityLinks,
+    results?: (APIAttachmentBulk)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested attachments are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -4320,7 +4326,7 @@ export class ConfluenceAPI<
       id: number,
       query?: {
         /** Used to sort the result by a particular field. */
-        sort?: AttachmentSortOrder;
+        sort?: APIAttachmentSortOrder;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /** Filter the results to attachments based on their status. By default, `current` and `archived` are used. */
@@ -4342,8 +4348,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: AttachmentBulk[];
-          _links?: MultiEntityLinks;
+          results?: APIAttachmentBulk[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -4364,8 +4370,8 @@ export class ConfluenceAPI<
  * @request GET:/custom-content/{id}/footer-comments
  * @secure
  * @response `200` `{
-    results?: (CustomContentCommentModel)[],
-    _links?: MultiEntityLinks,
+    results?: (APICustomContentCommentModel)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the custom content comments were successfully retrieved
  * @response `400` `void` Returned if an invalid request is provided.
@@ -4376,7 +4382,7 @@ export class ConfluenceAPI<
       id: number,
       query?: {
         /** The content format type to be returned in the `body` field of the response. If available, the representation will be available under a response field of the same name under the `body` field. */
-        "body-format"?: PrimaryBodyRepresentation;
+        "body-format"?: APIPrimaryBodyRepresentation;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /**
@@ -4388,14 +4394,14 @@ export class ConfluenceAPI<
          */
         limit?: number;
         /** Used to sort the result by a particular field. */
-        sort?: CommentSortOrder;
+        sort?: APICommentSortOrder;
       },
       params: RequestParams = {},
     ) =>
       this.request<
         {
-          results?: CustomContentCommentModel[];
-          _links?: MultiEntityLinks;
+          results?: APICustomContentCommentModel[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -4416,8 +4422,8 @@ export class ConfluenceAPI<
  * @request GET:/custom-content/{id}/labels
  * @secure
  * @response `200` `{
-    results?: (Label)[],
-    _links?: MultiEntityLinks,
+    results?: (APILabel)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested labels are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -4446,8 +4452,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: Label[];
-          _links?: MultiEntityLinks;
+          results?: APILabel[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -4467,13 +4473,13 @@ export class ConfluenceAPI<
      * @summary Get permitted operations for custom content
      * @request GET:/custom-content/{id}/operations
      * @secure
-     * @response `200` `PermittedOperationsResponse` Returned if the requested operations are returned.
+     * @response `200` `APIPermittedOperationsResponse` Returned if the requested operations are returned.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the parent content of the requested custom content or the custom content was not found.
      */
     getCustomContentOperations: (id: number, params: RequestParams = {}) =>
-      this.request<PermittedOperationsResponse, void>({
+      this.request<APIPermittedOperationsResponse, void>({
         path: `/custom-content/${id}/operations`,
         method: "GET",
         secure: true,
@@ -4490,8 +4496,8 @@ export class ConfluenceAPI<
  * @request GET:/custom-content/{custom-content-id}/properties
  * @secure
  * @response `200` `{
-    results?: (ContentProperty)[],
-    _links?: MultiEntityLinks,
+    results?: (APIContentProperty)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested content properties are successfully retrieved.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -4504,7 +4510,7 @@ export class ConfluenceAPI<
         /** Filters the response to return a specific content property with matching key (case sensitive). */
         key?: string;
         /** Used to sort the result by a particular field. */
-        sort?: ContentPropertySortOrder;
+        sort?: APIContentPropertySortOrder;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /**
@@ -4520,8 +4526,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: ContentProperty[];
-          _links?: MultiEntityLinks;
+          results?: APIContentProperty[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -4541,17 +4547,17 @@ export class ConfluenceAPI<
      * @summary Create content property for custom content
      * @request POST:/custom-content/{custom-content-id}/properties
      * @secure
-     * @response `200` `ContentProperty` Returned if the content property was created successfully.
+     * @response `200` `APIContentProperty` Returned if the content property was created successfully.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the specified custom content or the custom content was not found.
      */
     createCustomContentProperty: (
       customContentId: number,
-      data: ContentPropertyCreateRequest,
+      data: APIContentPropertyCreateRequest,
       params: RequestParams = {},
     ) =>
-      this.request<ContentProperty, void>({
+      this.request<APIContentProperty, void>({
         path: `/custom-content/${customContentId}/properties`,
         method: "POST",
         body: data,
@@ -4569,7 +4575,7 @@ export class ConfluenceAPI<
      * @summary Get content property for custom content by id
      * @request GET:/custom-content/{custom-content-id}/properties/{property-id}
      * @secure
-     * @response `200` `ContentProperty` Returned if the requested content property is successfully retrieved.
+     * @response `200` `APIContentProperty` Returned if the requested content property is successfully retrieved.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the specified custom content, the custom content was not found, or the property was not found.
@@ -4579,7 +4585,7 @@ export class ConfluenceAPI<
       propertyId: number,
       params: RequestParams = {},
     ) =>
-      this.request<ContentProperty, void>({
+      this.request<APIContentProperty, void>({
         path: `/custom-content/${customContentId}/properties/${propertyId}`,
         method: "GET",
         secure: true,
@@ -4595,7 +4601,7 @@ export class ConfluenceAPI<
      * @summary Update content property for custom content by id
      * @request PUT:/custom-content/{custom-content-id}/properties/{property-id}
      * @secure
-     * @response `200` `ContentProperty` Returned if the content property was updated successfully.
+     * @response `200` `APIContentProperty` Returned if the content property was updated successfully.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the specified custom content or the custom content was not found.
@@ -4603,10 +4609,10 @@ export class ConfluenceAPI<
     updateCustomContentPropertyById: (
       customContentId: number,
       propertyId: number,
-      data: ContentPropertyUpdateRequest,
+      data: APIContentPropertyUpdateRequest,
       params: RequestParams = {},
     ) =>
-      this.request<ContentProperty, void>({
+      this.request<APIContentProperty, void>({
         path: `/custom-content/${customContentId}/properties/${propertyId}`,
         method: "PUT",
         body: data,
@@ -4650,8 +4656,8 @@ export class ConfluenceAPI<
  * @request GET:/custom-content/{custom-content-id}/versions
  * @secure
  * @response `200` `{
-    results?: (CustomContentVersion)[],
-    _links?: MultiEntityLinks,
+    results?: (APICustomContentVersion)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested custom content versions are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -4666,7 +4672,7 @@ export class ConfluenceAPI<
          *
          * Note: If the custom content body type is `storage`, the `storage` and `atlas_doc_format` body formats are able to be returned. If the custom content body type is `raw`, only the `raw` body format is able to be returned.
          */
-        "body-format"?: CustomContentBodyRepresentation;
+        "body-format"?: APICustomContentBodyRepresentation;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /**
@@ -4678,14 +4684,14 @@ export class ConfluenceAPI<
          */
         limit?: number;
         /** Used to sort the result by a particular field. */
-        sort?: VersionSortOrder;
+        sort?: APIVersionSortOrder;
       },
       params: RequestParams = {},
     ) =>
       this.request<
         {
-          results?: CustomContentVersion[];
-          _links?: MultiEntityLinks;
+          results?: APICustomContentVersion[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -4705,7 +4711,7 @@ export class ConfluenceAPI<
      * @summary Get version details for custom content version
      * @request GET:/custom-content/{custom-content-id}/versions/{version-number}
      * @secure
-     * @response `200` `DetailedVersion` Returned if the requested version details are successfully retrieved.
+     * @response `200` `APIDetailedVersion` Returned if the requested version details are successfully retrieved.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the specified custom content, the custom content was not found, or the version number does not exist.
@@ -4715,7 +4721,7 @@ export class ConfluenceAPI<
       versionNumber: number,
       params: RequestParams = {},
     ) =>
-      this.request<DetailedVersion, void>({
+      this.request<APIDetailedVersion, void>({
         path: `/custom-content/${customContentId}/versions/${versionNumber}`,
         method: "GET",
         secure: true,
@@ -4732,8 +4738,8 @@ export class ConfluenceAPI<
  * @request GET:/custom-content/{id}/children
  * @secure
  * @response `200` `{
-    results?: (ChildCustomContent)[],
-    _links?: MultiEntityLinks,
+    results?: (APIChildCustomContent)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested child custom content are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -4759,8 +4765,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: ChildCustomContent[];
-          _links?: MultiEntityLinks;
+          results?: APIChildCustomContent[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -4782,8 +4788,8 @@ export class ConfluenceAPI<
  * @request GET:/labels
  * @secure
  * @response `200` `{
-    results?: (Label)[],
-    _links?: MultiEntityLinks,
+    results?: (APILabel)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested labels are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -4812,8 +4818,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: Label[];
-          _links?: MultiEntityLinks;
+          results?: APILabel[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -4834,8 +4840,8 @@ export class ConfluenceAPI<
  * @request GET:/labels/{id}/attachments
  * @secure
  * @response `200` `{
-    results?: (AttachmentBulk)[],
-    _links?: MultiEntityLinks,
+    results?: (APIAttachmentBulk)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested attachments for specified label were successfully fetched.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -4846,7 +4852,7 @@ export class ConfluenceAPI<
       id: number,
       query?: {
         /** Used to sort the result by a particular field. */
-        sort?: AttachmentSortOrder;
+        sort?: APIAttachmentSortOrder;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /**
@@ -4862,8 +4868,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: AttachmentBulk[];
-          _links?: MultiEntityLinks;
+          results?: APIAttachmentBulk[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -4884,8 +4890,8 @@ export class ConfluenceAPI<
  * @request GET:/labels/{id}/blogposts
  * @secure
  * @response `200` `{
-    results?: (BlogPostBulk)[],
-    _links?: MultiEntityLinks,
+    results?: (APIBlogPostBulk)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested blog posts for specified label were successfully fetched.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -4901,9 +4907,9 @@ export class ConfluenceAPI<
          */
         "space-id"?: number[];
         /** The content format types to be returned in the `body` field of the response. If available, the representation will be available under a response field of the same name under the `body` field. */
-        "body-format"?: PrimaryBodyRepresentation;
+        "body-format"?: APIPrimaryBodyRepresentation;
         /** Used to sort the result by a particular field. */
-        sort?: BlogPostSortOrder;
+        sort?: APIBlogPostSortOrder;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /**
@@ -4919,8 +4925,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: BlogPostBulk[];
-          _links?: MultiEntityLinks;
+          results?: APIBlogPostBulk[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -4941,8 +4947,8 @@ export class ConfluenceAPI<
  * @request GET:/labels/{id}/pages
  * @secure
  * @response `200` `{
-    results?: (PageBulk)[],
-    _links?: MultiEntityLinks,
+    results?: (APIPageBulk)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested pages for specified label were successfully fetched.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -4958,9 +4964,9 @@ export class ConfluenceAPI<
          */
         "space-id"?: number[];
         /** The content format types to be returned in the `body` field of the response. If available, the representation will be available under a response field of the same name under the `body` field. */
-        "body-format"?: PrimaryBodyRepresentation;
+        "body-format"?: APIPrimaryBodyRepresentation;
         /** Used to sort the result by a particular field. */
-        sort?: PageSortOrder;
+        sort?: APIPageSortOrder;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /**
@@ -4976,8 +4982,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: PageBulk[];
-          _links?: MultiEntityLinks;
+          results?: APIPageBulk[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -4999,8 +5005,8 @@ export class ConfluenceAPI<
  * @request GET:/pages
  * @secure
  * @response `200` `{
-    results?: (PageBulk)[],
-    _links?: MultiEntityLinks,
+    results?: (APIPageBulk)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested pages are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -5019,13 +5025,13 @@ export class ConfluenceAPI<
          */
         "space-id"?: number[];
         /** Used to sort the result by a particular field. */
-        sort?: PageSortOrder;
+        sort?: APIPageSortOrder;
         /** Filter the results to pages based on their status. By default, `current` and `archived` are used. */
         status?: ("current" | "archived" | "deleted" | "trashed")[];
         /** Filter the results to pages based on their title. */
         title?: string;
         /** The content format types to be returned in the `body` field of the response. If available, the representation will be available under a response field of the same name under the `body` field. */
-        "body-format"?: PrimaryBodyRepresentation;
+        "body-format"?: APIPrimaryBodyRepresentation;
         /** Filter the results to pages based on their subtype. */
         subtype?: "live" | "page";
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
@@ -5043,8 +5049,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: PageBulk[];
-          _links?: MultiEntityLinks;
+          results?: APIPageBulk[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -5064,7 +5070,7 @@ export class ConfluenceAPI<
  * @summary Create page
  * @request POST:/pages
  * @secure
- * @response `200` `(PageSingle & {
+ * @response `200` `(APIPageSingle & {
     _links?: {
   \** Base url of the Confluence site. *\
     base?: string,
@@ -5091,7 +5097,7 @@ export class ConfluenceAPI<
          * parameter is set to true, then a value may not be supplied for this parameter.
          */
         parentId?: string;
-        body?: PageBodyWrite | PageNestedBodyWrite;
+        body?: APIPageBodyWrite | APIPageNestedBodyWrite;
         /** The subtype of the page. Provide the subtype live to create a live doc or no subtype to create a page. */
         subtype?: "live";
       },
@@ -5116,7 +5122,7 @@ export class ConfluenceAPI<
       params: RequestParams = {},
     ) =>
       this.request<
-        PageSingle & {
+        APIPageSingle & {
           _links?: {
             /** Base url of the Confluence site. */
             base?: string;
@@ -5141,7 +5147,7 @@ export class ConfluenceAPI<
  * @summary Get page by id
  * @request GET:/pages/{id}
  * @secure
- * @response `200` `(PageSingle & {
+ * @response `200` `(APIPageSingle & {
     _links?: {
   \** Base url of the Confluence site. *\
     base?: string,
@@ -5157,7 +5163,7 @@ export class ConfluenceAPI<
       id: number,
       query?: {
         /** The content format types to be returned in the `body` field of the response. If available, the representation will be available under a response field of the same name under the `body` field. */
-        "body-format"?: PrimaryBodyRepresentationSingle;
+        "body-format"?: APIPrimaryBodyRepresentationSingle;
         /**
          * Retrieve the draft version of this page.
          * @default false
@@ -5239,7 +5245,7 @@ export class ConfluenceAPI<
       params: RequestParams = {},
     ) =>
       this.request<
-        PageSingle & {
+        APIPageSingle & {
           _links?: {
             /** Base url of the Confluence site. */
             base?: string;
@@ -5263,7 +5269,7 @@ export class ConfluenceAPI<
  * @summary Update page
  * @request PUT:/pages/{id}
  * @secure
- * @response `200` `(PageSingle & {
+ * @response `200` `(APIPageSingle & {
     _links?: {
   \** Base url of the Confluence site. *\
     base?: string,
@@ -5310,7 +5316,7 @@ export class ConfluenceAPI<
          * @format string
          */
         ownerId?: any;
-        body: PageBodyWrite | PageNestedBodyWrite;
+        body: APIPageBodyWrite | APIPageNestedBodyWrite;
         version: {
           /**
            * The new version of the updated page.
@@ -5327,7 +5333,7 @@ export class ConfluenceAPI<
       params: RequestParams = {},
     ) =>
       this.request<
-        PageSingle & {
+        APIPageSingle & {
           _links?: {
             /** Base url of the Confluence site. */
             base?: string;
@@ -5389,8 +5395,8 @@ export class ConfluenceAPI<
  * @request GET:/pages/{id}/attachments
  * @secure
  * @response `200` `{
-    results?: (AttachmentBulk)[],
-    _links?: MultiEntityLinks,
+    results?: (APIAttachmentBulk)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested attachments are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -5401,7 +5407,7 @@ export class ConfluenceAPI<
       id: number,
       query?: {
         /** Used to sort the result by a particular field. */
-        sort?: AttachmentSortOrder;
+        sort?: APIAttachmentSortOrder;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /** Filter the results to attachments based on their status. By default, `current` and `archived` are used. */
@@ -5423,8 +5429,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: AttachmentBulk[];
-          _links?: MultiEntityLinks;
+          results?: APIAttachmentBulk[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -5445,8 +5451,8 @@ export class ConfluenceAPI<
  * @request GET:/pages/{id}/custom-content
  * @secure
  * @response `200` `{
-    results?: (CustomContentBulk)[],
-    _links?: MultiEntityLinks,
+    results?: (APICustomContentBulk)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested custom content is returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -5459,7 +5465,7 @@ export class ConfluenceAPI<
         /** The type of custom content being requested. See: https://developer.atlassian.com/cloud/confluence/custom-content/ for additional details on custom content. */
         type: string;
         /** Used to sort the result by a particular field. */
-        sort?: CustomContentSortOrder;
+        sort?: APICustomContentSortOrder;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /**
@@ -5475,14 +5481,14 @@ export class ConfluenceAPI<
          *
          * Note: If the custom content body type is `storage`, the `storage` and `atlas_doc_format` body formats are able to be returned. If the custom content body type is `raw`, only the `raw` body format is able to be returned.
          */
-        "body-format"?: CustomContentBodyRepresentation;
+        "body-format"?: APICustomContentBodyRepresentation;
       },
       params: RequestParams = {},
     ) =>
       this.request<
         {
-          results?: CustomContentBulk[];
-          _links?: MultiEntityLinks;
+          results?: APICustomContentBulk[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -5503,8 +5509,8 @@ export class ConfluenceAPI<
  * @request GET:/pages/{id}/labels
  * @secure
  * @response `200` `{
-    results?: (Label)[],
-    _links?: MultiEntityLinks,
+    results?: (APILabel)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested labels are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -5533,8 +5539,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: Label[];
-          _links?: MultiEntityLinks;
+          results?: APILabel[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -5593,8 +5599,8 @@ export class ConfluenceAPI<
  * @request GET:/pages/{id}/likes/users
  * @secure
  * @response `200` `{
-    results?: (Like)[],
-    _links?: MultiEntityLinks,
+    results?: (APILike)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested account IDs are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -5619,8 +5625,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: Like[];
-          _links?: MultiEntityLinks;
+          results?: APILike[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -5640,13 +5646,13 @@ export class ConfluenceAPI<
      * @summary Get permitted operations for page
      * @request GET:/pages/{id}/operations
      * @secure
-     * @response `200` `PermittedOperationsResponse` Returned if the requested operations are returned.
+     * @response `200` `APIPermittedOperationsResponse` Returned if the requested operations are returned.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the parent content of the requested page or the page was not found.
      */
     getPageOperations: (id: number, params: RequestParams = {}) =>
-      this.request<PermittedOperationsResponse, void>({
+      this.request<APIPermittedOperationsResponse, void>({
         path: `/pages/${id}/operations`,
         method: "GET",
         secure: true,
@@ -5663,8 +5669,8 @@ export class ConfluenceAPI<
  * @request GET:/pages/{page-id}/properties
  * @secure
  * @response `200` `{
-    results?: (ContentProperty)[],
-    _links?: MultiEntityLinks,
+    results?: (APIContentProperty)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested content properties are successfully retrieved.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -5677,7 +5683,7 @@ export class ConfluenceAPI<
         /** Filters the response to return a specific content property with matching key (case sensitive). */
         key?: string;
         /** Used to sort the result by a particular field. */
-        sort?: ContentPropertySortOrder;
+        sort?: APIContentPropertySortOrder;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /**
@@ -5693,8 +5699,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: ContentProperty[];
-          _links?: MultiEntityLinks;
+          results?: APIContentProperty[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -5714,17 +5720,17 @@ export class ConfluenceAPI<
      * @summary Create content property for page
      * @request POST:/pages/{page-id}/properties
      * @secure
-     * @response `200` `ContentProperty` Returned if the content property was created successfully.
+     * @response `200` `APIContentProperty` Returned if the content property was created successfully.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the specified page or the page was not found.
      */
     createPageProperty: (
       pageId: number,
-      data: ContentPropertyCreateRequest,
+      data: APIContentPropertyCreateRequest,
       params: RequestParams = {},
     ) =>
-      this.request<ContentProperty, void>({
+      this.request<APIContentProperty, void>({
         path: `/pages/${pageId}/properties`,
         method: "POST",
         body: data,
@@ -5742,7 +5748,7 @@ export class ConfluenceAPI<
      * @summary Get content property for page by id
      * @request GET:/pages/{page-id}/properties/{property-id}
      * @secure
-     * @response `200` `ContentProperty` Returned if the requested content property is successfully retrieved.
+     * @response `200` `APIContentProperty` Returned if the requested content property is successfully retrieved.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the specified page, the page was not found, or the property was not found.
@@ -5752,7 +5758,7 @@ export class ConfluenceAPI<
       propertyId: number,
       params: RequestParams = {},
     ) =>
-      this.request<ContentProperty, void>({
+      this.request<APIContentProperty, void>({
         path: `/pages/${pageId}/properties/${propertyId}`,
         method: "GET",
         secure: true,
@@ -5768,7 +5774,7 @@ export class ConfluenceAPI<
      * @summary Update content property for page by id
      * @request PUT:/pages/{page-id}/properties/{property-id}
      * @secure
-     * @response `200` `ContentProperty` Returned if the content property was updated successfully.
+     * @response `200` `APIContentProperty` Returned if the content property was updated successfully.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the specified page or the page was not found.
@@ -5776,10 +5782,10 @@ export class ConfluenceAPI<
     updatePagePropertyById: (
       pageId: number,
       propertyId: number,
-      data: ContentPropertyUpdateRequest,
+      data: APIContentPropertyUpdateRequest,
       params: RequestParams = {},
     ) =>
-      this.request<ContentProperty, void>({
+      this.request<APIContentProperty, void>({
         path: `/pages/${pageId}/properties/${propertyId}`,
         method: "PUT",
         body: data,
@@ -5822,7 +5828,7 @@ export class ConfluenceAPI<
      * @summary Redact Content in a Confluence Page
      * @request POST:/pages/{id}/redact
      * @secure
-     * @response `202` `RedactionResponse` Redaction Accepted. The response contains details about the redactions that were applied.
+     * @response `202` `APIRedactionResponse` Redaction Accepted. The response contains details about the redactions that were applied.
      * @response `400` `void` Invalid request. This can be thrown if - createdAt field is out of date - JSON pointers are invalid
      */
     postRedactPage: (
@@ -5836,15 +5842,15 @@ export class ConfluenceAPI<
         /** Whether to clean up previous versions containing the redaction. When true, historical versions of the content that contain the redacted text will be squashed. */
         cleanHistory: boolean;
         body?: {
-          redactions?: Redaction[];
+          redactions?: APIRedaction[];
         };
         title?: {
-          redactions?: Redaction[];
+          redactions?: APIRedaction[];
         };
       },
       params: RequestParams = {},
     ) =>
-      this.request<RedactionResponse, void>({
+      this.request<APIRedactionResponse, void>({
         path: `/pages/${id}/redact`,
         method: "POST",
         body: data,
@@ -5861,7 +5867,7 @@ export class ConfluenceAPI<
  * @summary Update page title
  * @request PUT:/pages/{id}/title
  * @secure
- * @response `200` `(PageSingle & {
+ * @response `200` `(APIPageSingle & {
     _links?: {
   \** Base url of the Confluence site. *\
     base?: string,
@@ -5884,7 +5890,7 @@ export class ConfluenceAPI<
       params: RequestParams = {},
     ) =>
       this.request<
-        PageSingle & {
+        APIPageSingle & {
           _links?: {
             /** Base url of the Confluence site. */
             base?: string;
@@ -5909,8 +5915,8 @@ export class ConfluenceAPI<
  * @request GET:/pages/{id}/versions
  * @secure
  * @response `200` `{
-    results?: (PageVersion)[],
-    _links?: MultiEntityLinks,
+    results?: (APIPageVersion)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested page versions are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -5921,7 +5927,7 @@ export class ConfluenceAPI<
       id: number,
       query?: {
         /** The content format types to be returned in the `body` field of the response. If available, the representation will be available under a response field of the same name under the `body` field. */
-        "body-format"?: PrimaryBodyRepresentation;
+        "body-format"?: APIPrimaryBodyRepresentation;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /**
@@ -5933,14 +5939,14 @@ export class ConfluenceAPI<
          */
         limit?: number;
         /** Used to sort the result by a particular field. */
-        sort?: VersionSortOrder;
+        sort?: APIVersionSortOrder;
       },
       params: RequestParams = {},
     ) =>
       this.request<
         {
-          results?: PageVersion[];
-          _links?: MultiEntityLinks;
+          results?: APIPageVersion[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -5960,7 +5966,7 @@ export class ConfluenceAPI<
      * @summary Get version details for page version
      * @request GET:/pages/{page-id}/versions/{version-number}
      * @secure
-     * @response `200` `DetailedVersion` Returned if the requested version details are successfully retrieved.
+     * @response `200` `APIDetailedVersion` Returned if the requested version details are successfully retrieved.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the specified page, the page was not found, or the version number does not exist.
@@ -5970,7 +5976,7 @@ export class ConfluenceAPI<
       versionNumber: number,
       params: RequestParams = {},
     ) =>
-      this.request<DetailedVersion, void>({
+      this.request<APIDetailedVersion, void>({
         path: `/pages/${pageId}/versions/${versionNumber}`,
         method: "GET",
         secure: true,
@@ -5987,8 +5993,8 @@ export class ConfluenceAPI<
  * @request GET:/pages/{id}/footer-comments
  * @secure
  * @response `200` `{
-    results?: (PageCommentModel)[],
-    _links?: MultiEntityLinks,
+    results?: (APIPageCommentModel)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested footer comments are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -5999,7 +6005,7 @@ export class ConfluenceAPI<
       id: number,
       query?: {
         /** The content format type to be returned in the `body` field of the response. If available, the representation will be available under a response field of the same name under the `body` field. */
-        "body-format"?: PrimaryBodyRepresentation;
+        "body-format"?: APIPrimaryBodyRepresentation;
         /** Filter the footer comment being retrieved by its status. */
         status?: (
           | "current"
@@ -6010,7 +6016,7 @@ export class ConfluenceAPI<
           | "draft"
         )[];
         /** Used to sort the result by a particular field. */
-        sort?: CommentSortOrder;
+        sort?: APICommentSortOrder;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /**
@@ -6026,8 +6032,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: PageCommentModel[];
-          _links?: MultiEntityLinks;
+          results?: APIPageCommentModel[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -6048,8 +6054,8 @@ export class ConfluenceAPI<
  * @request GET:/pages/{id}/inline-comments
  * @secure
  * @response `200` `{
-    results?: (PageInlineCommentModel)[],
-    _links?: MultiEntityLinks,
+    results?: (APIPageInlineCommentModel)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested inline comments are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -6060,7 +6066,7 @@ export class ConfluenceAPI<
       id: number,
       query?: {
         /** The content format type to be returned in the `body` field of the response. If available, the representation will be available under a response field of the same name under the `body` field. */
-        "body-format"?: PrimaryBodyRepresentation;
+        "body-format"?: APIPrimaryBodyRepresentation;
         /** Filter the inline comment being retrieved by its status. */
         status?: (
           | "current"
@@ -6073,7 +6079,7 @@ export class ConfluenceAPI<
         /** Filter the inline comment being retrieved by its resolution status. */
         "resolution-status"?: ("resolved" | "open" | "dangling" | "reopened")[];
         /** Used to sort the result by a particular field. */
-        sort?: CommentSortOrder;
+        sort?: APICommentSortOrder;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /**
@@ -6089,8 +6095,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: PageInlineCommentModel[];
-          _links?: MultiEntityLinks;
+          results?: APIPageInlineCommentModel[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -6112,8 +6118,8 @@ export class ConfluenceAPI<
  * @deprecated
  * @secure
  * @response `200` `{
-    results?: (ChildPage)[],
-    _links?: MultiEntityLinks,
+    results?: (APIChildPage)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested child pages are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -6139,8 +6145,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: ChildPage[];
-          _links?: MultiEntityLinks;
+          results?: APIChildPage[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -6161,8 +6167,8 @@ export class ConfluenceAPI<
  * @request GET:/pages/{id}/direct-children
  * @secure
  * @response `200` `{
-    results?: (ChildrenResponse)[],
-    _links?: MultiEntityLinks,
+    results?: (APIChildrenResponse)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested children are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -6189,8 +6195,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: ChildrenResponse[];
-          _links?: MultiEntityLinks;
+          results?: APIChildrenResponse[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -6211,8 +6217,8 @@ export class ConfluenceAPI<
  * @request GET:/pages/{id}/ancestors
  * @secure
  * @response `200` `{
-    results?: (Ancestor)[],
-    _links?: MultiEntityLinks,
+    results?: (APIAncestor)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested ancestors are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -6235,8 +6241,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: Ancestor[];
-          _links?: MultiEntityLinks;
+          results?: APIAncestor[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -6257,8 +6263,8 @@ export class ConfluenceAPI<
  * @request GET:/pages/{id}/descendants
  * @secure
  * @response `200` `{
-    results?: (DescendantsResponse)[],
-    _links?: MultiEntityLinks,
+    results?: (APIDescendantsResponse)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested descendants are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -6291,8 +6297,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: DescendantsResponse[];
-          _links?: MultiEntityLinks;
+          results?: APIDescendantsResponse[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -6312,7 +6318,7 @@ export class ConfluenceAPI<
      * @summary Get page classification level
      * @request GET:/pages/{id}/classification-level
      * @secure
-     * @response `200` `ClassificationLevel` Returned if the requested classification level for a page is returned.
+     * @response `200` `APIClassificationLevel` Returned if the requested classification level for a page is returned.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if: - Page does not have a classification level applied - Site's edition does not have entitlement(s) for [data classification](https://support.atlassian.com/security-and-access-policies/docs/what-is-data-classification/) - The calling user does not have permission to view the specified page or the page was not found - The calling user does not have permission to edit the specified page when trying to fetch classification level for a draft
@@ -6328,7 +6334,7 @@ export class ConfluenceAPI<
       },
       params: RequestParams = {},
     ) =>
-      this.request<ClassificationLevel, void>({
+      this.request<APIClassificationLevel, void>({
         path: `/pages/${id}/classification-level`,
         method: "GET",
         query: query,
@@ -6406,7 +6412,7 @@ export class ConfluenceAPI<
  * @summary Create whiteboard
  * @request POST:/whiteboards
  * @secure
- * @response `200` `(WhiteboardSingle & {
+ * @response `200` `(APIWhiteboardSingle & {
     _links?: {
   \** Base url of the Confluence site. *\
     base?: string,
@@ -6516,7 +6522,7 @@ export class ConfluenceAPI<
       params: RequestParams = {},
     ) =>
       this.request<
-        WhiteboardSingle & {
+        APIWhiteboardSingle & {
           _links?: {
             /** Base url of the Confluence site. */
             base?: string;
@@ -6541,7 +6547,7 @@ export class ConfluenceAPI<
  * @summary Get whiteboard by id
  * @request GET:/whiteboards/{id}
  * @secure
- * @response `200` `(WhiteboardSingle & {
+ * @response `200` `(APIWhiteboardSingle & {
     _links?: {
   \** Base url of the Confluence site. *\
     base?: string,
@@ -6584,7 +6590,7 @@ export class ConfluenceAPI<
       params: RequestParams = {},
     ) =>
       this.request<
-        WhiteboardSingle & {
+        APIWhiteboardSingle & {
           _links?: {
             /** Base url of the Confluence site. */
             base?: string;
@@ -6630,8 +6636,8 @@ export class ConfluenceAPI<
  * @request GET:/whiteboards/{id}/properties
  * @secure
  * @response `200` `{
-    results?: (ContentProperty)[],
-    _links?: MultiEntityLinks,
+    results?: (APIContentProperty)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested content properties are successfully retrieved.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -6644,7 +6650,7 @@ export class ConfluenceAPI<
         /** Filters the response to return a specific content property with matching key (case sensitive). */
         key?: string;
         /** Used to sort the result by a particular field. */
-        sort?: ContentPropertySortOrder;
+        sort?: APIContentPropertySortOrder;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /**
@@ -6660,8 +6666,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: ContentProperty[];
-          _links?: MultiEntityLinks;
+          results?: APIContentProperty[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -6681,17 +6687,17 @@ export class ConfluenceAPI<
      * @summary Create content property for whiteboard
      * @request POST:/whiteboards/{id}/properties
      * @secure
-     * @response `200` `ContentProperty` Returned if the content property was created successfully.
+     * @response `200` `APIContentProperty` Returned if the content property was created successfully.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the specified whiteboard or the whiteboard was not found.
      */
     createWhiteboardProperty: (
       id: number,
-      data: ContentPropertyCreateRequest,
+      data: APIContentPropertyCreateRequest,
       params: RequestParams = {},
     ) =>
-      this.request<ContentProperty, void>({
+      this.request<APIContentProperty, void>({
         path: `/whiteboards/${id}/properties`,
         method: "POST",
         body: data,
@@ -6709,7 +6715,7 @@ export class ConfluenceAPI<
      * @summary Get content property for whiteboard by id
      * @request GET:/whiteboards/{whiteboard-id}/properties/{property-id}
      * @secure
-     * @response `200` `ContentProperty` Returned if the requested content property is successfully retrieved.
+     * @response `200` `APIContentProperty` Returned if the requested content property is successfully retrieved.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the specified whiteboard, the whiteboard was not found, or the property was not found.
@@ -6719,7 +6725,7 @@ export class ConfluenceAPI<
       propertyId: number,
       params: RequestParams = {},
     ) =>
-      this.request<ContentProperty, void>({
+      this.request<APIContentProperty, void>({
         path: `/whiteboards/${whiteboardId}/properties/${propertyId}`,
         method: "GET",
         secure: true,
@@ -6735,7 +6741,7 @@ export class ConfluenceAPI<
      * @summary Update content property for whiteboard by id
      * @request PUT:/whiteboards/{whiteboard-id}/properties/{property-id}
      * @secure
-     * @response `200` `ContentProperty` Returned if the content property was updated successfully.
+     * @response `200` `APIContentProperty` Returned if the content property was updated successfully.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the specified whiteboard or the whiteboard was not found.
@@ -6743,10 +6749,10 @@ export class ConfluenceAPI<
     updateWhiteboardPropertyById: (
       whiteboardId: number,
       propertyId: number,
-      data: ContentPropertyUpdateRequest,
+      data: APIContentPropertyUpdateRequest,
       params: RequestParams = {},
     ) =>
-      this.request<ContentProperty, void>({
+      this.request<APIContentProperty, void>({
         path: `/whiteboards/${whiteboardId}/properties/${propertyId}`,
         method: "PUT",
         body: data,
@@ -6789,13 +6795,13 @@ export class ConfluenceAPI<
      * @summary Get permitted operations for a whiteboard
      * @request GET:/whiteboards/{id}/operations
      * @secure
-     * @response `200` `PermittedOperationsResponse` Returned if the requested operations are returned.
+     * @response `200` `APIPermittedOperationsResponse` Returned if the requested operations are returned.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the requested whiteboard or the whiteboard was not found.
      */
     getWhiteboardOperations: (id: number, params: RequestParams = {}) =>
-      this.request<PermittedOperationsResponse, void>({
+      this.request<APIPermittedOperationsResponse, void>({
         path: `/whiteboards/${id}/operations`,
         method: "GET",
         secure: true,
@@ -6812,8 +6818,8 @@ export class ConfluenceAPI<
  * @request GET:/whiteboards/{id}/direct-children
  * @secure
  * @response `200` `{
-    results?: (ChildrenResponse)[],
-    _links?: MultiEntityLinks,
+    results?: (APIChildrenResponse)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested children are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -6839,8 +6845,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: ChildrenResponse[];
-          _links?: MultiEntityLinks;
+          results?: APIChildrenResponse[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -6861,8 +6867,8 @@ export class ConfluenceAPI<
  * @request GET:/whiteboards/{id}/descendants
  * @secure
  * @response `200` `{
-    results?: (DescendantsResponse)[],
-    _links?: MultiEntityLinks,
+    results?: (APIDescendantsResponse)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested descendants are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -6895,8 +6901,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: DescendantsResponse[];
-          _links?: MultiEntityLinks;
+          results?: APIDescendantsResponse[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -6917,7 +6923,7 @@ export class ConfluenceAPI<
  * @request GET:/whiteboards/{id}/ancestors
  * @secure
  * @response `200` `{
-    results?: (Ancestor)[],
+    results?: (APIAncestor)[],
 
 }` Returned if the requested ancestors are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -6940,7 +6946,7 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: Ancestor[];
+          results?: APIAncestor[];
         },
         void
       >({
@@ -6960,7 +6966,7 @@ export class ConfluenceAPI<
      * @summary Get whiteboard classification level
      * @request GET:/whiteboards/{id}/classification-level
      * @secure
-     * @response `200` `ClassificationLevel` Returned if the requested classification level for a whiteboard is returned.
+     * @response `200` `APIClassificationLevel` Returned if the requested classification level for a whiteboard is returned.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if: - Whiteboard does not have a classification level applied - Site's edition does not have entitlement(s) for [data classification](https://support.atlassian.com/security-and-access-policies/docs/what-is-data-classification/) - The calling user does not have permission to view the specified whiteboard, or the whiteboard was not found
@@ -6969,7 +6975,7 @@ export class ConfluenceAPI<
       id: number,
       params: RequestParams = {},
     ) =>
-      this.request<ClassificationLevel, void>({
+      this.request<APIClassificationLevel, void>({
         path: `/whiteboards/${id}/classification-level`,
         method: "GET",
         secure: true,
@@ -7046,7 +7052,7 @@ export class ConfluenceAPI<
  * @summary Create database
  * @request POST:/databases
  * @secure
- * @response `200` `(DatabaseSingle & {
+ * @response `200` `(APIDatabaseSingle & {
     _links?: {
   \** Base url of the Confluence site. *\
     base?: string,
@@ -7078,7 +7084,7 @@ export class ConfluenceAPI<
       params: RequestParams = {},
     ) =>
       this.request<
-        DatabaseSingle & {
+        APIDatabaseSingle & {
           _links?: {
             /** Base url of the Confluence site. */
             base?: string;
@@ -7103,7 +7109,7 @@ export class ConfluenceAPI<
  * @summary Get database by id
  * @request GET:/databases/{id}
  * @secure
- * @response `200` `(DatabaseSingle & {
+ * @response `200` `(APIDatabaseSingle & {
     _links?: {
   \** Base url of the Confluence site. *\
     base?: string,
@@ -7146,7 +7152,7 @@ export class ConfluenceAPI<
       params: RequestParams = {},
     ) =>
       this.request<
-        DatabaseSingle & {
+        APIDatabaseSingle & {
           _links?: {
             /** Base url of the Confluence site. */
             base?: string;
@@ -7192,8 +7198,8 @@ export class ConfluenceAPI<
  * @request GET:/databases/{id}/properties
  * @secure
  * @response `200` `{
-    results?: (ContentProperty)[],
-    _links?: MultiEntityLinks,
+    results?: (APIContentProperty)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested content properties are successfully retrieved.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -7206,7 +7212,7 @@ export class ConfluenceAPI<
         /** Filters the response to return a specific content property with matching key (case sensitive). */
         key?: string;
         /** Used to sort the result by a particular field. */
-        sort?: ContentPropertySortOrder;
+        sort?: APIContentPropertySortOrder;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /**
@@ -7222,8 +7228,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: ContentProperty[];
-          _links?: MultiEntityLinks;
+          results?: APIContentProperty[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -7243,17 +7249,17 @@ export class ConfluenceAPI<
      * @summary Create content property for database
      * @request POST:/databases/{id}/properties
      * @secure
-     * @response `200` `ContentProperty` Returned if the content property was created successfully.
+     * @response `200` `APIContentProperty` Returned if the content property was created successfully.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the specified database or the database was not found.
      */
     createDatabaseProperty: (
       id: number,
-      data: ContentPropertyCreateRequest,
+      data: APIContentPropertyCreateRequest,
       params: RequestParams = {},
     ) =>
-      this.request<ContentProperty, void>({
+      this.request<APIContentProperty, void>({
         path: `/databases/${id}/properties`,
         method: "POST",
         body: data,
@@ -7271,7 +7277,7 @@ export class ConfluenceAPI<
      * @summary Get content property for database by id
      * @request GET:/databases/{database-id}/properties/{property-id}
      * @secure
-     * @response `200` `ContentProperty` Returned if the requested content property is successfully retrieved.
+     * @response `200` `APIContentProperty` Returned if the requested content property is successfully retrieved.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the specified database, the database was not found, or the property was not found.
@@ -7281,7 +7287,7 @@ export class ConfluenceAPI<
       propertyId: number,
       params: RequestParams = {},
     ) =>
-      this.request<ContentProperty, void>({
+      this.request<APIContentProperty, void>({
         path: `/databases/${databaseId}/properties/${propertyId}`,
         method: "GET",
         secure: true,
@@ -7297,7 +7303,7 @@ export class ConfluenceAPI<
      * @summary Update content property for database by id
      * @request PUT:/databases/{database-id}/properties/{property-id}
      * @secure
-     * @response `200` `ContentProperty` Returned if the content property was updated successfully.
+     * @response `200` `APIContentProperty` Returned if the content property was updated successfully.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the specified database or the database was not found.
@@ -7305,10 +7311,10 @@ export class ConfluenceAPI<
     updateDatabasePropertyById: (
       databaseId: number,
       propertyId: number,
-      data: ContentPropertyUpdateRequest,
+      data: APIContentPropertyUpdateRequest,
       params: RequestParams = {},
     ) =>
-      this.request<ContentProperty, void>({
+      this.request<APIContentProperty, void>({
         path: `/databases/${databaseId}/properties/${propertyId}`,
         method: "PUT",
         body: data,
@@ -7351,13 +7357,13 @@ export class ConfluenceAPI<
      * @summary Get permitted operations for a database
      * @request GET:/databases/{id}/operations
      * @secure
-     * @response `200` `PermittedOperationsResponse` Returned if the requested operations are returned.
+     * @response `200` `APIPermittedOperationsResponse` Returned if the requested operations are returned.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the requested database or the database was not found.
      */
     getDatabaseOperations: (id: number, params: RequestParams = {}) =>
-      this.request<PermittedOperationsResponse, void>({
+      this.request<APIPermittedOperationsResponse, void>({
         path: `/databases/${id}/operations`,
         method: "GET",
         secure: true,
@@ -7374,8 +7380,8 @@ export class ConfluenceAPI<
  * @request GET:/databases/{id}/direct-children
  * @secure
  * @response `200` `{
-    results?: (ChildrenResponse)[],
-    _links?: MultiEntityLinks,
+    results?: (APIChildrenResponse)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested children are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -7402,8 +7408,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: ChildrenResponse[];
-          _links?: MultiEntityLinks;
+          results?: APIChildrenResponse[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -7424,8 +7430,8 @@ export class ConfluenceAPI<
  * @request GET:/databases/{id}/descendants
  * @secure
  * @response `200` `{
-    results?: (DescendantsResponse)[],
-    _links?: MultiEntityLinks,
+    results?: (APIDescendantsResponse)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested descendants are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -7458,8 +7464,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: DescendantsResponse[];
-          _links?: MultiEntityLinks;
+          results?: APIDescendantsResponse[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -7480,7 +7486,7 @@ export class ConfluenceAPI<
  * @request GET:/databases/{id}/ancestors
  * @secure
  * @response `200` `{
-    results?: (Ancestor)[],
+    results?: (APIAncestor)[],
 
 }` Returned if the requested ancestors are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -7503,7 +7509,7 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: Ancestor[];
+          results?: APIAncestor[];
         },
         void
       >({
@@ -7523,13 +7529,13 @@ export class ConfluenceAPI<
      * @summary Get database classification level
      * @request GET:/databases/{id}/classification-level
      * @secure
-     * @response `200` `ClassificationLevel` Returned if the requested classification level for a database is returned.
+     * @response `200` `APIClassificationLevel` Returned if the requested classification level for a database is returned.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if: - Database does not have a classification level applied - Site's edition does not have entitlement(s) for [data classification](https://support.atlassian.com/security-and-access-policies/docs/what-is-data-classification/) - The calling user does not have permission to view the specified database, or the database was not found
      */
     getDatabaseClassificationLevel: (id: number, params: RequestParams = {}) =>
-      this.request<ClassificationLevel, void>({
+      this.request<APIClassificationLevel, void>({
         path: `/databases/${id}/classification-level`,
         method: "GET",
         secure: true,
@@ -7606,7 +7612,7 @@ export class ConfluenceAPI<
  * @summary Create Smart Link in the content tree
  * @request POST:/embeds
  * @secure
- * @response `200` `(SmartLinkSingle & {
+ * @response `200` `(APISmartLinkSingle & {
     _links?: {
   \** Base url of the Confluence site. *\
     base?: string,
@@ -7633,7 +7639,7 @@ export class ConfluenceAPI<
       params: RequestParams = {},
     ) =>
       this.request<
-        SmartLinkSingle & {
+        APISmartLinkSingle & {
           _links?: {
             /** Base url of the Confluence site. */
             base?: string;
@@ -7657,7 +7663,7 @@ export class ConfluenceAPI<
  * @summary Get Smart Link in the content tree by id
  * @request GET:/embeds/{id}
  * @secure
- * @response `200` `(SmartLinkSingle & {
+ * @response `200` `(APISmartLinkSingle & {
     _links?: {
   \** Base url of the Confluence site. *\
     base?: string,
@@ -7700,7 +7706,7 @@ export class ConfluenceAPI<
       params: RequestParams = {},
     ) =>
       this.request<
-        SmartLinkSingle & {
+        APISmartLinkSingle & {
           _links?: {
             /** Base url of the Confluence site. */
             base?: string;
@@ -7746,8 +7752,8 @@ export class ConfluenceAPI<
  * @request GET:/embeds/{id}/properties
  * @secure
  * @response `200` `{
-    results?: (ContentProperty)[],
-    _links?: MultiEntityLinks,
+    results?: (APIContentProperty)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested content properties are successfully retrieved.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -7760,7 +7766,7 @@ export class ConfluenceAPI<
         /** Filters the response to return a specific content property with matching key (case sensitive). */
         key?: string;
         /** Used to sort the result by a particular field. */
-        sort?: ContentPropertySortOrder;
+        sort?: APIContentPropertySortOrder;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /**
@@ -7776,8 +7782,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: ContentProperty[];
-          _links?: MultiEntityLinks;
+          results?: APIContentProperty[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -7797,17 +7803,17 @@ export class ConfluenceAPI<
      * @summary Create content property for Smart Link in the content tree
      * @request POST:/embeds/{id}/properties
      * @secure
-     * @response `200` `ContentProperty` Returned if the content property was created successfully.
+     * @response `200` `APIContentProperty` Returned if the content property was created successfully.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the specified Smart Link in the content tree or the Smart Link was not found.
      */
     createSmartLinkProperty: (
       id: number,
-      data: ContentPropertyCreateRequest,
+      data: APIContentPropertyCreateRequest,
       params: RequestParams = {},
     ) =>
-      this.request<ContentProperty, void>({
+      this.request<APIContentProperty, void>({
         path: `/embeds/${id}/properties`,
         method: "POST",
         body: data,
@@ -7825,7 +7831,7 @@ export class ConfluenceAPI<
      * @summary Get content property for Smart Link in the content tree by id
      * @request GET:/embeds/{embed-id}/properties/{property-id}
      * @secure
-     * @response `200` `ContentProperty` Returned if the requested content property is successfully retrieved.
+     * @response `200` `APIContentProperty` Returned if the requested content property is successfully retrieved.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the specified Smart Link in the content tree, the Smart Link was not found, or the property was not found.
@@ -7835,7 +7841,7 @@ export class ConfluenceAPI<
       propertyId: number,
       params: RequestParams = {},
     ) =>
-      this.request<ContentProperty, void>({
+      this.request<APIContentProperty, void>({
         path: `/embeds/${embedId}/properties/${propertyId}`,
         method: "GET",
         secure: true,
@@ -7851,7 +7857,7 @@ export class ConfluenceAPI<
      * @summary Update content property for Smart Link in the content tree by id
      * @request PUT:/embeds/{embed-id}/properties/{property-id}
      * @secure
-     * @response `200` `ContentProperty` Returned if the content property was updated successfully.
+     * @response `200` `APIContentProperty` Returned if the content property was updated successfully.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the specified Smart Link in the content tree or the Smart Link was not found.
@@ -7859,10 +7865,10 @@ export class ConfluenceAPI<
     updateSmartLinkPropertyById: (
       embedId: number,
       propertyId: number,
-      data: ContentPropertyUpdateRequest,
+      data: APIContentPropertyUpdateRequest,
       params: RequestParams = {},
     ) =>
-      this.request<ContentProperty, void>({
+      this.request<APIContentProperty, void>({
         path: `/embeds/${embedId}/properties/${propertyId}`,
         method: "PUT",
         body: data,
@@ -7905,13 +7911,13 @@ export class ConfluenceAPI<
      * @summary Get permitted operations for a Smart Link in the content tree
      * @request GET:/embeds/{id}/operations
      * @secure
-     * @response `200` `PermittedOperationsResponse` Returned if the requested operations are returned.
+     * @response `200` `APIPermittedOperationsResponse` Returned if the requested operations are returned.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the requested Smart Link in the content tree or the Smart Link was not found.
      */
     getSmartLinkOperations: (id: number, params: RequestParams = {}) =>
-      this.request<PermittedOperationsResponse, void>({
+      this.request<APIPermittedOperationsResponse, void>({
         path: `/embeds/${id}/operations`,
         method: "GET",
         secure: true,
@@ -7928,8 +7934,8 @@ export class ConfluenceAPI<
  * @request GET:/embeds/{id}/direct-children
  * @secure
  * @response `200` `{
-    results?: (ChildrenResponse)[],
-    _links?: MultiEntityLinks,
+    results?: (APIChildrenResponse)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested children are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -7956,8 +7962,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: ChildrenResponse[];
-          _links?: MultiEntityLinks;
+          results?: APIChildrenResponse[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -7978,8 +7984,8 @@ export class ConfluenceAPI<
  * @request GET:/embeds/{id}/descendants
  * @secure
  * @response `200` `{
-    results?: (DescendantsResponse)[],
-    _links?: MultiEntityLinks,
+    results?: (APIDescendantsResponse)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested descendants are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -8012,8 +8018,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: DescendantsResponse[];
-          _links?: MultiEntityLinks;
+          results?: APIDescendantsResponse[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -8034,7 +8040,7 @@ export class ConfluenceAPI<
  * @request GET:/embeds/{id}/ancestors
  * @secure
  * @response `200` `{
-    results?: (Ancestor)[],
+    results?: (APIAncestor)[],
 
 }` Returned if the requested ancestors are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -8057,7 +8063,7 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: Ancestor[];
+          results?: APIAncestor[];
         },
         void
       >({
@@ -8078,7 +8084,7 @@ export class ConfluenceAPI<
  * @summary Create folder
  * @request POST:/folders
  * @secure
- * @response `200` `(FolderSingle & {
+ * @response `200` `(APIFolderSingle & {
     _links?: {
   \** Base url of the Confluence site. *\
     base?: string,
@@ -8103,7 +8109,7 @@ export class ConfluenceAPI<
       params: RequestParams = {},
     ) =>
       this.request<
-        FolderSingle & {
+        APIFolderSingle & {
           _links?: {
             /** Base url of the Confluence site. */
             base?: string;
@@ -8127,7 +8133,7 @@ export class ConfluenceAPI<
  * @summary Get folder by id
  * @request GET:/folders/{id}
  * @secure
- * @response `200` `(FolderSingle & {
+ * @response `200` `(APIFolderSingle & {
     _links?: {
   \** Base url of the Confluence site. *\
     base?: string,
@@ -8170,7 +8176,7 @@ export class ConfluenceAPI<
       params: RequestParams = {},
     ) =>
       this.request<
-        FolderSingle & {
+        APIFolderSingle & {
           _links?: {
             /** Base url of the Confluence site. */
             base?: string;
@@ -8216,8 +8222,8 @@ export class ConfluenceAPI<
  * @request GET:/folders/{id}/properties
  * @secure
  * @response `200` `{
-    results?: (ContentProperty)[],
-    _links?: MultiEntityLinks,
+    results?: (APIContentProperty)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested content properties are successfully retrieved.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -8230,7 +8236,7 @@ export class ConfluenceAPI<
         /** Filters the response to return a specific content property with matching key (case sensitive). */
         key?: string;
         /** Used to sort the result by a particular field. */
-        sort?: ContentPropertySortOrder;
+        sort?: APIContentPropertySortOrder;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /**
@@ -8246,8 +8252,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: ContentProperty[];
-          _links?: MultiEntityLinks;
+          results?: APIContentProperty[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -8267,17 +8273,17 @@ export class ConfluenceAPI<
      * @summary Create content property for folder
      * @request POST:/folders/{id}/properties
      * @secure
-     * @response `200` `ContentProperty` Returned if the content property was created successfully.
+     * @response `200` `APIContentProperty` Returned if the content property was created successfully.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the specified folder or the folder was not found.
      */
     createFolderProperty: (
       id: number,
-      data: ContentPropertyCreateRequest,
+      data: APIContentPropertyCreateRequest,
       params: RequestParams = {},
     ) =>
-      this.request<ContentProperty, void>({
+      this.request<APIContentProperty, void>({
         path: `/folders/${id}/properties`,
         method: "POST",
         body: data,
@@ -8295,7 +8301,7 @@ export class ConfluenceAPI<
      * @summary Get content property for folder by id
      * @request GET:/folders/{folder-id}/properties/{property-id}
      * @secure
-     * @response `200` `ContentProperty` Returned if the requested content property is successfully retrieved.
+     * @response `200` `APIContentProperty` Returned if the requested content property is successfully retrieved.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the specified folder, the folder was not found, or the property was not found.
@@ -8305,7 +8311,7 @@ export class ConfluenceAPI<
       propertyId: number,
       params: RequestParams = {},
     ) =>
-      this.request<ContentProperty, void>({
+      this.request<APIContentProperty, void>({
         path: `/folders/${folderId}/properties/${propertyId}`,
         method: "GET",
         secure: true,
@@ -8321,7 +8327,7 @@ export class ConfluenceAPI<
      * @summary Update content property for folder by id
      * @request PUT:/folders/{folder-id}/properties/{property-id}
      * @secure
-     * @response `200` `ContentProperty` Returned if the content property was updated successfully.
+     * @response `200` `APIContentProperty` Returned if the content property was updated successfully.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the specified folder or the folder was not found.
@@ -8329,10 +8335,10 @@ export class ConfluenceAPI<
     updateFolderPropertyById: (
       folderId: number,
       propertyId: number,
-      data: ContentPropertyUpdateRequest,
+      data: APIContentPropertyUpdateRequest,
       params: RequestParams = {},
     ) =>
-      this.request<ContentProperty, void>({
+      this.request<APIContentProperty, void>({
         path: `/folders/${folderId}/properties/${propertyId}`,
         method: "PUT",
         body: data,
@@ -8375,13 +8381,13 @@ export class ConfluenceAPI<
      * @summary Get permitted operations for a folder
      * @request GET:/folders/{id}/operations
      * @secure
-     * @response `200` `PermittedOperationsResponse` Returned if the requested operations are returned.
+     * @response `200` `APIPermittedOperationsResponse` Returned if the requested operations are returned.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the requested folder or the folder was not found.
      */
     getFolderOperations: (id: number, params: RequestParams = {}) =>
-      this.request<PermittedOperationsResponse, void>({
+      this.request<APIPermittedOperationsResponse, void>({
         path: `/folders/${id}/operations`,
         method: "GET",
         secure: true,
@@ -8398,8 +8404,8 @@ export class ConfluenceAPI<
  * @request GET:/folders/{id}/direct-children
  * @secure
  * @response `200` `{
-    results?: (ChildrenResponse)[],
-    _links?: MultiEntityLinks,
+    results?: (APIChildrenResponse)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested children are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -8426,8 +8432,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: ChildrenResponse[];
-          _links?: MultiEntityLinks;
+          results?: APIChildrenResponse[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -8448,8 +8454,8 @@ export class ConfluenceAPI<
  * @request GET:/folders/{id}/descendants
  * @secure
  * @response `200` `{
-    results?: (DescendantsResponse)[],
-    _links?: MultiEntityLinks,
+    results?: (APIDescendantsResponse)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested descendants are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -8482,8 +8488,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: DescendantsResponse[];
-          _links?: MultiEntityLinks;
+          results?: APIDescendantsResponse[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -8504,7 +8510,7 @@ export class ConfluenceAPI<
  * @request GET:/folders/{id}/ancestors
  * @secure
  * @response `200` `{
-    results?: (Ancestor)[],
+    results?: (APIAncestor)[],
 
 }` Returned if the requested ancestors are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -8527,7 +8533,7 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: Ancestor[];
+          results?: APIAncestor[];
         },
         void
       >({
@@ -8549,8 +8555,8 @@ export class ConfluenceAPI<
  * @request GET:/spaces
  * @secure
  * @response `200` `{
-    results?: (SpaceBulk)[],
-    _links?: MultiEntityLinks,
+    results?: (APISpaceBulk)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested spaces are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -8579,9 +8585,9 @@ export class ConfluenceAPI<
         /** Filter the results to spaces NOT favorited by the user with the specified account ID. */
         "not-favorited-by"?: string;
         /** Used to sort the result by a particular field. */
-        sort?: SpaceSortOrder;
+        sort?: APISpaceSortOrder;
         /** The content format type to be returned in the `description` field of the response. If available, the representation will be available under a response field of the same name under the `description` field. */
-        "description-format"?: SpaceDescriptionBodyRepresentation;
+        "description-format"?: APISpaceDescriptionBodyRepresentation;
         /**
          * If the icon for the space should be fetched or not.
          * @default false
@@ -8602,8 +8608,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: SpaceBulk[];
-          _links?: MultiEntityLinks;
+          results?: APISpaceBulk[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -8623,7 +8629,7 @@ export class ConfluenceAPI<
  * @summary Create space
  * @request POST:/spaces
  * @secure
- * @response `201` `(SpaceBulk & {
+ * @response `201` `(APISpaceBulk & {
     _links?: {
   \** Base url of the Confluence site. *\
     base?: string,
@@ -8653,7 +8659,7 @@ export class ConfluenceAPI<
         };
         roleAssignments?: {
           /** The principal of the role assignment. */
-          principal?: Principal;
+          principal?: APIPrincipal;
           /** The role to which the principal is assigned. */
           roleId?: string;
         }[];
@@ -8661,7 +8667,7 @@ export class ConfluenceAPI<
       params: RequestParams = {},
     ) =>
       this.request<
-        SpaceBulk & {
+        APISpaceBulk & {
           _links?: {
             /** Base url of the Confluence site. */
             base?: string;
@@ -8685,7 +8691,7 @@ export class ConfluenceAPI<
  * @summary Get space by id
  * @request GET:/spaces/{id}
  * @secure
- * @response `200` `(SpaceSingle & {
+ * @response `200` `(APISpaceSingle & {
     _links?: {
   \** Base url of the Confluence site. *\
     base?: string,
@@ -8701,7 +8707,7 @@ export class ConfluenceAPI<
       id: number,
       query?: {
         /** The content format type to be returned in the `description` field of the response. If available, the representation will be available under a response field of the same name under the `description` field. */
-        "description-format"?: SpaceDescriptionBodyRepresentation;
+        "description-format"?: APISpaceDescriptionBodyRepresentation;
         /**
          * If the icon for the space should be fetched or not.
          * @default false
@@ -8746,7 +8752,7 @@ export class ConfluenceAPI<
       params: RequestParams = {},
     ) =>
       this.request<
-        SpaceSingle & {
+        APISpaceSingle & {
           _links?: {
             /** Base url of the Confluence site. */
             base?: string;
@@ -8771,8 +8777,8 @@ export class ConfluenceAPI<
  * @request GET:/spaces/{id}/blogposts
  * @secure
  * @response `200` `{
-    results?: (BlogPostBulk)[],
-    _links?: MultiEntityLinks,
+    results?: (APIBlogPostBulk)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested blog posts are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -8783,13 +8789,13 @@ export class ConfluenceAPI<
       id: number,
       query?: {
         /** Used to sort the result by a particular field. */
-        sort?: BlogPostSortOrder;
+        sort?: APIBlogPostSortOrder;
         /** Filter the results to blog posts based on their status. By default, `current` is used. */
         status?: ("current" | "deleted" | "trashed")[];
         /** Filter the results to blog posts based on their title. */
         title?: string;
         /** The content format types to be returned in the `body` field of the response. If available, the representation will be available under a response field of the same name under the `body` field. */
-        "body-format"?: PrimaryBodyRepresentation;
+        "body-format"?: APIPrimaryBodyRepresentation;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /**
@@ -8805,8 +8811,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: BlogPostBulk[];
-          _links?: MultiEntityLinks;
+          results?: APIBlogPostBulk[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -8827,8 +8833,8 @@ export class ConfluenceAPI<
  * @request GET:/spaces/{id}/labels
  * @secure
  * @response `200` `{
-    results?: (Label)[],
-    _links?: MultiEntityLinks,
+    results?: (APILabel)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested labels are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -8860,8 +8866,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: Label[];
-          _links?: MultiEntityLinks;
+          results?: APILabel[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -8882,8 +8888,8 @@ export class ConfluenceAPI<
  * @request GET:/spaces/{id}/content/labels
  * @secure
  * @response `200` `{
-    results?: (Label)[],
-    _links?: MultiEntityLinks,
+    results?: (APILabel)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested labels are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -8915,8 +8921,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: Label[];
-          _links?: MultiEntityLinks;
+          results?: APILabel[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -8937,8 +8943,8 @@ export class ConfluenceAPI<
  * @request GET:/spaces/{id}/custom-content
  * @secure
  * @response `200` `{
-    results?: (CustomContentBulk)[],
-    _links?: MultiEntityLinks,
+    results?: (APICustomContentBulk)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested custom content is returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -8965,14 +8971,14 @@ export class ConfluenceAPI<
          *
          * Note: If the custom content body type is `storage`, the `storage` and `atlas_doc_format` body formats are able to be returned. If the custom content body type is `raw`, only the `raw` body format is able to be returned.
          */
-        "body-format"?: CustomContentBodyRepresentation;
+        "body-format"?: APICustomContentBodyRepresentation;
       },
       params: RequestParams = {},
     ) =>
       this.request<
         {
-          results?: CustomContentBulk[];
-          _links?: MultiEntityLinks;
+          results?: APICustomContentBulk[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -8992,13 +8998,13 @@ export class ConfluenceAPI<
      * @summary Get permitted operations for space
      * @request GET:/spaces/{id}/operations
      * @secure
-     * @response `200` `PermittedOperationsResponse` Returned if the requested operations are returned.
+     * @response `200` `APIPermittedOperationsResponse` Returned if the requested operations are returned.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the space or the space was not found.
      */
     getSpaceOperations: (id: number, params: RequestParams = {}) =>
-      this.request<PermittedOperationsResponse, void>({
+      this.request<APIPermittedOperationsResponse, void>({
         path: `/spaces/${id}/operations`,
         method: "GET",
         secure: true,
@@ -9015,8 +9021,8 @@ export class ConfluenceAPI<
  * @request GET:/spaces/{id}/pages
  * @secure
  * @response `200` `{
-    results?: (PageBulk)[],
-    _links?: MultiEntityLinks,
+    results?: (APIPageBulk)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested pages are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -9032,13 +9038,13 @@ export class ConfluenceAPI<
          */
         depth?: "all" | "root";
         /** Used to sort the result by a particular field. */
-        sort?: PageSortOrder;
+        sort?: APIPageSortOrder;
         /** Filter the results to pages based on their status. By default, `current` and `archived` are used. */
         status?: ("current" | "archived" | "deleted" | "trashed")[];
         /** Filter the results to pages based on their title. */
         title?: string;
         /** The content format types to be returned in the `body` field of the response. If available, the representation will be available under a response field of the same name under the `body` field. */
-        "body-format"?: PrimaryBodyRepresentation;
+        "body-format"?: APIPrimaryBodyRepresentation;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /**
@@ -9054,8 +9060,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: PageBulk[];
-          _links?: MultiEntityLinks;
+          results?: APIPageBulk[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -9076,8 +9082,8 @@ export class ConfluenceAPI<
  * @request GET:/spaces/{space-id}/properties
  * @secure
  * @response `200` `{
-    results?: (SpaceProperty)[],
-    _links?: MultiEntityLinks,
+    results?: (APISpaceProperty)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested space properties are returned. `results` may be empty if no results were found.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -9104,8 +9110,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: SpaceProperty[];
-          _links?: MultiEntityLinks;
+          results?: APISpaceProperty[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -9125,17 +9131,17 @@ export class ConfluenceAPI<
      * @summary Create space property in space
      * @request POST:/spaces/{space-id}/properties
      * @secure
-     * @response `201` `SpaceProperty` Returned if the space property was created successfully.
+     * @response `201` `APISpaceProperty` Returned if the space property was created successfully.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the specified space or the space was not found.
      */
     createSpaceProperty: (
       spaceId: number,
-      data: SpacePropertyCreateRequest,
+      data: APISpacePropertyCreateRequest,
       params: RequestParams = {},
     ) =>
-      this.request<SpaceProperty, void>({
+      this.request<APISpaceProperty, void>({
         path: `/spaces/${spaceId}/properties`,
         method: "POST",
         body: data,
@@ -9153,7 +9159,7 @@ export class ConfluenceAPI<
      * @summary Get space property by id
      * @request GET:/spaces/{space-id}/properties/{property-id}
      * @secure
-     * @response `200` `SpaceProperty` Returned if the space property was retrieved.
+     * @response `200` `APISpaceProperty` Returned if the space property was retrieved.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the specified space or the space was not found.
@@ -9163,7 +9169,7 @@ export class ConfluenceAPI<
       propertyId: number,
       params: RequestParams = {},
     ) =>
-      this.request<SpaceProperty, void>({
+      this.request<APISpaceProperty, void>({
         path: `/spaces/${spaceId}/properties/${propertyId}`,
         method: "GET",
         secure: true,
@@ -9179,7 +9185,7 @@ export class ConfluenceAPI<
      * @summary Update space property by id
      * @request PUT:/spaces/{space-id}/properties/{property-id}
      * @secure
-     * @response `200` `SpaceProperty` Returned if the space property was updated successfully.
+     * @response `200` `APISpaceProperty` Returned if the space property was updated successfully.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the specified space or the space was not found.
@@ -9187,10 +9193,10 @@ export class ConfluenceAPI<
     updateSpacePropertyById: (
       spaceId: number,
       propertyId: number,
-      data: SpacePropertyUpdateRequest,
+      data: APISpacePropertyUpdateRequest,
       params: RequestParams = {},
     ) =>
-      this.request<SpaceProperty, void>({
+      this.request<APISpaceProperty, void>({
         path: `/spaces/${spaceId}/properties/${propertyId}`,
         method: "PUT",
         body: data,
@@ -9234,8 +9240,8 @@ export class ConfluenceAPI<
  * @request GET:/spaces/{id}/permissions
  * @secure
  * @response `200` `{
-    results?: (SpacePermissionAssignment)[],
-    _links?: MultiEntityLinks,
+    results?: (APISpacePermissionAssignment)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested assignments are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -9260,8 +9266,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: SpacePermissionAssignment[];
-          _links?: MultiEntityLinks;
+          results?: APISpacePermissionAssignment[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -9282,8 +9288,8 @@ export class ConfluenceAPI<
  * @request GET:/spaces/{id}/role-assignments
  * @secure
  * @response `200` `{
-    results?: (SpaceRoleAssignment)[],
-    _links?: MultiEntityLinks,
+    results?: (APISpaceRoleAssignment)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested space role assignments are retrieved.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -9300,7 +9306,7 @@ export class ConfluenceAPI<
         /** Filters the returned role assignments to the provided principal id. If specified, a principal-type must also be specified. Paired with a `principal-type` of `ACCESS_CLASS`, valid values include [`anonymous-users`, `jsm-project-admins`, `authenticated-users`, `all-licensed-users`, `all-product-admins`] */
         "principal-id"?: string;
         /** Filters the returned role assignments to the provided principal type. If specified, a principal-id must also be specified. */
-        "principal-type"?: PrincipalType;
+        "principal-type"?: APIPrincipalType;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /**
@@ -9316,8 +9322,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: SpaceRoleAssignment[];
-          _links?: MultiEntityLinks;
+          results?: APISpaceRoleAssignment[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -9338,8 +9344,8 @@ export class ConfluenceAPI<
  * @request POST:/spaces/{id}/role-assignments
  * @secure
  * @response `200` `{
-    results?: (SpaceRoleAssignment)[],
-    _links?: MultiEntityLinks,
+    results?: (APISpaceRoleAssignment)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested update to space role assignments succeeds in its entirety.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -9351,7 +9357,7 @@ export class ConfluenceAPI<
       id: number,
       data: {
         /** The principal of the role assignment. */
-        principal: Principal;
+        principal: APIPrincipal;
         /** The role to which the principal is assigned. */
         roleId?: string;
       }[],
@@ -9359,8 +9365,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: SpaceRoleAssignment[];
-          _links?: MultiEntityLinks;
+          results?: APISpaceRoleAssignment[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -9380,7 +9386,7 @@ export class ConfluenceAPI<
      * @summary Get space default classification level
      * @request GET:/spaces/{id}/classification-level/default
      * @secure
-     * @response `200` `ClassificationLevel` Returned if the requested default classification level for a space is returned.
+     * @response `200` `APIClassificationLevel` Returned if the requested default classification level for a space is returned.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if: - Default classification level is not applied to the space - Site's edition does not have entitlement(s) for [data classification](https://support.atlassian.com/security-and-access-policies/docs/what-is-data-classification/) - The calling user does not have permission to view the specified space or the space was not found
@@ -9389,7 +9395,7 @@ export class ConfluenceAPI<
       id: number,
       params: RequestParams = {},
     ) =>
-      this.request<ClassificationLevel, void>({
+      this.request<APIClassificationLevel, void>({
         path: `/spaces/${id}/classification-level/default`,
         method: "GET",
         secure: true,
@@ -9460,8 +9466,8 @@ export class ConfluenceAPI<
  * @request GET:/space-permissions
  * @secure
  * @response `200` `{
-    results?: (SpacePermission)[],
-    _links?: MultiEntityLinks,
+    results?: (APISpacePermission)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested space permissions are retrieved.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -9485,8 +9491,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: SpacePermission[];
-          _links?: MultiEntityLinks;
+          results?: APISpacePermission[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -9508,8 +9514,8 @@ export class ConfluenceAPI<
  * @request GET:/space-roles
  * @secure
  * @response `200` `{
-    results?: (SpaceRole)[],
-    _links?: MultiEntityLinks,
+    results?: (APISpaceRole)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested space roles are retrieved.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -9525,7 +9531,7 @@ export class ConfluenceAPI<
         /** The principal ID to filter results by. If specified, a principal-type must also be specified. Paired with a `principal-type` of `ACCESS_CLASS`, valid values include [`anonymous-users`, `jsm-project-admins`, `authenticated-users`, `all-licensed-users`, `all-product-admins`] */
         "principal-id"?: string;
         /** The principal type to filter results by. If specified, a principal-id must also be specified. */
-        "principal-type"?: PrincipalType;
+        "principal-type"?: APIPrincipalType;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /**
@@ -9541,8 +9547,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: SpaceRole[];
-          _links?: MultiEntityLinks;
+          results?: APISpaceRole[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -9562,7 +9568,7 @@ export class ConfluenceAPI<
  * @summary Get space role by ID
  * @request GET:/space-roles/{id}
  * @secure
- * @response `200` `(SpaceRole & {
+ * @response `200` `(APISpaceRole & {
     _links?: {
   \** Base url of the Confluence site. *\
     base?: string,
@@ -9576,7 +9582,7 @@ export class ConfluenceAPI<
  */
     getSpaceRolesById: (id: number, params: RequestParams = {}) =>
       this.request<
-        SpaceRole & {
+        APISpaceRole & {
           _links?: {
             /** Base url of the Confluence site. */
             base?: string;
@@ -9601,8 +9607,8 @@ export class ConfluenceAPI<
  * @request GET:/footer-comments
  * @secure
  * @response `200` `{
-    results?: (FooterCommentModel)[],
-    _links?: MultiEntityLinks,
+    results?: (APIFooterCommentModel)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested footer comments are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -9611,9 +9617,9 @@ export class ConfluenceAPI<
     getFooterComments: (
       query?: {
         /** The content format type to be returned in the `body` field of the response. If available, the representation will be available under a response field of the same name under the `body` field. */
-        "body-format"?: PrimaryBodyRepresentation;
+        "body-format"?: APIPrimaryBodyRepresentation;
         /** Used to sort the result by a particular field. */
-        sort?: CommentSortOrder;
+        sort?: APICommentSortOrder;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /**
@@ -9629,8 +9635,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: FooterCommentModel[];
-          _links?: MultiEntityLinks;
+          results?: APIFooterCommentModel[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -9650,7 +9656,7 @@ export class ConfluenceAPI<
  * @summary Create footer comment
  * @request POST:/footer-comments
  * @secure
- * @response `201` `(FooterCommentModel & {
+ * @response `201` `(APIFooterCommentModel & {
     _links?: {
   \** Base url of the Confluence site. *\
     base?: string,
@@ -9663,11 +9669,11 @@ export class ConfluenceAPI<
  * @response `404` `void` Returned if: - The page, blog post, parent comment, or attachment was not found - The calling user does not have permission to view the parent page/blog post - The user is forbidden from creating a comment tied to a resource they are allowed to view
  */
     createFooterComment: (
-      data: CreateFooterCommentModel,
+      data: APICreateFooterCommentModel,
       params: RequestParams = {},
     ) =>
       this.request<
-        FooterCommentModel & {
+        APIFooterCommentModel & {
           _links?: {
             /** Base url of the Confluence site. */
             base?: string;
@@ -9692,7 +9698,7 @@ export class ConfluenceAPI<
  * @summary Get footer comment by id
  * @request GET:/footer-comments/{comment-id}
  * @secure
- * @response `200` `(FooterCommentModel & {
+ * @response `200` `(APIFooterCommentModel & {
     _links?: {
   \** Base url of the Confluence site. *\
     base?: string,
@@ -9708,7 +9714,7 @@ export class ConfluenceAPI<
       commentId: number,
       query?: {
         /** The content format type to be returned in the `body` field of the response. If available, the representation will be available under a response field of the same name under the `body` field. */
-        "body-format"?: PrimaryBodyRepresentationSingle;
+        "body-format"?: APIPrimaryBodyRepresentationSingle;
         /** Allows you to retrieve a previously published version. Specify the previous version's number to retrieve its details. */
         version?: number;
         /**
@@ -9749,7 +9755,7 @@ export class ConfluenceAPI<
       params: RequestParams = {},
     ) =>
       this.request<
-        FooterCommentModel & {
+        APIFooterCommentModel & {
           _links?: {
             /** Base url of the Confluence site. */
             base?: string;
@@ -9773,14 +9779,14 @@ export class ConfluenceAPI<
      * @summary Update footer comment
      * @request PUT:/footer-comments/{comment-id}
      * @secure
-     * @response `200` `FooterCommentModel` Returned if the footer comment is updated successfully
+     * @response `200` `APIFooterCommentModel` Returned if the footer comment is updated successfully
      * @response `400` `void` Returned if an invalid request is provided
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if: - The comment was not found - The calling user does not have permission to view the comment - The user is forbidden from updating a comment tied to a resource they are allowed to view
      */
     updateFooterComment: (
       commentId: number,
-      data: UpdateFooterCommentModel & {
+      data: APIUpdateFooterCommentModel & {
         _links?: {
           /** Base url of the Confluence site. */
           base?: string;
@@ -9788,7 +9794,7 @@ export class ConfluenceAPI<
       },
       params: RequestParams = {},
     ) =>
-      this.request<FooterCommentModel, void>({
+      this.request<APIFooterCommentModel, void>({
         path: `/footer-comments/${commentId}`,
         method: "PUT",
         body: data,
@@ -9828,8 +9834,8 @@ export class ConfluenceAPI<
  * @request GET:/footer-comments/{id}/children
  * @secure
  * @response `200` `{
-    results?: (ChildrenCommentModel)[],
-    _links?: MultiEntityLinks,
+    results?: (APIChildrenCommentModel)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested footer comments are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -9840,9 +9846,9 @@ export class ConfluenceAPI<
       id: number,
       query?: {
         /** The content format type to be returned in the `body` field of the response. If available, the representation will be available under a response field of the same name under the `body` field. */
-        "body-format"?: PrimaryBodyRepresentation;
+        "body-format"?: APIPrimaryBodyRepresentation;
         /** Used to sort the result by a particular field. */
-        sort?: CommentSortOrder;
+        sort?: APICommentSortOrder;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /**
@@ -9858,8 +9864,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: ChildrenCommentModel[];
-          _links?: MultiEntityLinks;
+          results?: APIChildrenCommentModel[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -9918,8 +9924,8 @@ export class ConfluenceAPI<
  * @request GET:/footer-comments/{id}/likes/users
  * @secure
  * @response `200` `{
-    results?: (Like)[],
-    _links?: MultiEntityLinks,
+    results?: (APILike)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested account IDs are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -9944,8 +9950,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: Like[];
-          _links?: MultiEntityLinks;
+          results?: APILike[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -9965,13 +9971,13 @@ export class ConfluenceAPI<
      * @summary Get permitted operations for footer comment
      * @request GET:/footer-comments/{id}/operations
      * @secure
-     * @response `200` `PermittedOperationsResponse` Returned if the requested operations are returned.
+     * @response `200` `APIPermittedOperationsResponse` Returned if the requested operations are returned.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the parent content of the requested footer comment or the footer comment was not found.
      */
     getFooterCommentOperations: (id: number, params: RequestParams = {}) =>
-      this.request<PermittedOperationsResponse, void>({
+      this.request<APIPermittedOperationsResponse, void>({
         path: `/footer-comments/${id}/operations`,
         method: "GET",
         secure: true,
@@ -9988,8 +9994,8 @@ export class ConfluenceAPI<
  * @request GET:/footer-comments/{id}/versions
  * @secure
  * @response `200` `{
-    results?: (CommentVersion)[],
-    _links?: MultiEntityLinks,
+    results?: (APICommentVersion)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested footer comment versions are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -10000,7 +10006,7 @@ export class ConfluenceAPI<
       id: number,
       query?: {
         /** The content format types to be returned in the `body` field of the response. If available, the representation will be available under a response field of the same name under the `body` field. */
-        "body-format"?: PrimaryBodyRepresentation;
+        "body-format"?: APIPrimaryBodyRepresentation;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /**
@@ -10012,14 +10018,14 @@ export class ConfluenceAPI<
          */
         limit?: number;
         /** Used to sort the result by a particular field. */
-        sort?: VersionSortOrder;
+        sort?: APIVersionSortOrder;
       },
       params: RequestParams = {},
     ) =>
       this.request<
         {
-          results?: CommentVersion[];
-          _links?: MultiEntityLinks;
+          results?: APICommentVersion[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -10039,7 +10045,7 @@ export class ConfluenceAPI<
      * @summary Get version details for footer comment version
      * @request GET:/footer-comments/{id}/versions/{version-number}
      * @secure
-     * @response `200` `DetailedVersion` Returned if the requested version details are successfully retrieved.
+     * @response `200` `APIDetailedVersion` Returned if the requested version details are successfully retrieved.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the specified page or blog post, the footer comment was not found, or the version number does not exist.
@@ -10049,7 +10055,7 @@ export class ConfluenceAPI<
       versionNumber: number,
       params: RequestParams = {},
     ) =>
-      this.request<DetailedVersion, void>({
+      this.request<APIDetailedVersion, void>({
         path: `/footer-comments/${id}/versions/${versionNumber}`,
         method: "GET",
         secure: true,
@@ -10067,8 +10073,8 @@ export class ConfluenceAPI<
  * @request GET:/inline-comments
  * @secure
  * @response `200` `{
-    results?: (InlineCommentModel)[],
-    _links?: MultiEntityLinks,
+    results?: (APIInlineCommentModel)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested inline comments are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -10077,9 +10083,9 @@ export class ConfluenceAPI<
     getInlineComments: (
       query?: {
         /** The content format type to be returned in the `body` field of the response. If available, the representation will be available under a response field of the same name under the `body` field. */
-        "body-format"?: PrimaryBodyRepresentation;
+        "body-format"?: APIPrimaryBodyRepresentation;
         /** Used to sort the result by a particular field. */
-        sort?: CommentSortOrder;
+        sort?: APICommentSortOrder;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /**
@@ -10095,8 +10101,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: InlineCommentModel[];
-          _links?: MultiEntityLinks;
+          results?: APIInlineCommentModel[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -10116,7 +10122,7 @@ export class ConfluenceAPI<
  * @summary Create inline comment
  * @request POST:/inline-comments
  * @secure
- * @response `201` `(InlineCommentModel & {
+ * @response `201` `(APIInlineCommentModel & {
     _links?: {
   \** Base url of the Confluence site. *\
     base?: string,
@@ -10129,11 +10135,11 @@ export class ConfluenceAPI<
  * @response `404` `void` Returned if: - The page/blog post was not found - The calling user does not have permission to view the parent page/blog post - The user is forbidden from creating a comment tied to a resource they are allowed to view
  */
     createInlineComment: (
-      data: CreateInlineCommentModel,
+      data: APICreateInlineCommentModel,
       params: RequestParams = {},
     ) =>
       this.request<
-        InlineCommentModel & {
+        APIInlineCommentModel & {
           _links?: {
             /** Base url of the Confluence site. */
             base?: string;
@@ -10158,7 +10164,7 @@ export class ConfluenceAPI<
  * @summary Get inline comment by id
  * @request GET:/inline-comments/{comment-id}
  * @secure
- * @response `200` `(InlineCommentModel & {
+ * @response `200` `(APIInlineCommentModel & {
     _links?: {
   \** Base url of the Confluence site. *\
     base?: string,
@@ -10174,7 +10180,7 @@ export class ConfluenceAPI<
       commentId: number,
       query?: {
         /** The content format type to be returned in the `body` field of the response. If available, the representation will be available under a response field of the same name under the `body` field. */
-        "body-format"?: PrimaryBodyRepresentationSingle;
+        "body-format"?: APIPrimaryBodyRepresentationSingle;
         /** Allows you to retrieve a previously published version. Specify the previous version's number to retrieve its details. */
         version?: number;
         /**
@@ -10215,7 +10221,7 @@ export class ConfluenceAPI<
       params: RequestParams = {},
     ) =>
       this.request<
-        InlineCommentModel & {
+        APIInlineCommentModel & {
           _links?: {
             /** Base url of the Confluence site. */
             base?: string;
@@ -10239,7 +10245,7 @@ export class ConfluenceAPI<
  * @summary Update inline comment
  * @request PUT:/inline-comments/{comment-id}
  * @secure
- * @response `200` `(InlineCommentModel & {
+ * @response `200` `(APIInlineCommentModel & {
     _links?: {
   \** Base url of the Confluence site. *\
     base?: string,
@@ -10253,11 +10259,11 @@ export class ConfluenceAPI<
  */
     updateInlineComment: (
       commentId: number,
-      data: UpdateInlineCommentModel,
+      data: APIUpdateInlineCommentModel,
       params: RequestParams = {},
     ) =>
       this.request<
-        InlineCommentModel & {
+        APIInlineCommentModel & {
           _links?: {
             /** Base url of the Confluence site. */
             base?: string;
@@ -10304,8 +10310,8 @@ export class ConfluenceAPI<
  * @request GET:/inline-comments/{id}/children
  * @secure
  * @response `200` `{
-    results?: (InlineCommentChildrenModel)[],
-    _links?: MultiEntityLinks,
+    results?: (APIInlineCommentChildrenModel)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested footer comments are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -10316,9 +10322,9 @@ export class ConfluenceAPI<
       id: number,
       query?: {
         /** The content format type to be returned in the `body` field of the response. If available, the representation will be available under a response field of the same name under the `body` field. */
-        "body-format"?: PrimaryBodyRepresentation;
+        "body-format"?: APIPrimaryBodyRepresentation;
         /** Used to sort the result by a particular field. */
-        sort?: CommentSortOrder;
+        sort?: APICommentSortOrder;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /**
@@ -10334,8 +10340,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: InlineCommentChildrenModel[];
-          _links?: MultiEntityLinks;
+          results?: APIInlineCommentChildrenModel[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -10394,8 +10400,8 @@ export class ConfluenceAPI<
  * @request GET:/inline-comments/{id}/likes/users
  * @secure
  * @response `200` `{
-    results?: (Like)[],
-    _links?: MultiEntityLinks,
+    results?: (APILike)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested account IDs are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -10420,8 +10426,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: Like[];
-          _links?: MultiEntityLinks;
+          results?: APILike[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -10441,13 +10447,13 @@ export class ConfluenceAPI<
      * @summary Get permitted operations for inline comment
      * @request GET:/inline-comments/{id}/operations
      * @secure
-     * @response `200` `PermittedOperationsResponse` Returned if the requested operations are returned.
+     * @response `200` `APIPermittedOperationsResponse` Returned if the requested operations are returned.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the parent content of the requested inline comment or the inline comment was not found.
      */
     getInlineCommentOperations: (id: number, params: RequestParams = {}) =>
-      this.request<PermittedOperationsResponse, void>({
+      this.request<APIPermittedOperationsResponse, void>({
         path: `/inline-comments/${id}/operations`,
         method: "GET",
         secure: true,
@@ -10464,8 +10470,8 @@ export class ConfluenceAPI<
  * @request GET:/inline-comments/{id}/versions
  * @secure
  * @response `200` `{
-    results?: (CommentVersion)[],
-    _links?: MultiEntityLinks,
+    results?: (APICommentVersion)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested inline comment versions are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -10476,7 +10482,7 @@ export class ConfluenceAPI<
       id: number,
       query?: {
         /** The content format types to be returned in the `body` field of the response. If available, the representation will be available under a response field of the same name under the `body` field. */
-        "body-format"?: PrimaryBodyRepresentation;
+        "body-format"?: APIPrimaryBodyRepresentation;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /**
@@ -10488,14 +10494,14 @@ export class ConfluenceAPI<
          */
         limit?: number;
         /** Used to sort the result by a particular field. */
-        sort?: VersionSortOrder;
+        sort?: APIVersionSortOrder;
       },
       params: RequestParams = {},
     ) =>
       this.request<
         {
-          results?: CommentVersion[];
-          _links?: MultiEntityLinks;
+          results?: APICommentVersion[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -10515,7 +10521,7 @@ export class ConfluenceAPI<
      * @summary Get version details for inline comment version
      * @request GET:/inline-comments/{id}/versions/{version-number}
      * @secure
-     * @response `200` `DetailedVersion` Returned if the requested version details are successfully retrieved.
+     * @response `200` `APIDetailedVersion` Returned if the requested version details are successfully retrieved.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the specified page or blog post, the inline comment was not found, or the version number does not exist.
@@ -10525,7 +10531,7 @@ export class ConfluenceAPI<
       versionNumber: number,
       params: RequestParams = {},
     ) =>
-      this.request<DetailedVersion, void>({
+      this.request<APIDetailedVersion, void>({
         path: `/inline-comments/${id}/versions/${versionNumber}`,
         method: "GET",
         secure: true,
@@ -10543,8 +10549,8 @@ export class ConfluenceAPI<
  * @request GET:/comments/{comment-id}/properties
  * @secure
  * @response `200` `{
-    results?: (ContentProperty)[],
-    _links?: MultiEntityLinks,
+    results?: (APIContentProperty)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested content properties are successfully retrieved.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -10557,7 +10563,7 @@ export class ConfluenceAPI<
         /** Filters the response to return a specific content property with matching key (case sensitive). */
         key?: string;
         /** Used to sort the result by a particular field. */
-        sort?: ContentPropertySortOrder;
+        sort?: APIContentPropertySortOrder;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /**
@@ -10573,8 +10579,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: ContentProperty[];
-          _links?: MultiEntityLinks;
+          results?: APIContentProperty[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -10594,17 +10600,17 @@ export class ConfluenceAPI<
      * @summary Create content property for comment
      * @request POST:/comments/{comment-id}/properties
      * @secure
-     * @response `200` `ContentProperty` Returned if the content property was created successfully.
+     * @response `200` `APIContentProperty` Returned if the content property was created successfully.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the specified page or the page was not found.
      */
     createCommentProperty: (
       commentId: number,
-      data: ContentPropertyCreateRequest,
+      data: APIContentPropertyCreateRequest,
       params: RequestParams = {},
     ) =>
-      this.request<ContentProperty, void>({
+      this.request<APIContentProperty, void>({
         path: `/comments/${commentId}/properties`,
         method: "POST",
         body: data,
@@ -10622,7 +10628,7 @@ export class ConfluenceAPI<
      * @summary Get content property for comment by id
      * @request GET:/comments/{comment-id}/properties/{property-id}
      * @secure
-     * @response `200` `ContentProperty` Returned if the requested content property is successfully retrieved.
+     * @response `200` `APIContentProperty` Returned if the requested content property is successfully retrieved.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the specified comment, the comment was not found, or the property was not found.
@@ -10632,7 +10638,7 @@ export class ConfluenceAPI<
       propertyId: number,
       params: RequestParams = {},
     ) =>
-      this.request<ContentProperty, void>({
+      this.request<APIContentProperty, void>({
         path: `/comments/${commentId}/properties/${propertyId}`,
         method: "GET",
         secure: true,
@@ -10648,7 +10654,7 @@ export class ConfluenceAPI<
      * @summary Update content property for comment by id
      * @request PUT:/comments/{comment-id}/properties/{property-id}
      * @secure
-     * @response `200` `ContentProperty` Returned if the content property was updated successfully.
+     * @response `200` `APIContentProperty` Returned if the content property was updated successfully.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the specified comment or the comment was not found.
@@ -10656,10 +10662,10 @@ export class ConfluenceAPI<
     updateCommentPropertyById: (
       commentId: number,
       propertyId: number,
-      data: ContentPropertyUpdateRequest,
+      data: APIContentPropertyUpdateRequest,
       params: RequestParams = {},
     ) =>
-      this.request<ContentProperty, void>({
+      this.request<APIContentProperty, void>({
         path: `/comments/${commentId}/properties/${propertyId}`,
         method: "PUT",
         body: data,
@@ -10704,8 +10710,8 @@ export class ConfluenceAPI<
  * @request GET:/tasks
  * @secure
  * @response `200` `{
-    results?: (Task)[],
-    _links?: MultiEntityLinks,
+    results?: (APITask)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested tasks are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -10714,7 +10720,7 @@ export class ConfluenceAPI<
     getTasks: (
       query?: {
         /** The content format types to be returned in the `body` field of the response. If available, the representation will be available under a response field of the same name under the `body` field. */
-        "body-format"?: PrimaryBodyRepresentation;
+        "body-format"?: APIPrimaryBodyRepresentation;
         /** Specifies whether to include blank tasks in the response. Defaults to `true`. */
         "include-blank-tasks"?: boolean;
         /** Filters on the status of the task. */
@@ -10799,8 +10805,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: Task[];
-          _links?: MultiEntityLinks;
+          results?: APITask[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -10820,7 +10826,7 @@ export class ConfluenceAPI<
      * @summary Get task by id
      * @request GET:/tasks/{id}
      * @secure
-     * @response `200` `Task` Returned if the requested task is returned.
+     * @response `200` `APITask` Returned if the requested task is returned.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if the calling user does not have permission to view the requested task or the task was not found.
@@ -10829,11 +10835,11 @@ export class ConfluenceAPI<
       id: number,
       query?: {
         /** The content format types to be returned in the `body` field of the response. If available, the representation will be available under a response field of the same name under the `body` field. */
-        "body-format"?: PrimaryBodyRepresentation;
+        "body-format"?: APIPrimaryBodyRepresentation;
       },
       params: RequestParams = {},
     ) =>
-      this.request<Task, void>({
+      this.request<APITask, void>({
         path: `/tasks/${id}`,
         method: "GET",
         query: query,
@@ -10850,7 +10856,7 @@ export class ConfluenceAPI<
      * @summary Update task
      * @request PUT:/tasks/{id}
      * @secure
-     * @response `200` `Task` Returned if the requested task is updated.
+     * @response `200` `APITask` Returned if the requested task is updated.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if: - The provided task does not exist - The user does not have permissions to view the task - The user does not have the needed permissions to update the containing page or blog post in the corresponding space
@@ -10899,11 +10905,11 @@ export class ConfluenceAPI<
       },
       query?: {
         /** The content format types to be returned in the `body` field of the response. If available, the representation will be available under a response field of the same name under the `body` field. */
-        "body-format"?: PrimaryBodyRepresentation;
+        "body-format"?: APIPrimaryBodyRepresentation;
       },
       params: RequestParams = {},
     ) =>
-      this.request<Task, void>({
+      this.request<APITask, void>({
         path: `/tasks/${id}`,
         method: "PUT",
         query: query,
@@ -10923,8 +10929,8 @@ export class ConfluenceAPI<
  * @request POST:/users-bulk
  * @secure
  * @response `200` `{
-    results?: (User)[],
-    _links?: MultiEntityLinks,
+    results?: (APIUser)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the user info is returned for the account IDs. `results` may be empty if no account IDs were found.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -10943,8 +10949,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: User[];
-          _links?: MultiEntityLinks;
+          results?: APIUser[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -11047,12 +11053,12 @@ export class ConfluenceAPI<
      * @summary Get data policy metadata for the workspace
      * @request GET:/data-policies/metadata
      * @secure
-     * @response `200` `DataPolicyMetadata` Returned if the request is successful.
+     * @response `200` `APIDataPolicyMetadata` Returned if the request is successful.
      * @response `400` `void` Returned if the request is not valid.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing.
      */
     getDataPolicyMetadata: (params: RequestParams = {}) =>
-      this.request<DataPolicyMetadata, void>({
+      this.request<APIDataPolicyMetadata, void>({
         path: `/data-policies/metadata`,
         method: "GET",
         secure: true,
@@ -11069,8 +11075,8 @@ export class ConfluenceAPI<
  * @request GET:/data-policies/spaces
  * @secure
  * @response `200` `{
-    results?: (DataPolicySpace)[],
-    _links?: MultiEntityLinks,
+    results?: (APIDataPolicySpace)[],
+    _links?: APIMultiEntityLinks,
 
 }` Returned if the requested spaces are returned.
  * @response `400` `void` Returned if an invalid request is provided.
@@ -11089,7 +11095,7 @@ export class ConfluenceAPI<
          */
         keys?: string[];
         /** Used to sort the result by a particular field. */
-        sort?: SpaceSortOrder;
+        sort?: APISpaceSortOrder;
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
         cursor?: string;
         /**
@@ -11105,8 +11111,8 @@ export class ConfluenceAPI<
     ) =>
       this.request<
         {
-          results?: DataPolicySpace[];
-          _links?: MultiEntityLinks;
+          results?: APIDataPolicySpace[];
+          _links?: APIMultiEntityLinks;
         },
         void
       >({
@@ -11127,13 +11133,13 @@ export class ConfluenceAPI<
      * @summary Get list of classification levels
      * @request GET:/classification-levels
      * @secure
-     * @response `200` `(ClassificationLevel)[]` Returned if classifications levels are returned.
+     * @response `200` `(APIClassificationLevel)[]` Returned if classifications levels are returned.
      * @response `400` `void` Returned if an invalid request is provided.
      * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      * @response `404` `void` Returned if: - Classification levels do not exist - Site's edition does not have entitlement(s) for [data classification](https://support.atlassian.com/security-and-access-policies/docs/what-is-data-classification/) - The calling user does not have permissions to access the Confluence site
      */
     getClassificationLevels: (params: RequestParams = {}) =>
-      this.request<ClassificationLevel[], void>({
+      this.request<APIClassificationLevel[], void>({
         path: `/classification-levels`,
         method: "GET",
         secure: true,

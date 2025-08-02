@@ -11,6 +11,7 @@ const api = await generateApi({
   generateResponses: true,
   generateUnionEnums: true,
   apiClassName: "ConfluenceAPI",
+  typePrefix: "API",
 });
 
 console.log(api.configuration.config);
