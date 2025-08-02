@@ -9,6 +9,7 @@ const api = await generateApi({
   url: "https://dac-static.atlassian.com/cloud/confluence/openapi-v2.v3.json",
   output: path.resolve(__dirname, "./src/api"),
   generateResponses: true,
+  generateUnionEnums: true,
 });
 
-console.log(api);
+console.log(api.configuration.config);

@@ -10,279 +10,214 @@
  * ---------------------------------------------------------------
  */
 
-export enum ClassificationLevelStatus {
-  DRAFT = "DRAFT",
-  PUBLISHED = "PUBLISHED",
-  ARCHIVED = "ARCHIVED",
-}
+export type ClassificationLevelStatus = "DRAFT" | "PUBLISHED" | "ARCHIVED";
 
-export enum ClassificationLevelColor {
-  RED = "RED",
-  RED_BOLD = "RED_BOLD",
-  ORANGE = "ORANGE",
-  YELLOW = "YELLOW",
-  GREEN = "GREEN",
-  BLUE = "BLUE",
-  NAVY = "NAVY",
-  TEAL = "TEAL",
-  PURPLE = "PURPLE",
-  GREY = "GREY",
-  LIME = "LIME",
-}
+export type ClassificationLevelColor =
+  | "RED"
+  | "RED_BOLD"
+  | "ORANGE"
+  | "YELLOW"
+  | "GREEN"
+  | "BLUE"
+  | "NAVY"
+  | "TEAL"
+  | "PURPLE"
+  | "GREY"
+  | "LIME";
 
 /** Inline comment resolution status */
-export enum InlineCommentResolutionStatus {
-  Open = "open",
-  Reopened = "reopened",
-  Resolved = "resolved",
-  Dangling = "dangling",
-}
+export type InlineCommentResolutionStatus =
+  | "open"
+  | "reopened"
+  | "resolved"
+  | "dangling";
 
 /** The sort fields for versions. The default sort direction is ascending. To sort in descending order, append a `-` character before the sort field. For example, `fieldName` or `-fieldName`. */
-export enum VersionSortOrder {
-  ModifiedDate = "modified-date",
-  ValueModifiedDate = "-modified-date",
-}
+export type VersionSortOrder = "modified-date" | "-modified-date";
 
 /** The sort fields for spaces. The default sort direction is ascending. To sort in descending order, append a `-` character before the sort field. For example, `fieldName` or `-fieldName`. */
-export enum SpaceSortOrder {
-  Id = "id",
-  ValueId = "-id",
-  Key = "key",
-  ValueKey = "-key",
-  Name = "name",
-  ValueName = "-name",
-}
+export type SpaceSortOrder = "id" | "-id" | "key" | "-key" | "name" | "-name";
 
 /** The sort fields for pages. The default sort direction is ascending. To sort in descending order, append a `-` character before the sort field. For example, `fieldName` or `-fieldName`. */
-export enum PageSortOrder {
-  Id = "id",
-  ValueId = "-id",
-  CreatedDate = "created-date",
-  ValueCreatedDate = "-created-date",
-  ModifiedDate = "modified-date",
-  ValueModifiedDate = "-modified-date",
-  Title = "title",
-  ValueTitle = "-title",
-}
+export type PageSortOrder =
+  | "id"
+  | "-id"
+  | "created-date"
+  | "-created-date"
+  | "modified-date"
+  | "-modified-date"
+  | "title"
+  | "-title";
 
 /** The sort fields for custom content. The default sort direction is ascending. To sort in descending order, append a `-` character before the sort field. For example, `fieldName` or `-fieldName`. */
-export enum CustomContentSortOrder {
-  Id = "id",
-  ValueId = "-id",
-  CreatedDate = "created-date",
-  ValueCreatedDate = "-created-date",
-  ModifiedDate = "modified-date",
-  ValueModifiedDate = "-modified-date",
-  Title = "title",
-  ValueTitle = "-title",
-}
+export type CustomContentSortOrder =
+  | "id"
+  | "-id"
+  | "created-date"
+  | "-created-date"
+  | "modified-date"
+  | "-modified-date"
+  | "title"
+  | "-title";
 
 /** The sort fields for child custom content. The default sort direction is ascending by id. To sort in descending order, append a `-` character before the sort field. For example, `fieldName` or `-fieldName`. */
-export enum ChildCustomContentSortOrder {
-  CreatedDate = "created-date",
-  ValueCreatedDate = "-created-date",
-  Id = "id",
-  ValueId = "-id",
-  ModifiedDate = "modified-date",
-  ValueModifiedDate = "-modified-date",
-}
+export type ChildCustomContentSortOrder =
+  | "created-date"
+  | "-created-date"
+  | "id"
+  | "-id"
+  | "modified-date"
+  | "-modified-date";
 
 /** The sort fields for child pages. The default sort direction is ascending by child-position. To sort in descending order, append a `-` character before the sort field. For example, `fieldName` or `-fieldName`. */
-export enum ChildPageSortOrder {
-  CreatedDate = "created-date",
-  ValueCreatedDate = "-created-date",
-  Id = "id",
-  ValueId = "-id",
-  ChildPosition = "child-position",
-  ValueChildPosition = "-child-position",
-  ModifiedDate = "modified-date",
-  ValueModifiedDate = "-modified-date",
-}
+export type ChildPageSortOrder =
+  | "created-date"
+  | "-created-date"
+  | "id"
+  | "-id"
+  | "child-position"
+  | "-child-position"
+  | "modified-date"
+  | "-modified-date";
 
 /** The sort fields for labels. The default sort direction is ascending. To sort in descending order, append a `-` character before the sort field. For example, `fieldName` or `-fieldName`. */
-export enum LabelSortOrder {
-  CreatedDate = "created-date",
-  ValueCreatedDate = "-created-date",
-  Id = "id",
-  ValueId = "-id",
-  Name = "name",
-  ValueName = "-name",
-}
+export type LabelSortOrder =
+  | "created-date"
+  | "-created-date"
+  | "id"
+  | "-id"
+  | "name"
+  | "-name";
 
 /** The sort fields for hierarchical content types. The default sort direction is ascending. To sort in descending order, append a `-` character before the sort field. For example, `fieldName` or `-fieldName`. */
-export enum ContentSortOrder {
-  CreatedDate = "created-date",
-  ValueCreatedDate = "-created-date",
-  Id = "id",
-  ValueId = "-id",
-  ModifiedDate = "modified-date",
-  ValueModifiedDate = "-modified-date",
-  ChildPosition = "child-position",
-  ValueChildPosition = "-child-position",
-  Title = "title",
-  ValueTitle = "-title",
-}
+export type ContentSortOrder =
+  | "created-date"
+  | "-created-date"
+  | "id"
+  | "-id"
+  | "modified-date"
+  | "-modified-date"
+  | "child-position"
+  | "-child-position"
+  | "title"
+  | "-title";
 
 /** The sort fields for content properties. The default sort direction is ascending. To sort in descending order, append a `-` character before the sort field. For example, `fieldName` or `-fieldName`. */
-export enum ContentPropertySortOrder {
-  Key = "key",
-  ValueKey = "-key",
-}
+export type ContentPropertySortOrder = "key" | "-key";
 
 /** The sort fields for comments. The default sort direction is ascending. To sort in descending order, append a `-` character before the sort field. For example, `fieldName` or `-fieldName`. */
-export enum CommentSortOrder {
-  CreatedDate = "created-date",
-  ValueCreatedDate = "-created-date",
-  ModifiedDate = "modified-date",
-  ValueModifiedDate = "-modified-date",
-}
+export type CommentSortOrder =
+  | "created-date"
+  | "-created-date"
+  | "modified-date"
+  | "-modified-date";
 
 /** The sort fields for blog posts. The default sort direction is ascending. To sort in descending order, append a `-` character before the sort field. For example, `fieldName` or `-fieldName`. */
-export enum BlogPostSortOrder {
-  Id = "id",
-  ValueId = "-id",
-  CreatedDate = "created-date",
-  ValueCreatedDate = "-created-date",
-  ModifiedDate = "modified-date",
-  ValueModifiedDate = "-modified-date",
-}
+export type BlogPostSortOrder =
+  | "id"
+  | "-id"
+  | "created-date"
+  | "-created-date"
+  | "modified-date"
+  | "-modified-date";
 
 /** The sort fields for attachments. The default sort direction is ascending. To sort in descending order, append a `-` character before the sort field. For example, `fieldName` or `-fieldName`. */
-export enum AttachmentSortOrder {
-  CreatedDate = "created-date",
-  ValueCreatedDate = "-created-date",
-  ModifiedDate = "modified-date",
-  ValueModifiedDate = "-modified-date",
-}
+export type AttachmentSortOrder =
+  | "created-date"
+  | "-created-date"
+  | "modified-date"
+  | "-modified-date";
 
 /** The account status of the user. */
-export enum AccountStatus {
-  Active = "active",
-  Inactive = "inactive",
-  Closed = "closed",
-  Unknown = "unknown",
-}
+export type AccountStatus = "active" | "inactive" | "closed" | "unknown";
 
 /** The account type of the user. */
-export enum AccountType {
-  Atlassian = "atlassian",
-  App = "app",
-  Customer = "customer",
-  Unknown = "unknown",
-}
+export type AccountType = "atlassian" | "app" | "customer" | "unknown";
 
 /** The status of the space. */
-export enum SpaceStatus {
-  Current = "current",
-  Archived = "archived",
-}
+export type SpaceStatus = "current" | "archived";
 
 /** The type of space. */
-export enum SpaceType {
-  Global = "global",
-  Collaboration = "collaboration",
-  KnowledgeBase = "knowledge_base",
-  Personal = "personal",
-}
+export type SpaceType =
+  | "global"
+  | "collaboration"
+  | "knowledge_base"
+  | "personal";
 
 /** The role type. */
-export enum RoleType {
-  SYSTEM = "SYSTEM",
-  CUSTOM = "CUSTOM",
-}
+export type RoleType = "SYSTEM" | "CUSTOM";
 
 /** The principal type. */
-export enum PrincipalType {
-  USER = "USER",
-  GROUP = "GROUP",
-  ACCESS_CLASS = "ACCESS_CLASS",
-}
+export type PrincipalType = "USER" | "GROUP" | "ACCESS_CLASS";
 
 /** The type of ancestor. */
-export enum AncestorType {
-  Page = "page",
-  Whiteboard = "whiteboard",
-  Database = "database",
-  Embed = "embed",
-  Folder = "folder",
-}
+export type AncestorType =
+  | "page"
+  | "whiteboard"
+  | "database"
+  | "embed"
+  | "folder";
 
 /** Content type of the parent, or null if there is no parent. */
-export enum ParentContentType {
-  Page = "page",
-  Whiteboard = "whiteboard",
-  Database = "database",
-  Embed = "embed",
-  Folder = "folder",
-}
+export type ParentContentType =
+  | "page"
+  | "whiteboard"
+  | "database"
+  | "embed"
+  | "folder";
 
 /** The status of the content. */
-export enum OnlyArchivedAndCurrentContentStatus {
-  Current = "current",
-  Archived = "archived",
-}
+export type OnlyArchivedAndCurrentContentStatus = "current" | "archived";
 
 /** The status of the content. */
-export enum BlogPostContentStatus {
-  Current = "current",
-  Draft = "draft",
-  Historical = "historical",
-  Trashed = "trashed",
-  Deleted = "deleted",
-  Any = "any",
-}
+export type BlogPostContentStatus =
+  | "current"
+  | "draft"
+  | "historical"
+  | "trashed"
+  | "deleted"
+  | "any";
 
 /** The status of the content. */
-export enum ContentStatus {
-  Current = "current",
-  Draft = "draft",
-  Archived = "archived",
-  Historical = "historical",
-  Trashed = "trashed",
-  Deleted = "deleted",
-  Any = "any",
-}
+export type ContentStatus =
+  | "current"
+  | "draft"
+  | "archived"
+  | "historical"
+  | "trashed"
+  | "deleted"
+  | "any";
 
 /** The formats a space description can be represented as. A subset of BodyRepresentation. */
-export enum SpaceDescriptionBodyRepresentation {
-  Plain = "plain",
-  View = "view",
-}
+export type SpaceDescriptionBodyRepresentation = "plain" | "view";
 
 /** The formats a custom content body can be represented as. A subset of BodyRepresentation. */
-export enum CustomContentBodyRepresentationSingle {
-  Raw = "raw",
-  Storage = "storage",
-  AtlasDocFormat = "atlas_doc_format",
-  View = "view",
-  ExportView = "export_view",
-  AnonymousExportView = "anonymous_export_view",
-}
+export type CustomContentBodyRepresentationSingle =
+  | "raw"
+  | "storage"
+  | "atlas_doc_format"
+  | "view"
+  | "export_view"
+  | "anonymous_export_view";
 
 /** The formats a custom content body can be represented as. A subset of BodyRepresentation. */
-export enum CustomContentBodyRepresentation {
-  Raw = "raw",
-  Storage = "storage",
-  AtlasDocFormat = "atlas_doc_format",
-}
+export type CustomContentBodyRepresentation =
+  | "raw"
+  | "storage"
+  | "atlas_doc_format";
 
 /** The primary formats a body can be represented as. A subset of BodyRepresentation. These formats are the only allowed formats in certain use cases. */
-export enum PrimaryBodyRepresentationSingle {
-  Storage = "storage",
-  AtlasDocFormat = "atlas_doc_format",
-  View = "view",
-  ExportView = "export_view",
-  AnonymousExportView = "anonymous_export_view",
-  StyledView = "styled_view",
-  Editor = "editor",
-}
+export type PrimaryBodyRepresentationSingle =
+  | "storage"
+  | "atlas_doc_format"
+  | "view"
+  | "export_view"
+  | "anonymous_export_view"
+  | "styled_view"
+  | "editor";
 
 /** The primary formats a body can be represented as. A subset of BodyRepresentation. These formats are the only allowed formats in certain use cases. */
-export enum PrimaryBodyRepresentation {
-  Storage = "storage",
-  AtlasDocFormat = "atlas_doc_format",
-}
+export type PrimaryBodyRepresentation = "storage" | "atlas_doc_format";
 
 export interface AdminKeyResponse {
   /** User identifier. */
