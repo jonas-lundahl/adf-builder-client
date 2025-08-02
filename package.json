@@ -6,7 +6,7 @@
   "author": "",
   "type": "module",
   "scripts": {
-    "start": "node --env-file=.env --experimental-strip-types src/script.ts",
+    "start": "npx tsx --env-file=.env src/script.ts",
     "generate": "node --env-file=.env generate.ts"
   },
   "devDependencies": {
@@ -17,7 +17,6 @@
   },
   "dependencies": {
     "@jonas-lundahl/adf-builder": "^1.1.4",
-    "axios": "^1.11.0",
     "zod": "^4.0.14"
   }
 }
