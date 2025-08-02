@@ -2316,6 +2316,9 @@ export class Api<
      * @name GetAdminKey
      * @summary Get Admin Key
      * @request GET:/admin-key
+     * @response `200` `AdminKeyResponse` Returned if an admin key is currently enabled for the calling user.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not currently have an admin key, if the calling user does not have permission to use admin keys, or if the site is not a Confluence Cloud Premium or Enterprise instance.
      */
     getAdminKey: (params: RequestParams = {}) =>
       this.request<AdminKeyResponse, void>({
@@ -2332,6 +2335,10 @@ export class Api<
      * @name EnableAdminKey
      * @summary Enable Admin Key
      * @request POST:/admin-key
+     * @response `200` `AdminKeyResponse` Returned if a new admin key is successfully issued for the calling user.
+     * @response `400` `void` Returned if the request body contains an invalid `durationInMinutes`.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to use admin keys or if the site is not a Confluence Cloud Premium or Enterprise instance.
      */
     enableAdminKey: (
       data: {
@@ -2359,6 +2366,9 @@ export class Api<
      * @name DisableAdminKey
      * @summary Disable Admin Key
      * @request DELETE:/admin-key
+     * @response `204` `void` Returned if admin key access was successfully disabled for the calling user or if the user did not have an admin key in the first place.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to use admin keys or if the site is not a Confluence Cloud Premium or Enterprise instance.
      */
     disableAdminKey: (params: RequestParams = {}) =>
       this.request<void, void>({
@@ -2369,14 +2379,21 @@ export class Api<
   };
   attachments = {
     /**
-     * @description Returns all attachments. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the container of the attachment.
-     *
-     * @tags Attachment
-     * @name GetAttachments
-     * @summary Get attachments
-     * @request GET:/attachments
-     * @secure
-     */
+ * @description Returns all attachments. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the container of the attachment.
+ *
+ * @tags Attachment
+ * @name GetAttachments
+ * @summary Get attachments
+ * @request GET:/attachments
+ * @secure
+ * @response `200` `{
+    results?: (AttachmentBulk)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested attachments are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ */
     getAttachments: (
       query?: {
         /** Used to sort the result by a particular field. */
@@ -2416,14 +2433,25 @@ export class Api<
       }),
 
     /**
-     * @description Returns a specific attachment. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the attachment's container.
-     *
-     * @tags Attachment
-     * @name GetAttachmentById
-     * @summary Get attachment by id
-     * @request GET:/attachments/{id}
-     * @secure
-     */
+ * @description Returns a specific attachment. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the attachment's container.
+ *
+ * @tags Attachment
+ * @name GetAttachmentById
+ * @summary Get attachment by id
+ * @request GET:/attachments/{id}
+ * @secure
+ * @response `200` `(AttachmentSingle & {
+    _links?: {
+  \** Base url of the Confluence site. *\
+    base?: string,
+
+},
+
+})` Returned if the requested attachment is returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the requested attachment or the attachment was not found.
+ */
     getAttachmentById: (
       id: string,
       query?: {
@@ -2496,6 +2524,10 @@ export class Api<
      * @summary Delete attachment
      * @request DELETE:/attachments/{id}
      * @secure
+     * @response `204` `void` Returned if the attachment was successfully deleted.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if: - The provided attachment does not exist - The user does not have permissions to view the container of the attachment - The user does not have the needed permissions to delete an attachment in the space
      */
     deleteAttachment: (
       id: number,
@@ -2517,14 +2549,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns the labels of specific attachment. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the parent content of the attachment and its corresponding space. Only labels that the user has permission to view will be returned.
-     *
-     * @tags Label
-     * @name GetAttachmentLabels
-     * @summary Get labels for attachment
-     * @request GET:/attachments/{id}/labels
-     * @secure
-     */
+ * @description Returns the labels of specific attachment. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the parent content of the attachment and its corresponding space. Only labels that the user has permission to view will be returned.
+ *
+ * @tags Label
+ * @name GetAttachmentLabels
+ * @summary Get labels for attachment
+ * @request GET:/attachments/{id}/labels
+ * @secure
+ * @response `200` `{
+    results?: (Label)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested labels are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the parent content of the requested attachment or the attachment was not found.
+ */
     getAttachmentLabels: (
       id: number,
       query?: {
@@ -2568,6 +2608,10 @@ export class Api<
      * @summary Get permitted operations for attachment
      * @request GET:/attachments/{id}/operations
      * @secure
+     * @response `200` `PermittedOperationsResponse` Returned if the requested operations are returned.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the parent content of the requested attachment or the attachment was not found.
      */
     getAttachmentOperations: (id: string, params: RequestParams = {}) =>
       this.request<PermittedOperationsResponse, void>({
@@ -2579,14 +2623,22 @@ export class Api<
       }),
 
     /**
-     * @description Retrieves all Content Properties tied to a specified attachment. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the attachment.
-     *
-     * @tags Content Properties
-     * @name GetAttachmentContentProperties
-     * @summary Get content properties for attachment
-     * @request GET:/attachments/{attachment-id}/properties
-     * @secure
-     */
+ * @description Retrieves all Content Properties tied to a specified attachment. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the attachment.
+ *
+ * @tags Content Properties
+ * @name GetAttachmentContentProperties
+ * @summary Get content properties for attachment
+ * @request GET:/attachments/{attachment-id}/properties
+ * @secure
+ * @response `200` `{
+    results?: (ContentProperty)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested content properties are successfully retrieved.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the specified attachment or the attachment was not found.
+ */
     getAttachmentContentProperties: (
       attachmentId: string,
       query?: {
@@ -2630,6 +2682,10 @@ export class Api<
      * @summary Create content property for attachment
      * @request POST:/attachments/{attachment-id}/properties
      * @secure
+     * @response `200` `ContentProperty` Returned if the content property was created successfully.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified attachment or the attachment was not found.
      */
     createAttachmentProperty: (
       attachmentId: string,
@@ -2654,6 +2710,10 @@ export class Api<
      * @summary Get content property for attachment by id
      * @request GET:/attachments/{attachment-id}/properties/{property-id}
      * @secure
+     * @response `200` `ContentProperty` Returned if the requested content property is successfully retrieved.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified attachment,the attachment was not found, or the property was not found.
      */
     getAttachmentContentPropertiesById: (
       attachmentId: string,
@@ -2676,6 +2736,10 @@ export class Api<
      * @summary Update content property for attachment by id
      * @request PUT:/attachments/{attachment-id}/properties/{property-id}
      * @secure
+     * @response `200` `ContentProperty` Returned if the content property was updated successfully.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified attachment or the attachment was not found.
      */
     updateAttachmentPropertyById: (
       attachmentId: string,
@@ -2701,6 +2765,10 @@ export class Api<
      * @summary Delete content property for attachment by id
      * @request DELETE:/attachments/{attachment-id}/properties/{property-id}
      * @secure
+     * @response `204` `void` Returned if the content property was deleted successfully.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified attachment or the attachment was not found.
      */
     deleteAttachmentPropertyById: (
       attachmentId: string,
@@ -2715,14 +2783,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns the versions of specific attachment. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the attachment and its corresponding space.
-     *
-     * @tags Version
-     * @name GetAttachmentVersions
-     * @summary Get attachment versions
-     * @request GET:/attachments/{id}/versions
-     * @secure
-     */
+ * @description Returns the versions of specific attachment. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the attachment and its corresponding space.
+ *
+ * @tags Version
+ * @name GetAttachmentVersions
+ * @summary Get attachment versions
+ * @request GET:/attachments/{id}/versions
+ * @secure
+ * @response `200` `{
+    results?: (AttachmentVersion)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested attachment versions are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the requested page or the page was not found.
+ */
     getAttachmentVersions: (
       id: string,
       query?: {
@@ -2764,6 +2840,10 @@ export class Api<
      * @summary Get version details for attachment version
      * @request GET:/attachments/{attachment-id}/versions/{version-number}
      * @secure
+     * @response `200` `DetailedVersion` Returned if the requested version details are successfully retrieved.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified attachment, the attachment was not found, or the version number does not exist.
      */
     getAttachmentVersionDetails: (
       attachmentId: string,
@@ -2779,14 +2859,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns the comments of the specific attachment. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the attachment and its corresponding containers.
-     *
-     * @tags Comment
-     * @name GetAttachmentComments
-     * @summary Get attachment comments
-     * @request GET:/attachments/{id}/footer-comments
-     * @secure
-     */
+ * @description Returns the comments of the specific attachment. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the attachment and its corresponding containers.
+ *
+ * @tags Comment
+ * @name GetAttachmentComments
+ * @summary Get attachment comments
+ * @request GET:/attachments/{id}/footer-comments
+ * @secure
+ * @response `200` `{
+    results?: (AttachmentCommentModel)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the attachment comments were successfully retrieved
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the attachment or associated containers.
+ */
     getAttachmentComments: (
       id: string,
       query?: {
@@ -2829,14 +2917,21 @@ export class Api<
   };
   blogposts = {
     /**
-     * @description Returns all blog posts. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Only blog posts that the user has permission to view will be returned.
-     *
-     * @tags Blog Post
-     * @name GetBlogPosts
-     * @summary Get blog posts
-     * @request GET:/blogposts
-     * @secure
-     */
+ * @description Returns all blog posts. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Only blog posts that the user has permission to view will be returned.
+ *
+ * @tags Blog Post
+ * @name GetBlogPosts
+ * @summary Get blog posts
+ * @request GET:/blogposts
+ * @secure
+ * @response `200` `{
+    results?: (BlogPostBulk)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested blog posts are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ */
     getBlogPosts: (
       query?: {
         /**
@@ -2886,14 +2981,26 @@ export class Api<
       }),
 
     /**
-     * @description Creates a new blog post in the space specified by the spaceId. By default this will create the blog post as a non-draft, unless the status is specified as draft. If creating a non-draft, the title must not be empty. Currently only supports the storage representation specified in the body.representation enums below
-     *
-     * @tags Blog Post
-     * @name CreateBlogPost
-     * @summary Create blog post
-     * @request POST:/blogposts
-     * @secure
-     */
+ * @description Creates a new blog post in the space specified by the spaceId. By default this will create the blog post as a non-draft, unless the status is specified as draft. If creating a non-draft, the title must not be empty. Currently only supports the storage representation specified in the body.representation enums below
+ *
+ * @tags Blog Post
+ * @name CreateBlogPost
+ * @summary Create blog post
+ * @request POST:/blogposts
+ * @secure
+ * @response `200` `(BlogPostSingle & {
+    _links?: {
+  \** Base url of the Confluence site. *\
+    base?: string,
+
+},
+
+})` Returned if the blog post was created successfully.
+ * @response `400` `void` Returned if invalid values were passed in for any of the enums, a REQUIRED parameter was missing, or if the given title is a duplicate in the space
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request
+ * @response `404` `void` Returned if: - The provided space does not exist - The user does not have permissions to view the space - The user does not have the needed permissions to create a blog post in the provided space
+ * @response `413` `void` Returned if the request is too large in size (over 5 MB)
+ */
     createBlogPost: (
       data: {
         /** ID of the space */
@@ -2934,14 +3041,25 @@ export class Api<
       }),
 
     /**
-     * @description Returns a specific blog post. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the blog post and its corresponding space.
-     *
-     * @tags Blog Post
-     * @name GetBlogPostById
-     * @summary Get blog post by id
-     * @request GET:/blogposts/{id}
-     * @secure
-     */
+ * @description Returns a specific blog post. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the blog post and its corresponding space.
+ *
+ * @tags Blog Post
+ * @name GetBlogPostById
+ * @summary Get blog post by id
+ * @request GET:/blogposts/{id}
+ * @secure
+ * @response `200` `(BlogPostSingle & {
+    _links?: {
+  \** Base url of the Confluence site. *\
+    base?: string,
+
+},
+
+})` Returned if the requested blog post is returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the requested blog post or the blog post was not found.
+ */
     getBlogPostById: (
       id: number,
       query?: {
@@ -3033,14 +3151,25 @@ export class Api<
       }),
 
     /**
-     * @description Update a blog post by id. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the blog post and its corresponding space. Permission to update blog posts in the space.
-     *
-     * @tags Blog Post
-     * @name UpdateBlogPost
-     * @summary Update blog post
-     * @request PUT:/blogposts/{id}
-     * @secure
-     */
+ * @description Update a blog post by id. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the blog post and its corresponding space. Permission to update blog posts in the space.
+ *
+ * @tags Blog Post
+ * @name UpdateBlogPost
+ * @summary Update blog post
+ * @request PUT:/blogposts/{id}
+ * @secure
+ * @response `200` `(BlogPostSingle & {
+    _links?: {
+  \** Base url of the Confluence site. *\
+    base?: string,
+
+},
+
+})` Returned if the requested blog post is successfully updated.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if: - The provided blog post does not exist - The user does not have permissions to view the blog post - The user does not have the needed permissions to update a blog post in the space
+ */
     updateBlogPost: (
       id: number,
       data: {
@@ -3104,6 +3233,10 @@ export class Api<
      * @summary Delete blog post
      * @request DELETE:/blogposts/{id}
      * @secure
+     * @response `204` `void` Returned if the blog post was successfully deleted.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if: - The provided blog post does not exist - The user does not have permissions to view the blog post - The user does not have the needed permissions to delete a blog post in the space
      */
     deleteBlogPost: (
       id: number,
@@ -3130,14 +3263,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns the attachments of specific blog post. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the blog post and its corresponding space.
-     *
-     * @tags Attachment
-     * @name GetBlogpostAttachments
-     * @summary Get attachments for blog post
-     * @request GET:/blogposts/{id}/attachments
-     * @secure
-     */
+ * @description Returns the attachments of specific blog post. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the blog post and its corresponding space.
+ *
+ * @tags Attachment
+ * @name GetBlogpostAttachments
+ * @summary Get attachments for blog post
+ * @request GET:/blogposts/{id}/attachments
+ * @secure
+ * @response `200` `{
+    results?: (AttachmentBulk)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested attachments are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the requested blog post or the blog post was not found.
+ */
     getBlogpostAttachments: (
       id: number,
       query?: {
@@ -3178,14 +3319,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns all custom content for a given type within a given blogpost. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the custom content, the container of the custom content (blog post), and the corresponding space.
-     *
-     * @tags Custom Content
-     * @name GetCustomContentByTypeInBlogPost
-     * @summary Get custom content by type in blog post
-     * @request GET:/blogposts/{id}/custom-content
-     * @secure
-     */
+ * @description Returns all custom content for a given type within a given blogpost. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the custom content, the container of the custom content (blog post), and the corresponding space.
+ *
+ * @tags Custom Content
+ * @name GetCustomContentByTypeInBlogPost
+ * @summary Get custom content by type in blog post
+ * @request GET:/blogposts/{id}/custom-content
+ * @secure
+ * @response `200` `{
+    results?: (CustomContentBulk)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested custom content is returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the given blog post is not found. Returned if the type of custom content is not found. Note, this is distinct from the type being present, but no instances of the type, which would be a 200 with empty results.
+ */
     getCustomContentByTypeInBlogPost: (
       id: number,
       query: {
@@ -3228,14 +3377,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns the labels of specific blog post. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the blog post and its corresponding space. Only labels that the user has permission to view will be returned.
-     *
-     * @tags Label
-     * @name GetBlogPostLabels
-     * @summary Get labels for blog post
-     * @request GET:/blogposts/{id}/labels
-     * @secure
-     */
+ * @description Returns the labels of specific blog post. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the blog post and its corresponding space. Only labels that the user has permission to view will be returned.
+ *
+ * @tags Label
+ * @name GetBlogPostLabels
+ * @summary Get labels for blog post
+ * @request GET:/blogposts/{id}/labels
+ * @secure
+ * @response `200` `{
+    results?: (Label)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested labels are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the requested blog post or the blog post was not found.
+ */
     getBlogPostLabels: (
       id: number,
       query?: {
@@ -3272,14 +3429,25 @@ export class Api<
       }),
 
     /**
-     * @description Returns the count of likes of specific blog post. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the blog post and its corresponding space.
-     *
-     * @tags Like
-     * @name GetBlogPostLikeCount
-     * @summary Get like count for blog post
-     * @request GET:/blogposts/{id}/likes/count
-     * @secure
-     */
+ * @description Returns the count of likes of specific blog post. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the blog post and its corresponding space.
+ *
+ * @tags Like
+ * @name GetBlogPostLikeCount
+ * @summary Get like count for blog post
+ * @request GET:/blogposts/{id}/likes/count
+ * @secure
+ * @response `200` `{
+  \**
+   * The count number
+   * @format int64
+   *\
+    count?: number,
+
+}` Returned if the requested count is returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the requested blog post or the blog post was not found.
+ */
     getBlogPostLikeCount: (id: number, params: RequestParams = {}) =>
       this.request<
         {
@@ -3299,14 +3467,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns the account IDs of likes of specific blog post. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the blog post and its corresponding space.
-     *
-     * @tags Like
-     * @name GetBlogPostLikeUsers
-     * @summary Get account IDs of likes for blog post
-     * @request GET:/blogposts/{id}/likes/users
-     * @secure
-     */
+ * @description Returns the account IDs of likes of specific blog post. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the blog post and its corresponding space.
+ *
+ * @tags Like
+ * @name GetBlogPostLikeUsers
+ * @summary Get account IDs of likes for blog post
+ * @request GET:/blogposts/{id}/likes/users
+ * @secure
+ * @response `200` `{
+    results?: (Like)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested account IDs are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the requested blog post or the blog post was not found.
+ */
     getBlogPostLikeUsers: (
       id: number,
       query?: {
@@ -3339,14 +3515,22 @@ export class Api<
       }),
 
     /**
-     * @description Retrieves all Content Properties tied to a specified blog post. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the blog post.
-     *
-     * @tags Content Properties
-     * @name GetBlogpostContentProperties
-     * @summary Get content properties for blog post
-     * @request GET:/blogposts/{blogpost-id}/properties
-     * @secure
-     */
+ * @description Retrieves all Content Properties tied to a specified blog post. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the blog post.
+ *
+ * @tags Content Properties
+ * @name GetBlogpostContentProperties
+ * @summary Get content properties for blog post
+ * @request GET:/blogposts/{blogpost-id}/properties
+ * @secure
+ * @response `200` `{
+    results?: (ContentProperty)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested content properties are successfully retrieved.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the specified blog post or the blog post was not found.
+ */
     getBlogpostContentProperties: (
       blogpostId: number,
       query?: {
@@ -3390,6 +3574,10 @@ export class Api<
      * @summary Create content property for blog post
      * @request POST:/blogposts/{blogpost-id}/properties
      * @secure
+     * @response `200` `ContentProperty` Returned if the content property was created successfully.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified blog post or the blog post was not found.
      */
     createBlogpostProperty: (
       blogpostId: number,
@@ -3414,6 +3602,10 @@ export class Api<
      * @summary Get content property for blog post by id
      * @request GET:/blogposts/{blogpost-id}/properties/{property-id}
      * @secure
+     * @response `200` `ContentProperty` Returned if the requested content property is successfully retrieved.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified blog post,the blog post was not found, or the property was not found.
      */
     getBlogpostContentPropertiesById: (
       blogpostId: number,
@@ -3436,6 +3628,10 @@ export class Api<
      * @summary Update content property for blog post by id
      * @request PUT:/blogposts/{blogpost-id}/properties/{property-id}
      * @secure
+     * @response `200` `ContentProperty` Returned if the content property was updated successfully.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified blog post or the blog post was not found.
      */
     updateBlogpostPropertyById: (
       blogpostId: number,
@@ -3461,6 +3657,10 @@ export class Api<
      * @summary Delete content property for blogpost by id
      * @request DELETE:/blogposts/{blogpost-id}/properties/{property-id}
      * @secure
+     * @response `204` `void` Returned if the content property was deleted successfully.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified blog post or the blog post was not found.
      */
     deleteBlogpostPropertyById: (
       blogpostId: number,
@@ -3482,6 +3682,10 @@ export class Api<
      * @summary Get permitted operations for blog post
      * @request GET:/blogposts/{id}/operations
      * @secure
+     * @response `200` `PermittedOperationsResponse` Returned if the requested operations are returned.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the parent content of the requested blog post or the blog post was not found.
      */
     getBlogPostOperations: (id: number, params: RequestParams = {}) =>
       this.request<PermittedOperationsResponse, void>({
@@ -3493,14 +3697,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns the versions of specific blog post. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the blog post and its corresponding space.
-     *
-     * @tags Version
-     * @name GetBlogPostVersions
-     * @summary Get blog post versions
-     * @request GET:/blogposts/{id}/versions
-     * @secure
-     */
+ * @description Returns the versions of specific blog post. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the blog post and its corresponding space.
+ *
+ * @tags Version
+ * @name GetBlogPostVersions
+ * @summary Get blog post versions
+ * @request GET:/blogposts/{id}/versions
+ * @secure
+ * @response `200` `{
+    results?: (BlogPostVersion)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested blog post versions are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the requested page or the page was not found.
+ */
     getBlogPostVersions: (
       id: number,
       query?: {
@@ -3544,6 +3756,10 @@ export class Api<
      * @summary Get version details for blog post version
      * @request GET:/blogposts/{blogpost-id}/versions/{version-number}
      * @secure
+     * @response `200` `DetailedVersion` Returned if the requested version details are successfully retrieved.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified blog post, the blog post was not found, or the version number does not exist.
      */
     getBlogPostVersionDetails: (
       blogpostId: number,
@@ -3566,6 +3782,8 @@ export class Api<
      * @summary Redact Content in a Confluence Blog Post
      * @request POST:/blogposts/{id}/redact
      * @secure
+     * @response `202` `RedactionResponse` Redaction Accepted. The response contains details about the redactions that were applied.
+     * @response `400` `void` Invalid request. This can be thrown if - createdAt field is out of date - JSON pointers are invalid
      */
     postRedactBlog: (
       id: number,
@@ -3596,14 +3814,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns the root footer comments of specific blog post. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the blog post and its corresponding space.
-     *
-     * @tags Comment
-     * @name GetBlogPostFooterComments
-     * @summary Get footer comments for blog post
-     * @request GET:/blogposts/{id}/footer-comments
-     * @secure
-     */
+ * @description Returns the root footer comments of specific blog post. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the blog post and its corresponding space.
+ *
+ * @tags Comment
+ * @name GetBlogPostFooterComments
+ * @summary Get footer comments for blog post
+ * @request GET:/blogposts/{id}/footer-comments
+ * @secure
+ * @response `200` `{
+    results?: (BlogPostCommentModel)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested footer comments are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the requested blog post or the blog post was not found.
+ */
     getBlogPostFooterComments: (
       id: number,
       query?: {
@@ -3642,14 +3868,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns the root inline comments of specific blog post. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the blog post and its corresponding space.
-     *
-     * @tags Comment
-     * @name GetBlogPostInlineComments
-     * @summary Get inline comments for blog post
-     * @request GET:/blogposts/{id}/inline-comments
-     * @secure
-     */
+ * @description Returns the root inline comments of specific blog post. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the blog post and its corresponding space.
+ *
+ * @tags Comment
+ * @name GetBlogPostInlineComments
+ * @summary Get inline comments for blog post
+ * @request GET:/blogposts/{id}/inline-comments
+ * @secure
+ * @response `200` `{
+    results?: (BlogPostInlineCommentModel)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested inline comments are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the requested blog post or the blog post was not found.
+ */
     getBlogPostInlineComments: (
       id: number,
       query?: {
@@ -3697,6 +3931,10 @@ export class Api<
      * @summary Get blog post classification level
      * @request GET:/blogposts/{id}/classification-level
      * @secure
+     * @response `200` `ClassificationLevel` Returned if the requested classification level for a blog post is returned.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if: - Blog post does not have a classification level applied - Site's edition does not have entitlement(s) for [data classification](https://support.atlassian.com/security-and-access-policies/docs/what-is-data-classification/) - The calling user does not have permission to view the specified blog post or the blog post was not found - The calling user does not have permission to edit the specified blog post when trying to fetch classification level for a draft
      */
     getBlogPostClassificationLevel: (
       id: number,
@@ -3726,6 +3964,10 @@ export class Api<
      * @summary Update blog post classification level
      * @request PUT:/blogposts/{id}/classification-level
      * @secure
+     * @response `204` `void` Returned if the classification level was successfully updated.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if: - Site's edition does not have entitlement(s) for [data classification](https://support.atlassian.com/security-and-access-policies/docs/what-is-data-classification/) - The calling user does not have permission to edit the specified blog post or the blog post was not found
      */
     putBlogPostClassificationLevel: (
       id: number,
@@ -3753,6 +3995,10 @@ export class Api<
      * @summary Reset blog post classification level
      * @request POST:/blogposts/{id}/classification-level/reset
      * @secure
+     * @response `204` `void` Returned if the classification level was successfully reset.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if: - Site's edition does not have entitlement(s) for [data classification](https://support.atlassian.com/security-and-access-policies/docs/what-is-data-classification/) - The calling user does not have permission to edit the specified blog post or the blog post was not found
      */
     postBlogPostClassificationLevel: (
       id: number,
@@ -3779,6 +4025,9 @@ export class Api<
      * @summary Convert content ids to content types
      * @request POST:/content/convert-ids-to-types
      * @secure
+     * @response `200` `ContentIdToContentTypeResponse` Returned if the requested content ids are successfully converted to their content types
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
      */
     convertContentIdsToContentTypes: (
       data: {
@@ -3801,14 +4050,22 @@ export class Api<
   };
   customContent = {
     /**
-     * @description Returns all custom content for a given type. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the custom content, the container of the custom content, and the corresponding space (if different from the container).
-     *
-     * @tags Custom Content
-     * @name GetCustomContentByType
-     * @summary Get custom content by type
-     * @request GET:/custom-content
-     * @secure
-     */
+ * @description Returns all custom content for a given type. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the custom content, the container of the custom content, and the corresponding space (if different from the container).
+ *
+ * @tags Custom Content
+ * @name GetCustomContentByType
+ * @summary Get custom content by type
+ * @request GET:/custom-content
+ * @secure
+ * @response `200` `{
+    results?: (CustomContentBulk)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested custom content is returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the type of custom content is not found. Note, this is distinct from the type being present, but no instances of the type, which would be a 200 with empty results.
+ */
     getCustomContentByType: (
       query: {
         /** The type of custom content being requested. See: https://developer.atlassian.com/cloud/confluence/custom-content/ for additional details on custom content. */
@@ -3860,14 +4117,25 @@ export class Api<
       }),
 
     /**
-     * @description Creates a new custom content in the given space, page, blogpost or other custom content. Only one of `spaceId`, `pageId`, `blogPostId`, or `customContentId` is required in the request body. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page or blogpost and its corresponding space. Permission to create custom content in the space.
-     *
-     * @tags Custom Content
-     * @name CreateCustomContent
-     * @summary Create custom content
-     * @request POST:/custom-content
-     * @secure
-     */
+ * @description Creates a new custom content in the given space, page, blogpost or other custom content. Only one of `spaceId`, `pageId`, `blogPostId`, or `customContentId` is required in the request body. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page or blogpost and its corresponding space. Permission to create custom content in the space.
+ *
+ * @tags Custom Content
+ * @name CreateCustomContent
+ * @summary Create custom content
+ * @request POST:/custom-content
+ * @secure
+ * @response `201` `(CustomContentSingle & {
+    _links?: {
+  \** Base url of the Confluence site. *\
+    base?: string,
+
+},
+
+})` Returned if the requested custom content is created successfully.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the type of custom content is not found.
+ */
     createCustomContent: (
       data: {
         /** Type of custom content. */
@@ -3906,14 +4174,25 @@ export class Api<
       }),
 
     /**
-     * @description Returns a specific piece of custom content. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the custom content, the container of the custom content, and the corresponding space (if different from the container).
-     *
-     * @tags Custom Content
-     * @name GetCustomContentById
-     * @summary Get custom content by id
-     * @request GET:/custom-content/{id}
-     * @secure
-     */
+ * @description Returns a specific piece of custom content. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the custom content, the container of the custom content, and the corresponding space (if different from the container).
+ *
+ * @tags Custom Content
+ * @name GetCustomContentById
+ * @summary Get custom content by id
+ * @request GET:/custom-content/{id}
+ * @secure
+ * @response `200` `(CustomContentSingle & {
+    _links?: {
+  \** Base url of the Confluence site. *\
+    base?: string,
+
+},
+
+})` Returned if the requested custom content is returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the requested custom content or the custom content was not found.
+ */
     getCustomContentById: (
       id: number,
       query?: {
@@ -3985,14 +4264,25 @@ export class Api<
       }),
 
     /**
-     * @description Update a custom content by id. At most one of `spaceId`, `pageId`, `blogPostId`, or `customContentId` is allowed in the request body. Note that if `spaceId` is specified, it must be the same as the `spaceId` used for creating the custom content as moving custom content to a different space is not supported. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page or blogpost and its corresponding space. Permission to update custom content in the space.
-     *
-     * @tags Custom Content
-     * @name UpdateCustomContent
-     * @summary Update custom content
-     * @request PUT:/custom-content/{id}
-     * @secure
-     */
+ * @description Update a custom content by id. At most one of `spaceId`, `pageId`, `blogPostId`, or `customContentId` is allowed in the request body. Note that if `spaceId` is specified, it must be the same as the `spaceId` used for creating the custom content as moving custom content to a different space is not supported. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page or blogpost and its corresponding space. Permission to update custom content in the space.
+ *
+ * @tags Custom Content
+ * @name UpdateCustomContent
+ * @summary Update custom content
+ * @request PUT:/custom-content/{id}
+ * @secure
+ * @response `200` `(CustomContentSingle & {
+    _links?: {
+  \** Base url of the Confluence site. *\
+    base?: string,
+
+},
+
+})` Returned if the requested custom content is updated successfully.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the type of custom content is not found.
+ */
     updateCustomContent: (
       id: number,
       data: {
@@ -4050,6 +4340,10 @@ export class Api<
      * @summary Delete custom content
      * @request DELETE:/custom-content/{id}
      * @secure
+     * @response `204` `void` Returned if the custom content was deleted.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the custom content is not found.
      */
     deleteCustomContent: (
       id: number,
@@ -4071,14 +4365,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns the attachments of specific custom content. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the custom content and its corresponding space.
-     *
-     * @tags Attachment
-     * @name GetCustomContentAttachments
-     * @summary Get attachments for custom content
-     * @request GET:/custom-content/{id}/attachments
-     * @secure
-     */
+ * @description Returns the attachments of specific custom content. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the custom content and its corresponding space.
+ *
+ * @tags Attachment
+ * @name GetCustomContentAttachments
+ * @summary Get attachments for custom content
+ * @request GET:/custom-content/{id}/attachments
+ * @secure
+ * @response `200` `{
+    results?: (AttachmentBulk)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested attachments are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the requested custom content or the custom content was not found.
+ */
     getCustomContentAttachments: (
       id: number,
       query?: {
@@ -4119,14 +4421,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns the comments of the specific custom content. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the custom content and its corresponding containers.
-     *
-     * @tags Comment
-     * @name GetCustomContentComments
-     * @summary Get custom content comments
-     * @request GET:/custom-content/{id}/footer-comments
-     * @secure
-     */
+ * @description Returns the comments of the specific custom content. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the custom content and its corresponding containers.
+ *
+ * @tags Comment
+ * @name GetCustomContentComments
+ * @summary Get custom content comments
+ * @request GET:/custom-content/{id}/footer-comments
+ * @secure
+ * @response `200` `{
+    results?: (CustomContentCommentModel)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the custom content comments were successfully retrieved
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the custom content or associated containers.
+ */
     getCustomContentComments: (
       id: number,
       query?: {
@@ -4163,14 +4473,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns the labels for a specific piece of custom content. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the custom content and its corresponding space. Only labels that the user has permission to view will be returned.
-     *
-     * @tags Label
-     * @name GetCustomContentLabels
-     * @summary Get labels for custom content
-     * @request GET:/custom-content/{id}/labels
-     * @secure
-     */
+ * @description Returns the labels for a specific piece of custom content. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the custom content and its corresponding space. Only labels that the user has permission to view will be returned.
+ *
+ * @tags Label
+ * @name GetCustomContentLabels
+ * @summary Get labels for custom content
+ * @request GET:/custom-content/{id}/labels
+ * @secure
+ * @response `200` `{
+    results?: (Label)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested labels are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the requested page or the page was not found.
+ */
     getCustomContentLabels: (
       id: number,
       query?: {
@@ -4214,6 +4532,10 @@ export class Api<
      * @summary Get permitted operations for custom content
      * @request GET:/custom-content/{id}/operations
      * @secure
+     * @response `200` `PermittedOperationsResponse` Returned if the requested operations are returned.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the parent content of the requested custom content or the custom content was not found.
      */
     getCustomContentOperations: (id: number, params: RequestParams = {}) =>
       this.request<PermittedOperationsResponse, void>({
@@ -4225,14 +4547,22 @@ export class Api<
       }),
 
     /**
-     * @description Retrieves Content Properties tied to a specified custom content. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the custom content.
-     *
-     * @tags Content Properties
-     * @name GetCustomContentContentProperties
-     * @summary Get content properties for custom content
-     * @request GET:/custom-content/{custom-content-id}/properties
-     * @secure
-     */
+ * @description Retrieves Content Properties tied to a specified custom content. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the custom content.
+ *
+ * @tags Content Properties
+ * @name GetCustomContentContentProperties
+ * @summary Get content properties for custom content
+ * @request GET:/custom-content/{custom-content-id}/properties
+ * @secure
+ * @response `200` `{
+    results?: (ContentProperty)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested content properties are successfully retrieved.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the specified custom content or the custom content was not found.
+ */
     getCustomContentContentProperties: (
       customContentId: number,
       query?: {
@@ -4276,6 +4606,10 @@ export class Api<
      * @summary Create content property for custom content
      * @request POST:/custom-content/{custom-content-id}/properties
      * @secure
+     * @response `200` `ContentProperty` Returned if the content property was created successfully.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified custom content or the custom content was not found.
      */
     createCustomContentProperty: (
       customContentId: number,
@@ -4300,6 +4634,10 @@ export class Api<
      * @summary Get content property for custom content by id
      * @request GET:/custom-content/{custom-content-id}/properties/{property-id}
      * @secure
+     * @response `200` `ContentProperty` Returned if the requested content property is successfully retrieved.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified custom content, the custom content was not found, or the property was not found.
      */
     getCustomContentContentPropertiesById: (
       customContentId: number,
@@ -4322,6 +4660,10 @@ export class Api<
      * @summary Update content property for custom content by id
      * @request PUT:/custom-content/{custom-content-id}/properties/{property-id}
      * @secure
+     * @response `200` `ContentProperty` Returned if the content property was updated successfully.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified custom content or the custom content was not found.
      */
     updateCustomContentPropertyById: (
       customContentId: number,
@@ -4347,6 +4689,10 @@ export class Api<
      * @summary Delete content property for custom content by id
      * @request DELETE:/custom-content/{custom-content-id}/properties/{property-id}
      * @secure
+     * @response `204` `void` Returned if the content property was deleted successfully.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified custom content or the custom content was not found.
      */
     deleteCustomContentPropertyById: (
       customContentId: number,
@@ -4361,14 +4707,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns the versions of specific custom content. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the custom content and its corresponding page and space.
-     *
-     * @tags Version
-     * @name GetCustomContentVersions
-     * @summary Get custom content versions
-     * @request GET:/custom-content/{custom-content-id}/versions
-     * @secure
-     */
+ * @description Returns the versions of specific custom content. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the custom content and its corresponding page and space.
+ *
+ * @tags Version
+ * @name GetCustomContentVersions
+ * @summary Get custom content versions
+ * @request GET:/custom-content/{custom-content-id}/versions
+ * @secure
+ * @response `200` `{
+    results?: (CustomContentVersion)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested custom content versions are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the requested custom content or the custom content was not found.
+ */
     getCustomContentVersions: (
       customContentId: number,
       query?: {
@@ -4416,6 +4770,10 @@ export class Api<
      * @summary Get version details for custom content version
      * @request GET:/custom-content/{custom-content-id}/versions/{version-number}
      * @secure
+     * @response `200` `DetailedVersion` Returned if the requested version details are successfully retrieved.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified custom content, the custom content was not found, or the version number does not exist.
      */
     getCustomContentVersionDetails: (
       customContentId: number,
@@ -4431,14 +4789,21 @@ export class Api<
       }),
 
     /**
-     * @description Returns all child custom content for given custom content id. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Only custom content that the user has permission to view will be returned.
-     *
-     * @tags Children
-     * @name GetChildCustomContent
-     * @summary Get child custom content
-     * @request GET:/custom-content/{id}/children
-     * @secure
-     */
+ * @description Returns all child custom content for given custom content id. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Only custom content that the user has permission to view will be returned.
+ *
+ * @tags Children
+ * @name GetChildCustomContent
+ * @summary Get child custom content
+ * @request GET:/custom-content/{id}/children
+ * @secure
+ * @response `200` `{
+    results?: (ChildCustomContent)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested child custom content are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ */
     getChildCustomContent: (
       id: number,
       query?: {
@@ -4474,14 +4839,21 @@ export class Api<
   };
   labels = {
     /**
-     * @description Returns all labels. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Only labels that the user has permission to view will be returned.
-     *
-     * @tags Label
-     * @name GetLabels
-     * @summary Get labels
-     * @request GET:/labels
-     * @secure
-     */
+ * @description Returns all labels. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Only labels that the user has permission to view will be returned.
+ *
+ * @tags Label
+ * @name GetLabels
+ * @summary Get labels
+ * @request GET:/labels
+ * @secure
+ * @response `200` `{
+    results?: (Label)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested labels are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ */
     getLabels: (
       query?: {
         /** Filters on label ID. Multiple IDs can be specified as a comma-separated list. */
@@ -4519,14 +4891,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns the attachments of specified label. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the attachment and its corresponding space.
-     *
-     * @tags Attachment
-     * @name GetLabelAttachments
-     * @summary Get attachments for label
-     * @request GET:/labels/{id}/attachments
-     * @secure
-     */
+ * @description Returns the attachments of specified label. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the attachment and its corresponding space.
+ *
+ * @tags Attachment
+ * @name GetLabelAttachments
+ * @summary Get attachments for label
+ * @request GET:/labels/{id}/attachments
+ * @secure
+ * @response `200` `{
+    results?: (AttachmentBulk)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested attachments for specified label were successfully fetched.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the requested label or label was not found.
+ */
     getLabelAttachments: (
       id: number,
       query?: {
@@ -4561,14 +4941,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns the blogposts of specified label. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page and its corresponding space.
-     *
-     * @tags Blog Post
-     * @name GetLabelBlogPosts
-     * @summary Get blog posts for label
-     * @request GET:/labels/{id}/blogposts
-     * @secure
-     */
+ * @description Returns the blogposts of specified label. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page and its corresponding space.
+ *
+ * @tags Blog Post
+ * @name GetLabelBlogPosts
+ * @summary Get blog posts for label
+ * @request GET:/labels/{id}/blogposts
+ * @secure
+ * @response `200` `{
+    results?: (BlogPostBulk)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested blog posts for specified label were successfully fetched.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the requested label or label was not found.
+ */
     getLabelBlogPosts: (
       id: number,
       query?: {
@@ -4610,14 +4998,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns the pages of specified label. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page and its corresponding space.
-     *
-     * @tags Page
-     * @name GetLabelPages
-     * @summary Get pages for label
-     * @request GET:/labels/{id}/pages
-     * @secure
-     */
+ * @description Returns the pages of specified label. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page and its corresponding space.
+ *
+ * @tags Page
+ * @name GetLabelPages
+ * @summary Get pages for label
+ * @request GET:/labels/{id}/pages
+ * @secure
+ * @response `200` `{
+    results?: (PageBulk)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested pages for specified label were successfully fetched.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the requested label or label was not found.
+ */
     getLabelPages: (
       id: number,
       query?: {
@@ -4660,14 +5056,21 @@ export class Api<
   };
   pages = {
     /**
-     * @description Returns all pages. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Only pages that the user has permission to view will be returned.
-     *
-     * @tags Page
-     * @name GetPages
-     * @summary Get pages
-     * @request GET:/pages
-     * @secure
-     */
+ * @description Returns all pages. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Only pages that the user has permission to view will be returned.
+ *
+ * @tags Page
+ * @name GetPages
+ * @summary Get pages
+ * @request GET:/pages
+ * @secure
+ * @response `200` `{
+    results?: (PageBulk)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested pages are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ */
     getPages: (
       query?: {
         /**
@@ -4719,14 +5122,26 @@ export class Api<
       }),
 
     /**
-     * @description Creates a page in the space. Pages are created as published by default unless specified as a draft in the status field. If creating a published page, the title must be specified. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the corresponding space. Permission to create a page in the space.
-     *
-     * @tags Page
-     * @name CreatePage
-     * @summary Create page
-     * @request POST:/pages
-     * @secure
-     */
+ * @description Creates a page in the space. Pages are created as published by default unless specified as a draft in the status field. If creating a published page, the title must be specified. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the corresponding space. Permission to create a page in the space.
+ *
+ * @tags Page
+ * @name CreatePage
+ * @summary Create page
+ * @request POST:/pages
+ * @secure
+ * @response `200` `(PageSingle & {
+    _links?: {
+  \** Base url of the Confluence site. *\
+    base?: string,
+
+},
+
+})` Returned if the page was successfully created.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if: - The space does not exist - The user does not have permissions to view the space - The user does not have the needed permissions to create a page in the provided space
+ * @response `413` `void` Returned if the request is too large in size (over 5 MB).
+ */
     createPage: (
       data: {
         /** ID of the space. */
@@ -4784,14 +5199,25 @@ export class Api<
       }),
 
     /**
-     * @description Returns a specific page. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the page and its corresponding space.
-     *
-     * @tags Page
-     * @name GetPageById
-     * @summary Get page by id
-     * @request GET:/pages/{id}
-     * @secure
-     */
+ * @description Returns a specific page. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the page and its corresponding space.
+ *
+ * @tags Page
+ * @name GetPageById
+ * @summary Get page by id
+ * @request GET:/pages/{id}
+ * @secure
+ * @response `200` `(PageSingle & {
+    _links?: {
+  \** Base url of the Confluence site. *\
+    base?: string,
+
+},
+
+})` Returned if the requested page is returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the requested page or the page was not found.
+ */
     getPageById: (
       id: number,
       query?: {
@@ -4895,14 +5321,25 @@ export class Api<
       }),
 
     /**
-     * @description Update a page by id. When the "current" version is updated, the provided body content is considered as the latest version. This latest body content will be attempted to be merged into the draft version through a content reconciliation algorithm. If two versions are significantly diverged, the latest provided content may entirely override what was previously in the draft. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the page and its corresponding space. Permission to update pages in the space.
-     *
-     * @tags Page
-     * @name UpdatePage
-     * @summary Update page
-     * @request PUT:/pages/{id}
-     * @secure
-     */
+ * @description Update a page by id. When the "current" version is updated, the provided body content is considered as the latest version. This latest body content will be attempted to be merged into the draft version through a content reconciliation algorithm. If two versions are significantly diverged, the latest provided content may entirely override what was previously in the draft. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the page and its corresponding space. Permission to update pages in the space.
+ *
+ * @tags Page
+ * @name UpdatePage
+ * @summary Update page
+ * @request PUT:/pages/{id}
+ * @secure
+ * @response `200` `(PageSingle & {
+    _links?: {
+  \** Base url of the Confluence site. *\
+    base?: string,
+
+},
+
+})` Returned if the requested page is successfully updated.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if: - The provided page does not exist - The user does not have permissions to view the page - The user does not have the needed permissions to update a page in the space - The user provides a parentId for a page that does not exist or they do not have permission to view - There are no spaces associated with the given spaceId
+ */
     updatePage: (
       id: number,
       data: {
@@ -4979,6 +5416,10 @@ export class Api<
      * @summary Delete page
      * @request DELETE:/pages/{id}
      * @secure
+     * @response `204` `void` Returned if the page was successfully deleted.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if: - The provided page does not exist - The user does not have permissions to view the page - The user does not have the needed permissions to delete a page in the space
      */
     deletePage: (
       id: number,
@@ -5005,14 +5446,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns the attachments of specific page. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page and its corresponding space.
-     *
-     * @tags Attachment
-     * @name GetPageAttachments
-     * @summary Get attachments for page
-     * @request GET:/pages/{id}/attachments
-     * @secure
-     */
+ * @description Returns the attachments of specific page. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page and its corresponding space.
+ *
+ * @tags Attachment
+ * @name GetPageAttachments
+ * @summary Get attachments for page
+ * @request GET:/pages/{id}/attachments
+ * @secure
+ * @response `200` `{
+    results?: (AttachmentBulk)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested attachments are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the requested page or the page was not found.
+ */
     getPageAttachments: (
       id: number,
       query?: {
@@ -5053,14 +5502,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns all custom content for a given type within a given page. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the custom content, the container of the custom content (page), and the corresponding space.
-     *
-     * @tags Custom Content
-     * @name GetCustomContentByTypeInPage
-     * @summary Get custom content by type in page
-     * @request GET:/pages/{id}/custom-content
-     * @secure
-     */
+ * @description Returns all custom content for a given type within a given page. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the custom content, the container of the custom content (page), and the corresponding space.
+ *
+ * @tags Custom Content
+ * @name GetCustomContentByTypeInPage
+ * @summary Get custom content by type in page
+ * @request GET:/pages/{id}/custom-content
+ * @secure
+ * @response `200` `{
+    results?: (CustomContentBulk)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested custom content is returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the given page is not found. Returned if the type of custom content is not found. Note, this is distinct from the type being present, but no instances of the type, which would be a 200 with empty results.
+ */
     getCustomContentByTypeInPage: (
       id: number,
       query: {
@@ -5103,14 +5560,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns the labels of specific page. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page and its corresponding space. Only labels that the user has permission to view will be returned.
-     *
-     * @tags Label
-     * @name GetPageLabels
-     * @summary Get labels for page
-     * @request GET:/pages/{id}/labels
-     * @secure
-     */
+ * @description Returns the labels of specific page. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page and its corresponding space. Only labels that the user has permission to view will be returned.
+ *
+ * @tags Label
+ * @name GetPageLabels
+ * @summary Get labels for page
+ * @request GET:/pages/{id}/labels
+ * @secure
+ * @response `200` `{
+    results?: (Label)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested labels are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the requested page or the page was not found.
+ */
     getPageLabels: (
       id: number,
       query?: {
@@ -5147,14 +5612,25 @@ export class Api<
       }),
 
     /**
-     * @description Returns the count of likes of specific page. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page and its corresponding space.
-     *
-     * @tags Like
-     * @name GetPageLikeCount
-     * @summary Get like count for page
-     * @request GET:/pages/{id}/likes/count
-     * @secure
-     */
+ * @description Returns the count of likes of specific page. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page and its corresponding space.
+ *
+ * @tags Like
+ * @name GetPageLikeCount
+ * @summary Get like count for page
+ * @request GET:/pages/{id}/likes/count
+ * @secure
+ * @response `200` `{
+  \**
+   * The count number
+   * @format int64
+   *\
+    count?: number,
+
+}` Returned if the requested count is returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the requested page or the page was not found.
+ */
     getPageLikeCount: (id: number, params: RequestParams = {}) =>
       this.request<
         {
@@ -5174,14 +5650,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns the account IDs of likes of specific page. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page and its corresponding space.
-     *
-     * @tags Like
-     * @name GetPageLikeUsers
-     * @summary Get account IDs of likes for page
-     * @request GET:/pages/{id}/likes/users
-     * @secure
-     */
+ * @description Returns the account IDs of likes of specific page. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page and its corresponding space.
+ *
+ * @tags Like
+ * @name GetPageLikeUsers
+ * @summary Get account IDs of likes for page
+ * @request GET:/pages/{id}/likes/users
+ * @secure
+ * @response `200` `{
+    results?: (Like)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested account IDs are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the requested page or the page was not found.
+ */
     getPageLikeUsers: (
       id: number,
       query?: {
@@ -5221,6 +5705,10 @@ export class Api<
      * @summary Get permitted operations for page
      * @request GET:/pages/{id}/operations
      * @secure
+     * @response `200` `PermittedOperationsResponse` Returned if the requested operations are returned.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the parent content of the requested page or the page was not found.
      */
     getPageOperations: (id: number, params: RequestParams = {}) =>
       this.request<PermittedOperationsResponse, void>({
@@ -5232,14 +5720,22 @@ export class Api<
       }),
 
     /**
-     * @description Retrieves Content Properties tied to a specified page. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the page.
-     *
-     * @tags Content Properties
-     * @name GetPageContentProperties
-     * @summary Get content properties for page
-     * @request GET:/pages/{page-id}/properties
-     * @secure
-     */
+ * @description Retrieves Content Properties tied to a specified page. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the page.
+ *
+ * @tags Content Properties
+ * @name GetPageContentProperties
+ * @summary Get content properties for page
+ * @request GET:/pages/{page-id}/properties
+ * @secure
+ * @response `200` `{
+    results?: (ContentProperty)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested content properties are successfully retrieved.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the specified page or the page was not found.
+ */
     getPageContentProperties: (
       pageId: number,
       query?: {
@@ -5283,6 +5779,10 @@ export class Api<
      * @summary Create content property for page
      * @request POST:/pages/{page-id}/properties
      * @secure
+     * @response `200` `ContentProperty` Returned if the content property was created successfully.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified page or the page was not found.
      */
     createPageProperty: (
       pageId: number,
@@ -5307,6 +5807,10 @@ export class Api<
      * @summary Get content property for page by id
      * @request GET:/pages/{page-id}/properties/{property-id}
      * @secure
+     * @response `200` `ContentProperty` Returned if the requested content property is successfully retrieved.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified page, the page was not found, or the property was not found.
      */
     getPageContentPropertiesById: (
       pageId: number,
@@ -5329,6 +5833,10 @@ export class Api<
      * @summary Update content property for page by id
      * @request PUT:/pages/{page-id}/properties/{property-id}
      * @secure
+     * @response `200` `ContentProperty` Returned if the content property was updated successfully.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified page or the page was not found.
      */
     updatePagePropertyById: (
       pageId: number,
@@ -5354,6 +5862,10 @@ export class Api<
      * @summary Delete content property for page by id
      * @request DELETE:/pages/{page-id}/properties/{property-id}
      * @secure
+     * @response `204` `void` Returned if the content property was deleted successfully.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified page or the page was not found.
      */
     deletePagePropertyById: (
       pageId: number,
@@ -5375,6 +5887,8 @@ export class Api<
      * @summary Redact Content in a Confluence Page
      * @request POST:/pages/{id}/redact
      * @secure
+     * @response `202` `RedactionResponse` Redaction Accepted. The response contains details about the redactions that were applied.
+     * @response `400` `void` Invalid request. This can be thrown if - createdAt field is out of date - JSON pointers are invalid
      */
     postRedactPage: (
       id: number,
@@ -5405,14 +5919,25 @@ export class Api<
       }),
 
     /**
-     * @description Updates the title of a specified page. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the page and its corresponding space. Permission to update pages in the space.
-     *
-     * @tags Page
-     * @name UpdatePageTitle
-     * @summary Update page title
-     * @request PUT:/pages/{id}/title
-     * @secure
-     */
+ * @description Updates the title of a specified page. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the page and its corresponding space. Permission to update pages in the space.
+ *
+ * @tags Page
+ * @name UpdatePageTitle
+ * @summary Update page title
+ * @request PUT:/pages/{id}/title
+ * @secure
+ * @response `200` `(PageSingle & {
+    _links?: {
+  \** Base url of the Confluence site. *\
+    base?: string,
+
+},
+
+})` Returned if the requested page is successfully updated.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if: - The provided page does not exist - The user does not have permissions to view the page - The user does not have the needed permissions to update a page in the space - The user provides a parentId for a page that does not exist or they do not have permission to view - There are no spaces associated with the given spaceId
+ */
     updatePageTitle: (
       id: number,
       data: {
@@ -5441,14 +5966,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns the versions of specific page. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the page and its corresponding space.
-     *
-     * @tags Version
-     * @name GetPageVersions
-     * @summary Get page versions
-     * @request GET:/pages/{id}/versions
-     * @secure
-     */
+ * @description Returns the versions of specific page. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the page and its corresponding space.
+ *
+ * @tags Version
+ * @name GetPageVersions
+ * @summary Get page versions
+ * @request GET:/pages/{id}/versions
+ * @secure
+ * @response `200` `{
+    results?: (PageVersion)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested page versions are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the requested page or the page was not found.
+ */
     getPageVersions: (
       id: number,
       query?: {
@@ -5492,6 +6025,10 @@ export class Api<
      * @summary Get version details for page version
      * @request GET:/pages/{page-id}/versions/{version-number}
      * @secure
+     * @response `200` `DetailedVersion` Returned if the requested version details are successfully retrieved.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified page, the page was not found, or the version number does not exist.
      */
     getPageVersionDetails: (
       pageId: number,
@@ -5507,14 +6044,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns the root footer comments of specific page. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page and its corresponding space.
-     *
-     * @tags Comment
-     * @name GetPageFooterComments
-     * @summary Get footer comments for page
-     * @request GET:/pages/{id}/footer-comments
-     * @secure
-     */
+ * @description Returns the root footer comments of specific page. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page and its corresponding space.
+ *
+ * @tags Comment
+ * @name GetPageFooterComments
+ * @summary Get footer comments for page
+ * @request GET:/pages/{id}/footer-comments
+ * @secure
+ * @response `200` `{
+    results?: (PageCommentModel)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested footer comments are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the requested page or the page was not found.
+ */
     getPageFooterComments: (
       id: number,
       query?: {
@@ -5560,14 +6105,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns the root inline comments of specific page. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page and its corresponding space.
-     *
-     * @tags Comment
-     * @name GetPageInlineComments
-     * @summary Get inline comments for page
-     * @request GET:/pages/{id}/inline-comments
-     * @secure
-     */
+ * @description Returns the root inline comments of specific page. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page and its corresponding space.
+ *
+ * @tags Comment
+ * @name GetPageInlineComments
+ * @summary Get inline comments for page
+ * @request GET:/pages/{id}/inline-comments
+ * @secure
+ * @response `200` `{
+    results?: (PageInlineCommentModel)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested inline comments are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the requested page or the page was not found.
+ */
     getPageInlineComments: (
       id: number,
       query?: {
@@ -5615,15 +6168,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns all child pages for given page id. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Only pages that the user has permission to view will be returned.
-     *
-     * @tags Children
-     * @name GetChildPages
-     * @summary Get child pages
-     * @request GET:/pages/{id}/children
-     * @deprecated
-     * @secure
-     */
+ * @description Returns all child pages for given page id. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Only pages that the user has permission to view will be returned.
+ *
+ * @tags Children
+ * @name GetChildPages
+ * @summary Get child pages
+ * @request GET:/pages/{id}/children
+ * @deprecated
+ * @secure
+ * @response `200` `{
+    results?: (ChildPage)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested child pages are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ */
     getChildPages: (
       id: number,
       query?: {
@@ -5658,14 +6218,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns all children for given page id in the content tree. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. The following types of content will be returned: - Database - Embed - Folder - Page - Whiteboard This endpoint returns minimal information about each child. To fetch more details, use a related endpoint based on the content type, such as: - [Get database by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-database/#api-databases-id-get) - [Get embed by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-smart-link/#api-embeds-id-get) - [Get folder by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-folder/#api-folders-id-get) - [Get page by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-page/#api-pages-id-get) - [Get whiteboard by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-whiteboard/#api-whiteboards-id-get). **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Only content that the user has permission to view will be returned.
-     *
-     * @tags Children
-     * @name GetPageDirectChildren
-     * @summary Get direct children of a page
-     * @request GET:/pages/{id}/direct-children
-     * @secure
-     */
+ * @description Returns all children for given page id in the content tree. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. The following types of content will be returned: - Database - Embed - Folder - Page - Whiteboard This endpoint returns minimal information about each child. To fetch more details, use a related endpoint based on the content type, such as: - [Get database by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-database/#api-databases-id-get) - [Get embed by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-smart-link/#api-embeds-id-get) - [Get folder by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-folder/#api-folders-id-get) - [Get page by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-page/#api-pages-id-get) - [Get whiteboard by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-whiteboard/#api-whiteboards-id-get). **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Only content that the user has permission to view will be returned.
+ *
+ * @tags Children
+ * @name GetPageDirectChildren
+ * @summary Get direct children of a page
+ * @request GET:/pages/{id}/direct-children
+ * @secure
+ * @response `200` `{
+    results?: (ChildrenResponse)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested children are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the specified page or the page was not found.
+ */
     getPageDirectChildren: (
       id: number,
       query?: {
@@ -5700,14 +6268,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns all ancestors for a given page by ID in top-to-bottom order (that is, the highest ancestor is the first item in the response payload). The number of results is limited by the `limit` parameter and additional results (if available) will be available by calling this endpoint with the ID of first ancestor in the response payload. This endpoint returns minimal information about each ancestor. To fetch more details, use a related endpoint, such as [Get page by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-page/#api-pages-id-get). **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission).
-     *
-     * @tags Ancestors
-     * @name GetPageAncestors
-     * @summary Get all ancestors of page
-     * @request GET:/pages/{id}/ancestors
-     * @secure
-     */
+ * @description Returns all ancestors for a given page by ID in top-to-bottom order (that is, the highest ancestor is the first item in the response payload). The number of results is limited by the `limit` parameter and additional results (if available) will be available by calling this endpoint with the ID of first ancestor in the response payload. This endpoint returns minimal information about each ancestor. To fetch more details, use a related endpoint, such as [Get page by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-page/#api-pages-id-get). **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission).
+ *
+ * @tags Ancestors
+ * @name GetPageAncestors
+ * @summary Get all ancestors of page
+ * @request GET:/pages/{id}/ancestors
+ * @secure
+ * @response `200` `{
+    results?: (Ancestor)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested ancestors are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the specified page or the page was not found.
+ */
     getPageAncestors: (
       id: number,
       query?: {
@@ -5738,14 +6314,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns descendants in the content tree for a given page by ID in top-to-bottom order (that is, the highest descendant is the first item in the response payload). The number of results is limited by the `limit` parameter and additional results (if available) will be available by calling this endpoint with the cursor in the response payload. There is also a `depth` parameter specifying depth of descendants to be fetched. The following types of content will be returned: - Database - Embed - Folder - Page - Whiteboard This endpoint returns minimal information about each descendant. To fetch more details, use a related endpoint based on the content type, such as: - [Get database by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-database/#api-databases-id-get) - [Get embed by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-smart-link/#api-embeds-id-get) - [Get folder by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-folder/#api-folders-id-get) - [Get page by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-page/#api-pages-id-get) - [Get whiteboard by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-whiteboard/#api-whiteboards-id-get). **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Permission to view the page and its corresponding space
-     *
-     * @tags Descendants
-     * @name GetPageDescendants
-     * @summary Get descendants of page
-     * @request GET:/pages/{id}/descendants
-     * @secure
-     */
+ * @description Returns descendants in the content tree for a given page by ID in top-to-bottom order (that is, the highest descendant is the first item in the response payload). The number of results is limited by the `limit` parameter and additional results (if available) will be available by calling this endpoint with the cursor in the response payload. There is also a `depth` parameter specifying depth of descendants to be fetched. The following types of content will be returned: - Database - Embed - Folder - Page - Whiteboard This endpoint returns minimal information about each descendant. To fetch more details, use a related endpoint based on the content type, such as: - [Get database by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-database/#api-databases-id-get) - [Get embed by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-smart-link/#api-embeds-id-get) - [Get folder by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-folder/#api-folders-id-get) - [Get page by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-page/#api-pages-id-get) - [Get whiteboard by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-whiteboard/#api-whiteboards-id-get). **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Permission to view the page and its corresponding space
+ *
+ * @tags Descendants
+ * @name GetPageDescendants
+ * @summary Get descendants of page
+ * @request GET:/pages/{id}/descendants
+ * @secure
+ * @response `200` `{
+    results?: (DescendantsResponse)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested descendants are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the specified page or the page was not found.
+ */
     getPageDescendants: (
       id: number,
       query?: {
@@ -5793,6 +6377,10 @@ export class Api<
      * @summary Get page classification level
      * @request GET:/pages/{id}/classification-level
      * @secure
+     * @response `200` `ClassificationLevel` Returned if the requested classification level for a page is returned.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if: - Page does not have a classification level applied - Site's edition does not have entitlement(s) for [data classification](https://support.atlassian.com/security-and-access-policies/docs/what-is-data-classification/) - The calling user does not have permission to view the specified page or the page was not found - The calling user does not have permission to edit the specified page when trying to fetch classification level for a draft
      */
     getPageClassificationLevel: (
       id: number,
@@ -5822,6 +6410,10 @@ export class Api<
      * @summary Update page classification level
      * @request PUT:/pages/{id}/classification-level
      * @secure
+     * @response `204` `void` Returned if the classification level was successfully updated.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if: - Site's edition does not have entitlement(s) for [data classification](https://support.atlassian.com/security-and-access-policies/docs/what-is-data-classification/) - The calling user does not have permission to edit the specified page or the page was not found
      */
     putPageClassificationLevel: (
       id: number,
@@ -5849,6 +6441,10 @@ export class Api<
      * @summary Reset page classification level
      * @request POST:/pages/{id}/classification-level/reset
      * @secure
+     * @response `204` `void` Returned if the classification level was successfully reset.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if: - Site's edition does not have entitlement(s) for [data classification](https://support.atlassian.com/security-and-access-policies/docs/what-is-data-classification/) - The calling user does not have permission to edit the specified page or the page was not found
      */
     postPageClassificationLevel: (
       id: number,
@@ -5868,14 +6464,26 @@ export class Api<
   };
   whiteboards = {
     /**
-     * @description Creates a whiteboard in the space. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the corresponding space. Permission to create a whiteboard in the space.
-     *
-     * @tags Whiteboard
-     * @name CreateWhiteboard
-     * @summary Create whiteboard
-     * @request POST:/whiteboards
-     * @secure
-     */
+ * @description Creates a whiteboard in the space. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the corresponding space. Permission to create a whiteboard in the space.
+ *
+ * @tags Whiteboard
+ * @name CreateWhiteboard
+ * @summary Create whiteboard
+ * @request POST:/whiteboards
+ * @secure
+ * @response `200` `(WhiteboardSingle & {
+    _links?: {
+  \** Base url of the Confluence site. *\
+    base?: string,
+
+},
+
+})` Returned if the whiteboard was successfully created.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if: - The space does not exist - The user does not have permissions to view the space - The user does not have the needed permissions to create a whiteboard in the provided space
+ * @response `413` `void` Returned if the request is too large in size (over 5 MB).
+ */
     createWhiteboard: (
       data: {
         /** ID of the space. */
@@ -5991,14 +6599,25 @@ export class Api<
       }),
 
     /**
-     * @description Returns a specific whiteboard. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the whiteboard and its corresponding space.
-     *
-     * @tags Whiteboard
-     * @name GetWhiteboardById
-     * @summary Get whiteboard by id
-     * @request GET:/whiteboards/{id}
-     * @secure
-     */
+ * @description Returns a specific whiteboard. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the whiteboard and its corresponding space.
+ *
+ * @tags Whiteboard
+ * @name GetWhiteboardById
+ * @summary Get whiteboard by id
+ * @request GET:/whiteboards/{id}
+ * @secure
+ * @response `200` `(WhiteboardSingle & {
+    _links?: {
+  \** Base url of the Confluence site. *\
+    base?: string,
+
+},
+
+})` Returned if the requested whiteboard is returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the requested whiteboard or the whiteboard was not found.
+ */
     getWhiteboardById: (
       id: number,
       query?: {
@@ -6054,6 +6673,10 @@ export class Api<
      * @summary Delete whiteboard
      * @request DELETE:/whiteboards/{id}
      * @secure
+     * @response `204` `void` Returned if the whiteboard was successfully deleted.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if: - The provided whiteboard does not exist - The user does not have permissions to view the whiteboard - The user does not have the needed permissions to delete a whiteboard in the space
      */
     deleteWhiteboard: (id: number, params: RequestParams = {}) =>
       this.request<void, void>({
@@ -6064,14 +6687,22 @@ export class Api<
       }),
 
     /**
-     * @description Retrieves Content Properties tied to a specified whiteboard. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the whiteboard.
-     *
-     * @tags Content Properties
-     * @name GetWhiteboardContentProperties
-     * @summary Get content properties for whiteboard
-     * @request GET:/whiteboards/{id}/properties
-     * @secure
-     */
+ * @description Retrieves Content Properties tied to a specified whiteboard. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the whiteboard.
+ *
+ * @tags Content Properties
+ * @name GetWhiteboardContentProperties
+ * @summary Get content properties for whiteboard
+ * @request GET:/whiteboards/{id}/properties
+ * @secure
+ * @response `200` `{
+    results?: (ContentProperty)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested content properties are successfully retrieved.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the specified whiteboard or the whiteboard was not found.
+ */
     getWhiteboardContentProperties: (
       id: number,
       query?: {
@@ -6115,6 +6746,10 @@ export class Api<
      * @summary Create content property for whiteboard
      * @request POST:/whiteboards/{id}/properties
      * @secure
+     * @response `200` `ContentProperty` Returned if the content property was created successfully.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified whiteboard or the whiteboard was not found.
      */
     createWhiteboardProperty: (
       id: number,
@@ -6139,6 +6774,10 @@ export class Api<
      * @summary Get content property for whiteboard by id
      * @request GET:/whiteboards/{whiteboard-id}/properties/{property-id}
      * @secure
+     * @response `200` `ContentProperty` Returned if the requested content property is successfully retrieved.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified whiteboard, the whiteboard was not found, or the property was not found.
      */
     getWhiteboardContentPropertiesById: (
       whiteboardId: number,
@@ -6161,6 +6800,10 @@ export class Api<
      * @summary Update content property for whiteboard by id
      * @request PUT:/whiteboards/{whiteboard-id}/properties/{property-id}
      * @secure
+     * @response `200` `ContentProperty` Returned if the content property was updated successfully.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified whiteboard or the whiteboard was not found.
      */
     updateWhiteboardPropertyById: (
       whiteboardId: number,
@@ -6186,6 +6829,10 @@ export class Api<
      * @summary Delete content property for whiteboard by id
      * @request DELETE:/whiteboards/{whiteboard-id}/properties/{property-id}
      * @secure
+     * @response `204` `void` Returned if the content property was deleted successfully.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified whiteboard or the whiteboard was not found.
      */
     deleteWhiteboardPropertyById: (
       whiteboardId: number,
@@ -6207,6 +6854,10 @@ export class Api<
      * @summary Get permitted operations for a whiteboard
      * @request GET:/whiteboards/{id}/operations
      * @secure
+     * @response `200` `PermittedOperationsResponse` Returned if the requested operations are returned.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the requested whiteboard or the whiteboard was not found.
      */
     getWhiteboardOperations: (id: number, params: RequestParams = {}) =>
       this.request<PermittedOperationsResponse, void>({
@@ -6218,14 +6869,21 @@ export class Api<
       }),
 
     /**
-     * @description Returns all children for given whiteboard id in the content tree. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. The following types of content will be returned: - Database - Embed - Folder - Page - Whiteboard This endpoint returns minimal information about each child. To fetch more details, use a related endpoint based on the content type, such as: - [Get database by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-database/#api-databases-id-get) - [Get embed by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-smart-link/#api-embeds-id-get) - [Get folder by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-folder/#api-folders-id-get) - [Get page by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-page/#api-pages-id-get) - [Get whiteboard by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-whiteboard/#api-whiteboards-id-get). **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Only content that the user has permission to view will be returned.
-     *
-     * @tags Children
-     * @name GetWhiteboardDirectChildren
-     * @summary Get direct children of a whiteboard
-     * @request GET:/whiteboards/{id}/direct-children
-     * @secure
-     */
+ * @description Returns all children for given whiteboard id in the content tree. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. The following types of content will be returned: - Database - Embed - Folder - Page - Whiteboard This endpoint returns minimal information about each child. To fetch more details, use a related endpoint based on the content type, such as: - [Get database by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-database/#api-databases-id-get) - [Get embed by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-smart-link/#api-embeds-id-get) - [Get folder by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-folder/#api-folders-id-get) - [Get page by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-page/#api-pages-id-get) - [Get whiteboard by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-whiteboard/#api-whiteboards-id-get). **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Only content that the user has permission to view will be returned.
+ *
+ * @tags Children
+ * @name GetWhiteboardDirectChildren
+ * @summary Get direct children of a whiteboard
+ * @request GET:/whiteboards/{id}/direct-children
+ * @secure
+ * @response `200` `{
+    results?: (ChildrenResponse)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested children are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ */
     getWhiteboardDirectChildren: (
       id: number,
       query?: {
@@ -6260,14 +6918,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns descendants in the content tree for a given whiteboard by ID in top-to-bottom order (that is, the highest descendant is the first item in the response payload). The number of results is limited by the `limit` parameter and additional results (if available) will be available by calling this endpoint with the cursor in the response payload. There is also a `depth` parameter specifying depth of descendants to be fetched. The following types of content will be returned: - Database - Embed - Folder - Page - Whiteboard This endpoint returns minimal information about each descendant. To fetch more details, use a related endpoint based on the content type, such as: - [Get database by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-database/#api-databases-id-get) - [Get embed by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-smart-link/#api-embeds-id-get) - [Get folder by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-folder/#api-folders-id-get) - [Get page by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-page/#api-pages-id-get) - [Get whiteboard by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-whiteboard/#api-whiteboards-id-get). **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Permission to view the whiteboard and its corresponding space
-     *
-     * @tags Descendants
-     * @name GetWhiteboardDescendants
-     * @summary Get descendants of a whiteboard
-     * @request GET:/whiteboards/{id}/descendants
-     * @secure
-     */
+ * @description Returns descendants in the content tree for a given whiteboard by ID in top-to-bottom order (that is, the highest descendant is the first item in the response payload). The number of results is limited by the `limit` parameter and additional results (if available) will be available by calling this endpoint with the cursor in the response payload. There is also a `depth` parameter specifying depth of descendants to be fetched. The following types of content will be returned: - Database - Embed - Folder - Page - Whiteboard This endpoint returns minimal information about each descendant. To fetch more details, use a related endpoint based on the content type, such as: - [Get database by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-database/#api-databases-id-get) - [Get embed by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-smart-link/#api-embeds-id-get) - [Get folder by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-folder/#api-folders-id-get) - [Get page by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-page/#api-pages-id-get) - [Get whiteboard by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-whiteboard/#api-whiteboards-id-get). **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Permission to view the whiteboard and its corresponding space
+ *
+ * @tags Descendants
+ * @name GetWhiteboardDescendants
+ * @summary Get descendants of a whiteboard
+ * @request GET:/whiteboards/{id}/descendants
+ * @secure
+ * @response `200` `{
+    results?: (DescendantsResponse)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested descendants are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the specified whiteboard or the whiteboard was not found. content: { }
+ */
     getWhiteboardDescendants: (
       id: number,
       query?: {
@@ -6308,14 +6974,21 @@ export class Api<
       }),
 
     /**
-     * @description Returns all ancestors for a given whiteboard by ID in top-to-bottom order (that is, the highest ancestor is the first item in the response payload). The number of results is limited by the `limit` parameter and additional results (if available) will be available by calling this endpoint with the ID of first ancestor in the response payload. This endpoint returns minimal information about each ancestor. To fetch more details, use a related endpoint, such as [Get whiteboard by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-whiteboard/#api-whiteboards-id-get). **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Permission to view the whiteboard and its corresponding space
-     *
-     * @tags Ancestors
-     * @name GetWhiteboardAncestors
-     * @summary Get all ancestors of whiteboard
-     * @request GET:/whiteboards/{id}/ancestors
-     * @secure
-     */
+ * @description Returns all ancestors for a given whiteboard by ID in top-to-bottom order (that is, the highest ancestor is the first item in the response payload). The number of results is limited by the `limit` parameter and additional results (if available) will be available by calling this endpoint with the ID of first ancestor in the response payload. This endpoint returns minimal information about each ancestor. To fetch more details, use a related endpoint, such as [Get whiteboard by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-whiteboard/#api-whiteboards-id-get). **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Permission to view the whiteboard and its corresponding space
+ *
+ * @tags Ancestors
+ * @name GetWhiteboardAncestors
+ * @summary Get all ancestors of whiteboard
+ * @request GET:/whiteboards/{id}/ancestors
+ * @secure
+ * @response `200` `{
+    results?: (Ancestor)[],
+
+}` Returned if the requested ancestors are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the specified whiteboard or the whiteboard was not found.
+ */
     getWhiteboardAncestors: (
       id: number,
       query?: {
@@ -6352,6 +7025,10 @@ export class Api<
      * @summary Get whiteboard classification level
      * @request GET:/whiteboards/{id}/classification-level
      * @secure
+     * @response `200` `ClassificationLevel` Returned if the requested classification level for a whiteboard is returned.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if: - Whiteboard does not have a classification level applied - Site's edition does not have entitlement(s) for [data classification](https://support.atlassian.com/security-and-access-policies/docs/what-is-data-classification/) - The calling user does not have permission to view the specified whiteboard, or the whiteboard was not found
      */
     getWhiteboardClassificationLevel: (
       id: number,
@@ -6373,6 +7050,10 @@ export class Api<
      * @summary Update whiteboard classification level
      * @request PUT:/whiteboards/{id}/classification-level
      * @secure
+     * @response `204` `void` Returned if the classification level was successfully updated.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if: - Site's edition does not have entitlement(s) for [data classification](https://support.atlassian.com/security-and-access-policies/docs/what-is-data-classification/) - The calling user does not have permission to edit the specified whiteboard - The whiteboard or classification level was not found
      */
     putWhiteboardClassificationLevel: (
       id: number,
@@ -6400,6 +7081,10 @@ export class Api<
      * @summary Reset whiteboard classification level
      * @request POST:/whiteboards/{id}/classification-level/reset
      * @secure
+     * @response `204` `void` Returned if the classification level was successfully reset.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if: - Site's edition does not have entitlement(s) for [data classification](https://support.atlassian.com/security-and-access-policies/docs/what-is-data-classification/) - The calling user does not have permission to edit the specified whiteboard, or the whiteboard was not found
      */
     postWhiteboardClassificationLevel: (
       id: number,
@@ -6419,14 +7104,26 @@ export class Api<
   };
   databases = {
     /**
-     * @description Creates a database in the space. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the corresponding space. Permission to create a database in the space.
-     *
-     * @tags Database
-     * @name CreateDatabase
-     * @summary Create database
-     * @request POST:/databases
-     * @secure
-     */
+ * @description Creates a database in the space. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the corresponding space. Permission to create a database in the space.
+ *
+ * @tags Database
+ * @name CreateDatabase
+ * @summary Create database
+ * @request POST:/databases
+ * @secure
+ * @response `200` `(DatabaseSingle & {
+    _links?: {
+  \** Base url of the Confluence site. *\
+    base?: string,
+
+},
+
+})` Returned if the database was successfully created.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if: - The space does not exist - The user does not have permissions to view the space - The user does not have the needed permissions to create a database in the provided space
+ * @response `413` `void` Returned if the request is too large in size (over 5 MB).
+ */
     createDatabase: (
       data: {
         /** ID of the space. */
@@ -6464,14 +7161,25 @@ export class Api<
       }),
 
     /**
-     * @description Returns a specific database. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the database and its corresponding space.
-     *
-     * @tags Database
-     * @name GetDatabaseById
-     * @summary Get database by id
-     * @request GET:/databases/{id}
-     * @secure
-     */
+ * @description Returns a specific database. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the database and its corresponding space.
+ *
+ * @tags Database
+ * @name GetDatabaseById
+ * @summary Get database by id
+ * @request GET:/databases/{id}
+ * @secure
+ * @response `200` `(DatabaseSingle & {
+    _links?: {
+  \** Base url of the Confluence site. *\
+    base?: string,
+
+},
+
+})` Returned if the requested database is returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the requested database or the database was not found.
+ */
     getDatabaseById: (
       id: number,
       query?: {
@@ -6527,6 +7235,10 @@ export class Api<
      * @summary Delete database
      * @request DELETE:/databases/{id}
      * @secure
+     * @response `204` `void` Returned if the database was successfully deleted.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if: - The provided database does not exist - The user does not have permissions to view the database - The user does not have the needed permissions to delete a database in the space
      */
     deleteDatabase: (id: number, params: RequestParams = {}) =>
       this.request<void, void>({
@@ -6537,14 +7249,22 @@ export class Api<
       }),
 
     /**
-     * @description Retrieves Content Properties tied to a specified database. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the database.
-     *
-     * @tags Content Properties
-     * @name GetDatabaseContentProperties
-     * @summary Get content properties for database
-     * @request GET:/databases/{id}/properties
-     * @secure
-     */
+ * @description Retrieves Content Properties tied to a specified database. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the database.
+ *
+ * @tags Content Properties
+ * @name GetDatabaseContentProperties
+ * @summary Get content properties for database
+ * @request GET:/databases/{id}/properties
+ * @secure
+ * @response `200` `{
+    results?: (ContentProperty)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested content properties are successfully retrieved.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the specified database or the database was not found.
+ */
     getDatabaseContentProperties: (
       id: number,
       query?: {
@@ -6588,6 +7308,10 @@ export class Api<
      * @summary Create content property for database
      * @request POST:/databases/{id}/properties
      * @secure
+     * @response `200` `ContentProperty` Returned if the content property was created successfully.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified database or the database was not found.
      */
     createDatabaseProperty: (
       id: number,
@@ -6612,6 +7336,10 @@ export class Api<
      * @summary Get content property for database by id
      * @request GET:/databases/{database-id}/properties/{property-id}
      * @secure
+     * @response `200` `ContentProperty` Returned if the requested content property is successfully retrieved.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified database, the database was not found, or the property was not found.
      */
     getDatabaseContentPropertiesById: (
       databaseId: number,
@@ -6634,6 +7362,10 @@ export class Api<
      * @summary Update content property for database by id
      * @request PUT:/databases/{database-id}/properties/{property-id}
      * @secure
+     * @response `200` `ContentProperty` Returned if the content property was updated successfully.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified database or the database was not found.
      */
     updateDatabasePropertyById: (
       databaseId: number,
@@ -6659,6 +7391,10 @@ export class Api<
      * @summary Delete content property for database by id
      * @request DELETE:/databases/{database-id}/properties/{property-id}
      * @secure
+     * @response `204` `void` Returned if the content property was deleted successfully.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified database or the database was not found.
      */
     deleteDatabasePropertyById: (
       databaseId: number,
@@ -6680,6 +7416,10 @@ export class Api<
      * @summary Get permitted operations for a database
      * @request GET:/databases/{id}/operations
      * @secure
+     * @response `200` `PermittedOperationsResponse` Returned if the requested operations are returned.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the requested database or the database was not found.
      */
     getDatabaseOperations: (id: number, params: RequestParams = {}) =>
       this.request<PermittedOperationsResponse, void>({
@@ -6691,14 +7431,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns all children for given database id in the content tree. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. The following types of content will be returned: - Database - Embed - Folder - Page - Whiteboard This endpoint returns minimal information about each child. To fetch more details, use a related endpoint based on the content type, such as: - [Get database by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-database/#api-databases-id-get) - [Get embed by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-smart-link/#api-embeds-id-get) - [Get folder by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-folder/#api-folders-id-get) - [Get page by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-page/#api-pages-id-get) - [Get whiteboard by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-whiteboard/#api-whiteboards-id-get). **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Only content that the user has permission to view will be returned.
-     *
-     * @tags Children
-     * @name GetDatabaseDirectChildren
-     * @summary Get direct children of a database
-     * @request GET:/databases/{id}/direct-children
-     * @secure
-     */
+ * @description Returns all children for given database id in the content tree. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. The following types of content will be returned: - Database - Embed - Folder - Page - Whiteboard This endpoint returns minimal information about each child. To fetch more details, use a related endpoint based on the content type, such as: - [Get database by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-database/#api-databases-id-get) - [Get embed by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-smart-link/#api-embeds-id-get) - [Get folder by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-folder/#api-folders-id-get) - [Get page by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-page/#api-pages-id-get) - [Get whiteboard by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-whiteboard/#api-whiteboards-id-get). **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Only content that the user has permission to view will be returned.
+ *
+ * @tags Children
+ * @name GetDatabaseDirectChildren
+ * @summary Get direct children of a database
+ * @request GET:/databases/{id}/direct-children
+ * @secure
+ * @response `200` `{
+    results?: (ChildrenResponse)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested children are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the specified database or the database was not found.
+ */
     getDatabaseDirectChildren: (
       id: number,
       query?: {
@@ -6733,14 +7481,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns descendants in the content tree for a given database by ID in top-to-bottom order (that is, the highest descendant is the first item in the response payload). The number of results is limited by the `limit` parameter and additional results (if available) will be available by calling this endpoint with the cursor in the response payload. There is also a `depth` parameter specifying depth of descendants to be fetched. The following types of content will be returned: - Database - Embed - Folder - Page - Whiteboard This endpoint returns minimal information about each descendant. To fetch more details, use a related endpoint based on the content type, such as: - [Get database by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-database/#api-databases-id-get) - [Get embed by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-smart-link/#api-embeds-id-get) - [Get folder by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-folder/#api-folders-id-get) - [Get page by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-page/#api-pages-id-get) - [Get whiteboard by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-whiteboard/#api-whiteboards-id-get). **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Permission to view the database and its corresponding space
-     *
-     * @tags Descendants
-     * @name GetDatabaseDescendants
-     * @summary Get descendants of a database
-     * @request GET:/databases/{id}/descendants
-     * @secure
-     */
+ * @description Returns descendants in the content tree for a given database by ID in top-to-bottom order (that is, the highest descendant is the first item in the response payload). The number of results is limited by the `limit` parameter and additional results (if available) will be available by calling this endpoint with the cursor in the response payload. There is also a `depth` parameter specifying depth of descendants to be fetched. The following types of content will be returned: - Database - Embed - Folder - Page - Whiteboard This endpoint returns minimal information about each descendant. To fetch more details, use a related endpoint based on the content type, such as: - [Get database by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-database/#api-databases-id-get) - [Get embed by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-smart-link/#api-embeds-id-get) - [Get folder by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-folder/#api-folders-id-get) - [Get page by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-page/#api-pages-id-get) - [Get whiteboard by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-whiteboard/#api-whiteboards-id-get). **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Permission to view the database and its corresponding space
+ *
+ * @tags Descendants
+ * @name GetDatabaseDescendants
+ * @summary Get descendants of a database
+ * @request GET:/databases/{id}/descendants
+ * @secure
+ * @response `200` `{
+    results?: (DescendantsResponse)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested descendants are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the specified database or the database was not found.
+ */
     getDatabaseDescendants: (
       id: number,
       query?: {
@@ -6781,14 +7537,21 @@ export class Api<
       }),
 
     /**
-     * @description Returns all ancestors for a given database by ID in top-to-bottom order (that is, the highest ancestor is the first item in the response payload). The number of results is limited by the `limit` parameter and additional results (if available) will be available by calling this endpoint with the ID of first ancestor in the response payload. This endpoint returns minimal information about each ancestor. To fetch more details, use a related endpoint, such as [Get database by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-database/#api-databases-id-get). **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Permission to view the database and its corresponding space
-     *
-     * @tags Ancestors
-     * @name GetDatabaseAncestors
-     * @summary Get all ancestors of database
-     * @request GET:/databases/{id}/ancestors
-     * @secure
-     */
+ * @description Returns all ancestors for a given database by ID in top-to-bottom order (that is, the highest ancestor is the first item in the response payload). The number of results is limited by the `limit` parameter and additional results (if available) will be available by calling this endpoint with the ID of first ancestor in the response payload. This endpoint returns minimal information about each ancestor. To fetch more details, use a related endpoint, such as [Get database by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-database/#api-databases-id-get). **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Permission to view the database and its corresponding space
+ *
+ * @tags Ancestors
+ * @name GetDatabaseAncestors
+ * @summary Get all ancestors of database
+ * @request GET:/databases/{id}/ancestors
+ * @secure
+ * @response `200` `{
+    results?: (Ancestor)[],
+
+}` Returned if the requested ancestors are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the specified database or the database was not found.
+ */
     getDatabaseAncestors: (
       id: number,
       query?: {
@@ -6825,6 +7588,10 @@ export class Api<
      * @summary Get database classification level
      * @request GET:/databases/{id}/classification-level
      * @secure
+     * @response `200` `ClassificationLevel` Returned if the requested classification level for a database is returned.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if: - Database does not have a classification level applied - Site's edition does not have entitlement(s) for [data classification](https://support.atlassian.com/security-and-access-policies/docs/what-is-data-classification/) - The calling user does not have permission to view the specified database, or the database was not found
      */
     getDatabaseClassificationLevel: (id: number, params: RequestParams = {}) =>
       this.request<ClassificationLevel, void>({
@@ -6843,6 +7610,10 @@ export class Api<
      * @summary Update database classification level
      * @request PUT:/databases/{id}/classification-level
      * @secure
+     * @response `204` `void` Returned if the classification level was successfully updated.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if: - Site's edition does not have entitlement(s) for [data classification](https://support.atlassian.com/security-and-access-policies/docs/what-is-data-classification/) - The calling user does not have permission to edit the specified database - The database or the classification level was not found
      */
     putDatabaseClassificationLevel: (
       id: number,
@@ -6870,6 +7641,10 @@ export class Api<
      * @summary Reset database classification level
      * @request POST:/databases/{id}/classification-level/reset
      * @secure
+     * @response `204` `void` Returned if the classification level was successfully reset.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if: - Site's edition does not have entitlement(s) for [data classification](https://support.atlassian.com/security-and-access-policies/docs/what-is-data-classification/) - The calling user does not have permission to edit the specified database, or the database was not found
      */
     postDatabaseClassificationLevel: (
       id: number,
@@ -6889,14 +7664,26 @@ export class Api<
   };
   embeds = {
     /**
-     * @description Creates a Smart Link in the content tree in the space. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the corresponding space. Permission to create a Smart Link in the content tree in the space.
-     *
-     * @tags Smart Link
-     * @name CreateSmartLink
-     * @summary Create Smart Link in the content tree
-     * @request POST:/embeds
-     * @secure
-     */
+ * @description Creates a Smart Link in the content tree in the space. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the corresponding space. Permission to create a Smart Link in the content tree in the space.
+ *
+ * @tags Smart Link
+ * @name CreateSmartLink
+ * @summary Create Smart Link in the content tree
+ * @request POST:/embeds
+ * @secure
+ * @response `200` `(SmartLinkSingle & {
+    _links?: {
+  \** Base url of the Confluence site. *\
+    base?: string,
+
+},
+
+})` Returned if the Smart Link was successfully created in the content tree.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if: - The space does not exist - The user does not have permissions to view the space - The user does not have the needed permissions to create a Smart Link in the content tree in the provided space
+ * @response `413` `void` Returned if the request is too large in size (over 5 MB).
+ */
     createSmartLink: (
       data: {
         /** ID of the space. */
@@ -6928,14 +7715,25 @@ export class Api<
       }),
 
     /**
-     * @description Returns a specific Smart Link in the content tree. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the Smart Link in the content tree and its corresponding space.
-     *
-     * @tags Smart Link
-     * @name GetSmartLinkById
-     * @summary Get Smart Link in the content tree by id
-     * @request GET:/embeds/{id}
-     * @secure
-     */
+ * @description Returns a specific Smart Link in the content tree. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the Smart Link in the content tree and its corresponding space.
+ *
+ * @tags Smart Link
+ * @name GetSmartLinkById
+ * @summary Get Smart Link in the content tree by id
+ * @request GET:/embeds/{id}
+ * @secure
+ * @response `200` `(SmartLinkSingle & {
+    _links?: {
+  \** Base url of the Confluence site. *\
+    base?: string,
+
+},
+
+})` Returned if the requested Smart Link in the content tree is returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the requested Smart Link in the content tree or the Smart Link was not found.
+ */
     getSmartLinkById: (
       id: number,
       query?: {
@@ -6991,6 +7789,10 @@ export class Api<
      * @summary Delete Smart Link in the content tree
      * @request DELETE:/embeds/{id}
      * @secure
+     * @response `204` `void` Returned if the Smart Link in the content tree was successfully deleted.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if: - The provided Smart Link in the content tree does not exist - The user does not have permissions to view the Smart Link in the content tree - The user does not have the needed permissions to delete a Smart Link in the content tree in the space
      */
     deleteSmartLink: (id: number, params: RequestParams = {}) =>
       this.request<void, void>({
@@ -7001,14 +7803,22 @@ export class Api<
       }),
 
     /**
-     * @description Retrieves Content Properties tied to a specified Smart Link in the content tree. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the Smart Link in the content tree.
-     *
-     * @tags Content Properties
-     * @name GetSmartLinkContentProperties
-     * @summary Get content properties for Smart Link in the content tree
-     * @request GET:/embeds/{id}/properties
-     * @secure
-     */
+ * @description Retrieves Content Properties tied to a specified Smart Link in the content tree. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the Smart Link in the content tree.
+ *
+ * @tags Content Properties
+ * @name GetSmartLinkContentProperties
+ * @summary Get content properties for Smart Link in the content tree
+ * @request GET:/embeds/{id}/properties
+ * @secure
+ * @response `200` `{
+    results?: (ContentProperty)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested content properties are successfully retrieved.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the specified Smart Link in the content tree or the Smart Link was not found.
+ */
     getSmartLinkContentProperties: (
       id: number,
       query?: {
@@ -7052,6 +7862,10 @@ export class Api<
      * @summary Create content property for Smart Link in the content tree
      * @request POST:/embeds/{id}/properties
      * @secure
+     * @response `200` `ContentProperty` Returned if the content property was created successfully.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified Smart Link in the content tree or the Smart Link was not found.
      */
     createSmartLinkProperty: (
       id: number,
@@ -7076,6 +7890,10 @@ export class Api<
      * @summary Get content property for Smart Link in the content tree by id
      * @request GET:/embeds/{embed-id}/properties/{property-id}
      * @secure
+     * @response `200` `ContentProperty` Returned if the requested content property is successfully retrieved.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified Smart Link in the content tree, the Smart Link was not found, or the property was not found.
      */
     getSmartLinkContentPropertiesById: (
       embedId: number,
@@ -7098,6 +7916,10 @@ export class Api<
      * @summary Update content property for Smart Link in the content tree by id
      * @request PUT:/embeds/{embed-id}/properties/{property-id}
      * @secure
+     * @response `200` `ContentProperty` Returned if the content property was updated successfully.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified Smart Link in the content tree or the Smart Link was not found.
      */
     updateSmartLinkPropertyById: (
       embedId: number,
@@ -7123,6 +7945,10 @@ export class Api<
      * @summary Delete content property for Smart Link in the content tree by id
      * @request DELETE:/embeds/{embed-id}/properties/{property-id}
      * @secure
+     * @response `204` `void` Returned if the content property was deleted successfully.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified Smart Link in the content tree or the Smart Link was not found.
      */
     deleteSmartLinkPropertyById: (
       embedId: number,
@@ -7144,6 +7970,10 @@ export class Api<
      * @summary Get permitted operations for a Smart Link in the content tree
      * @request GET:/embeds/{id}/operations
      * @secure
+     * @response `200` `PermittedOperationsResponse` Returned if the requested operations are returned.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the requested Smart Link in the content tree or the Smart Link was not found.
      */
     getSmartLinkOperations: (id: number, params: RequestParams = {}) =>
       this.request<PermittedOperationsResponse, void>({
@@ -7155,14 +7985,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns all children for given smart link id in the content tree. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. The following types of content will be returned: - Database - Embed - Folder - Page - Whiteboard This endpoint returns minimal information about each child. To fetch more details, use a related endpoint based on the content type, such as: - [Get database by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-database/#api-databases-id-get) - [Get embed by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-smart-link/#api-embeds-id-get) - [Get folder by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-folder/#api-folders-id-get) - [Get page by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-page/#api-pages-id-get) - [Get whiteboard by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-whiteboard/#api-whiteboards-id-get). **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Only content that the user has permission to view will be returned.
-     *
-     * @tags Children
-     * @name GetSmartLinkDirectChildren
-     * @summary Get direct children of a Smart Link
-     * @request GET:/embeds/{id}/direct-children
-     * @secure
-     */
+ * @description Returns all children for given smart link id in the content tree. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. The following types of content will be returned: - Database - Embed - Folder - Page - Whiteboard This endpoint returns minimal information about each child. To fetch more details, use a related endpoint based on the content type, such as: - [Get database by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-database/#api-databases-id-get) - [Get embed by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-smart-link/#api-embeds-id-get) - [Get folder by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-folder/#api-folders-id-get) - [Get page by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-page/#api-pages-id-get) - [Get whiteboard by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-whiteboard/#api-whiteboards-id-get). **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Only content that the user has permission to view will be returned.
+ *
+ * @tags Children
+ * @name GetSmartLinkDirectChildren
+ * @summary Get direct children of a Smart Link
+ * @request GET:/embeds/{id}/direct-children
+ * @secure
+ * @response `200` `{
+    results?: (ChildrenResponse)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested children are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the specified smart link or the smart link was not found.
+ */
     getSmartLinkDirectChildren: (
       id: number,
       query?: {
@@ -7197,14 +8035,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns descendants in the content tree for a given smart link by ID in top-to-bottom order (that is, the highest descendant is the first item in the response payload). The number of results is limited by the `limit` parameter and additional results (if available) will be available by calling this endpoint with the cursor in the response payload. There is also a `depth` parameter specifying depth of descendants to be fetched. The following types of content will be returned: - Database - Embed - Folder - Page - Whiteboard This endpoint returns minimal information about each descendant. To fetch more details, use a related endpoint based on the content type, such as: - [Get database by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-database/#api-databases-id-get) - [Get embed by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-smart-link/#api-embeds-id-get) - [Get folder by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-folder/#api-folders-id-get) - [Get page by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-page/#api-pages-id-get) - [Get whiteboard by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-whiteboard/#api-whiteboards-id-get). **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Permission to view the smart link and its corresponding space
-     *
-     * @tags Descendants
-     * @name GetSmartLinkDescendants
-     * @summary Get descendants of a smart link
-     * @request GET:/embeds/{id}/descendants
-     * @secure
-     */
+ * @description Returns descendants in the content tree for a given smart link by ID in top-to-bottom order (that is, the highest descendant is the first item in the response payload). The number of results is limited by the `limit` parameter and additional results (if available) will be available by calling this endpoint with the cursor in the response payload. There is also a `depth` parameter specifying depth of descendants to be fetched. The following types of content will be returned: - Database - Embed - Folder - Page - Whiteboard This endpoint returns minimal information about each descendant. To fetch more details, use a related endpoint based on the content type, such as: - [Get database by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-database/#api-databases-id-get) - [Get embed by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-smart-link/#api-embeds-id-get) - [Get folder by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-folder/#api-folders-id-get) - [Get page by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-page/#api-pages-id-get) - [Get whiteboard by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-whiteboard/#api-whiteboards-id-get). **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Permission to view the smart link and its corresponding space
+ *
+ * @tags Descendants
+ * @name GetSmartLinkDescendants
+ * @summary Get descendants of a smart link
+ * @request GET:/embeds/{id}/descendants
+ * @secure
+ * @response `200` `{
+    results?: (DescendantsResponse)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested descendants are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the specified smart link or the smart link was not found.
+ */
     getSmartLinkDescendants: (
       id: number,
       query?: {
@@ -7245,14 +8091,21 @@ export class Api<
       }),
 
     /**
-     * @description Returns all ancestors for a given Smart Link in the content tree by ID in top-to-bottom order (that is, the highest ancestor is the first item in the response payload). The number of results is limited by the `limit` parameter and additional results (if available) will be available by calling this endpoint with the ID of first ancestor in the response payload. This endpoint returns minimal information about each ancestor. To fetch more details, use a related endpoint, such as [Get Smart Link in the content tree by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-smart-link/#api-embeds-id-get). **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Permission to view the Smart Link in the content tree and its corresponding space
-     *
-     * @tags Ancestors
-     * @name GetSmartLinkAncestors
-     * @summary Get all ancestors of Smart Link in content tree
-     * @request GET:/embeds/{id}/ancestors
-     * @secure
-     */
+ * @description Returns all ancestors for a given Smart Link in the content tree by ID in top-to-bottom order (that is, the highest ancestor is the first item in the response payload). The number of results is limited by the `limit` parameter and additional results (if available) will be available by calling this endpoint with the ID of first ancestor in the response payload. This endpoint returns minimal information about each ancestor. To fetch more details, use a related endpoint, such as [Get Smart Link in the content tree by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-smart-link/#api-embeds-id-get). **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Permission to view the Smart Link in the content tree and its corresponding space
+ *
+ * @tags Ancestors
+ * @name GetSmartLinkAncestors
+ * @summary Get all ancestors of Smart Link in content tree
+ * @request GET:/embeds/{id}/ancestors
+ * @secure
+ * @response `200` `{
+    results?: (Ancestor)[],
+
+}` Returned if the requested ancestors are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the specified Smart Link in the content tree or the Smart Link was not found.
+ */
     getSmartLinkAncestors: (
       id: number,
       query?: {
@@ -7283,14 +8136,26 @@ export class Api<
   };
   folders = {
     /**
-     * @description Creates a folder in the space. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the corresponding space. Permission to create a folder in the space.
-     *
-     * @tags Folder
-     * @name CreateFolder
-     * @summary Create folder
-     * @request POST:/folders
-     * @secure
-     */
+ * @description Creates a folder in the space. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the corresponding space. Permission to create a folder in the space.
+ *
+ * @tags Folder
+ * @name CreateFolder
+ * @summary Create folder
+ * @request POST:/folders
+ * @secure
+ * @response `200` `(FolderSingle & {
+    _links?: {
+  \** Base url of the Confluence site. *\
+    base?: string,
+
+},
+
+})` Returned if the folder was successfully created in the content tree.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if: - The space does not exist - The user does not have permissions to view the space - The user does not have the needed permissions to create a folder in the provided space
+ * @response `413` `void` Returned if the request is too large in size (over 5 MB).
+ */
     createFolder: (
       data: {
         /** ID of the space. */
@@ -7320,14 +8185,25 @@ export class Api<
       }),
 
     /**
-     * @description Returns a specific folder. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the folder and its corresponding space.
-     *
-     * @tags Folder
-     * @name GetFolderById
-     * @summary Get folder by id
-     * @request GET:/folders/{id}
-     * @secure
-     */
+ * @description Returns a specific folder. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the folder and its corresponding space.
+ *
+ * @tags Folder
+ * @name GetFolderById
+ * @summary Get folder by id
+ * @request GET:/folders/{id}
+ * @secure
+ * @response `200` `(FolderSingle & {
+    _links?: {
+  \** Base url of the Confluence site. *\
+    base?: string,
+
+},
+
+})` Returned if the requested folder is returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the requested folder or the folder was not found.
+ */
     getFolderById: (
       id: number,
       query?: {
@@ -7383,6 +8259,10 @@ export class Api<
      * @summary Delete folder
      * @request DELETE:/folders/{id}
      * @secure
+     * @response `204` `void` Returned if the folder was successfully deleted.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if: - The provided folder does not exist - The user does not have permissions to view the folder - The user does not have the needed permissions to delete folder in the space
      */
     deleteFolder: (id: number, params: RequestParams = {}) =>
       this.request<void, void>({
@@ -7393,14 +8273,22 @@ export class Api<
       }),
 
     /**
-     * @description Retrieves Content Properties tied to a specified folder. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the folder.
-     *
-     * @tags Content Properties
-     * @name GetFolderContentProperties
-     * @summary Get content properties for folder
-     * @request GET:/folders/{id}/properties
-     * @secure
-     */
+ * @description Retrieves Content Properties tied to a specified folder. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the folder.
+ *
+ * @tags Content Properties
+ * @name GetFolderContentProperties
+ * @summary Get content properties for folder
+ * @request GET:/folders/{id}/properties
+ * @secure
+ * @response `200` `{
+    results?: (ContentProperty)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested content properties are successfully retrieved.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the specified folder or the folder was not found.
+ */
     getFolderContentProperties: (
       id: number,
       query?: {
@@ -7444,6 +8332,10 @@ export class Api<
      * @summary Create content property for folder
      * @request POST:/folders/{id}/properties
      * @secure
+     * @response `200` `ContentProperty` Returned if the content property was created successfully.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified folder or the folder was not found.
      */
     createFolderProperty: (
       id: number,
@@ -7468,6 +8360,10 @@ export class Api<
      * @summary Get content property for folder by id
      * @request GET:/folders/{folder-id}/properties/{property-id}
      * @secure
+     * @response `200` `ContentProperty` Returned if the requested content property is successfully retrieved.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified folder, the folder was not found, or the property was not found.
      */
     getFolderContentPropertiesById: (
       folderId: number,
@@ -7490,6 +8386,10 @@ export class Api<
      * @summary Update content property for folder by id
      * @request PUT:/folders/{folder-id}/properties/{property-id}
      * @secure
+     * @response `200` `ContentProperty` Returned if the content property was updated successfully.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified folder or the folder was not found.
      */
     updateFolderPropertyById: (
       folderId: number,
@@ -7515,6 +8415,10 @@ export class Api<
      * @summary Delete content property for folder by id
      * @request DELETE:/folders/{folder-id}/properties/{property-id}
      * @secure
+     * @response `204` `void` Returned if the content property was deleted successfully.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified folder or the folder was not found.
      */
     deleteFolderPropertyById: (
       folderId: number,
@@ -7536,6 +8440,10 @@ export class Api<
      * @summary Get permitted operations for a folder
      * @request GET:/folders/{id}/operations
      * @secure
+     * @response `200` `PermittedOperationsResponse` Returned if the requested operations are returned.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the requested folder or the folder was not found.
      */
     getFolderOperations: (id: number, params: RequestParams = {}) =>
       this.request<PermittedOperationsResponse, void>({
@@ -7547,14 +8455,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns all children for given folder id in the content tree. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. The following types of content will be returned: - Database - Embed - Folder - Page - Whiteboard This endpoint returns minimal information about each child. To fetch more details, use a related endpoint based on the content type, such as: - [Get database by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-database/#api-databases-id-get) - [Get embed by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-smart-link/#api-embeds-id-get) - [Get folder by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-folder/#api-folders-id-get) - [Get page by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-page/#api-pages-id-get) - [Get whiteboard by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-whiteboard/#api-whiteboards-id-get). **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Only content that the user has permission to view will be returned.
-     *
-     * @tags Children
-     * @name GetFolderDirectChildren
-     * @summary Get direct children of a folder
-     * @request GET:/folders/{id}/direct-children
-     * @secure
-     */
+ * @description Returns all children for given folder id in the content tree. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. The following types of content will be returned: - Database - Embed - Folder - Page - Whiteboard This endpoint returns minimal information about each child. To fetch more details, use a related endpoint based on the content type, such as: - [Get database by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-database/#api-databases-id-get) - [Get embed by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-smart-link/#api-embeds-id-get) - [Get folder by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-folder/#api-folders-id-get) - [Get page by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-page/#api-pages-id-get) - [Get whiteboard by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-whiteboard/#api-whiteboards-id-get). **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Only content that the user has permission to view will be returned.
+ *
+ * @tags Children
+ * @name GetFolderDirectChildren
+ * @summary Get direct children of a folder
+ * @request GET:/folders/{id}/direct-children
+ * @secure
+ * @response `200` `{
+    results?: (ChildrenResponse)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested children are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the specified folder or the folder was not found.
+ */
     getFolderDirectChildren: (
       id: number,
       query?: {
@@ -7589,14 +8505,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns descendants in the content tree for a given folder by ID in top-to-bottom order (that is, the highest descendant is the first item in the response payload). The number of results is limited by the `limit` parameter and additional results (if available) will be available by calling this endpoint with the cursor in the response payload. There is also a `depth` parameter specifying depth of descendants to be fetched. The following types of content will be returned: - Database - Embed - Folder - Page - Whiteboard This endpoint returns minimal information about each descendant. To fetch more details, use a related endpoint based on the content type, such as: - [Get database by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-database/#api-databases-id-get) - [Get embed by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-smart-link/#api-embeds-id-get) - [Get folder by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-folder/#api-folders-id-get) - [Get page by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-page/#api-pages-id-get) - [Get whiteboard by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-whiteboard/#api-whiteboards-id-get). **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Permission to view the  and its corresponding space
-     *
-     * @tags Descendants
-     * @name GetFolderDescendants
-     * @summary Get descendants of folder
-     * @request GET:/folders/{id}/descendants
-     * @secure
-     */
+ * @description Returns descendants in the content tree for a given folder by ID in top-to-bottom order (that is, the highest descendant is the first item in the response payload). The number of results is limited by the `limit` parameter and additional results (if available) will be available by calling this endpoint with the cursor in the response payload. There is also a `depth` parameter specifying depth of descendants to be fetched. The following types of content will be returned: - Database - Embed - Folder - Page - Whiteboard This endpoint returns minimal information about each descendant. To fetch more details, use a related endpoint based on the content type, such as: - [Get database by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-database/#api-databases-id-get) - [Get embed by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-smart-link/#api-embeds-id-get) - [Get folder by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-folder/#api-folders-id-get) - [Get page by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-page/#api-pages-id-get) - [Get whiteboard by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-whiteboard/#api-whiteboards-id-get). **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Permission to view the  and its corresponding space
+ *
+ * @tags Descendants
+ * @name GetFolderDescendants
+ * @summary Get descendants of folder
+ * @request GET:/folders/{id}/descendants
+ * @secure
+ * @response `200` `{
+    results?: (DescendantsResponse)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested descendants are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the specified folder or the folder was not found.
+ */
     getFolderDescendants: (
       id: number,
       query?: {
@@ -7637,14 +8561,21 @@ export class Api<
       }),
 
     /**
-     * @description Returns all ancestors for a given folder by ID in top-to-bottom order (that is, the highest ancestor is the first item in the response payload). The number of results is limited by the `limit` parameter and additional results (if available) will be available by calling this endpoint with the ID of first ancestor in the response payload. This endpoint returns minimal information about each ancestor. To fetch more details, use a related endpoint, such as [Get folder by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-smart-link/#api-folders-id-get). **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Permission to view the folder and its corresponding space
-     *
-     * @tags Ancestors
-     * @name GetFolderAncestors
-     * @summary Get all ancestors of folder
-     * @request GET:/folders/{id}/ancestors
-     * @secure
-     */
+ * @description Returns all ancestors for a given folder by ID in top-to-bottom order (that is, the highest ancestor is the first item in the response payload). The number of results is limited by the `limit` parameter and additional results (if available) will be available by calling this endpoint with the ID of first ancestor in the response payload. This endpoint returns minimal information about each ancestor. To fetch more details, use a related endpoint, such as [Get folder by id](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-smart-link/#api-folders-id-get). **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Permission to view the folder and its corresponding space
+ *
+ * @tags Ancestors
+ * @name GetFolderAncestors
+ * @summary Get all ancestors of folder
+ * @request GET:/folders/{id}/ancestors
+ * @secure
+ * @response `200` `{
+    results?: (Ancestor)[],
+
+}` Returned if the requested ancestors are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the specified folder or the folder was not found.
+ */
     getFolderAncestors: (
       id: number,
       query?: {
@@ -7675,14 +8606,21 @@ export class Api<
   };
   spaces = {
     /**
-     * @description Returns all spaces. The results will be sorted by id ascending. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Only spaces that the user has permission to view will be returned.
-     *
-     * @tags Space
-     * @name GetSpaces
-     * @summary Get spaces
-     * @request GET:/spaces
-     * @secure
-     */
+ * @description Returns all spaces. The results will be sorted by id ascending. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Only spaces that the user has permission to view will be returned.
+ *
+ * @tags Space
+ * @name GetSpaces
+ * @summary Get spaces
+ * @request GET:/spaces
+ * @secure
+ * @response `200` `{
+    results?: (SpaceBulk)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested spaces are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ */
     getSpaces: (
       query?: {
         /**
@@ -7743,14 +8681,26 @@ export class Api<
       }),
 
     /**
-     * @description Creates a Space as specified in the payload. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to create spaces.
-     *
-     * @tags Space, EAP
-     * @name CreateSpace
-     * @summary Create space
-     * @request POST:/spaces
-     * @secure
-     */
+ * @description Creates a Space as specified in the payload. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to create spaces.
+ *
+ * @tags Space, EAP
+ * @name CreateSpace
+ * @summary Create space
+ * @request POST:/spaces
+ * @secure
+ * @response `201` `(SpaceBulk & {
+    _links?: {
+  \** Base url of the Confluence site. *\
+    base?: string,
+
+},
+
+})` Returned if the requested space is created.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to create spaces.
+ * @response `413` `void` Returned if the request is too large in size (over 5 MB).
+ */
     createSpace: (
       data: {
         /** The name of the space to be created. */
@@ -7793,14 +8743,25 @@ export class Api<
       }),
 
     /**
-     * @description Returns a specific space. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the space.
-     *
-     * @tags Space
-     * @name GetSpaceById
-     * @summary Get space by id
-     * @request GET:/spaces/{id}
-     * @secure
-     */
+ * @description Returns a specific space. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the space.
+ *
+ * @tags Space
+ * @name GetSpaceById
+ * @summary Get space by id
+ * @request GET:/spaces/{id}
+ * @secure
+ * @response `200` `(SpaceSingle & {
+    _links?: {
+  \** Base url of the Confluence site. *\
+    base?: string,
+
+},
+
+})` Returned if the requested space is returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the requested space or the space was not found.
+ */
     getSpaceById: (
       id: number,
       query?: {
@@ -7867,14 +8828,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns all blog posts in a space. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission) and view the space. Only blog posts that the user has permission to view will be returned.
-     *
-     * @tags Blog Post
-     * @name GetBlogPostsInSpace
-     * @summary Get blog posts in space
-     * @request GET:/spaces/{id}/blogposts
-     * @secure
-     */
+ * @description Returns all blog posts in a space. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission) and view the space. Only blog posts that the user has permission to view will be returned.
+ *
+ * @tags Blog Post
+ * @name GetBlogPostsInSpace
+ * @summary Get blog posts in space
+ * @request GET:/spaces/{id}/blogposts
+ * @secure
+ * @response `200` `{
+    results?: (BlogPostBulk)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested blog posts are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the specified space or the space was not found.
+ */
     getBlogPostsInSpace: (
       id: number,
       query?: {
@@ -7915,14 +8884,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns the labels of specific space. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the space. Only labels that the user has permission to view will be returned.
-     *
-     * @tags Label
-     * @name GetSpaceLabels
-     * @summary Get labels for space
-     * @request GET:/spaces/{id}/labels
-     * @secure
-     */
+ * @description Returns the labels of specific space. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the space. Only labels that the user has permission to view will be returned.
+ *
+ * @tags Label
+ * @name GetSpaceLabels
+ * @summary Get labels for space
+ * @request GET:/spaces/{id}/labels
+ * @secure
+ * @response `200` `{
+    results?: (Label)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested labels are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the requested space or the space was not found.
+ */
     getSpaceLabels: (
       id: number,
       query?: {
@@ -7962,14 +8939,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns the labels of space content (pages, blogposts etc). The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the space. Only labels that the user has permission to view will be returned.
-     *
-     * @tags Label
-     * @name GetSpaceContentLabels
-     * @summary Get labels for space content
-     * @request GET:/spaces/{id}/content/labels
-     * @secure
-     */
+ * @description Returns the labels of space content (pages, blogposts etc). The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the space. Only labels that the user has permission to view will be returned.
+ *
+ * @tags Label
+ * @name GetSpaceContentLabels
+ * @summary Get labels for space content
+ * @request GET:/spaces/{id}/content/labels
+ * @secure
+ * @response `200` `{
+    results?: (Label)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested labels are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the requested space or the space was not found.
+ */
     getSpaceContentLabels: (
       id: number,
       query?: {
@@ -8009,14 +8994,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns all custom content for a given type within a given space. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the custom content and the corresponding space.
-     *
-     * @tags Custom Content
-     * @name GetCustomContentByTypeInSpace
-     * @summary Get custom content by type in space
-     * @request GET:/spaces/{id}/custom-content
-     * @secure
-     */
+ * @description Returns all custom content for a given type within a given space. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the custom content and the corresponding space.
+ *
+ * @tags Custom Content
+ * @name GetCustomContentByTypeInSpace
+ * @summary Get custom content by type in space
+ * @request GET:/spaces/{id}/custom-content
+ * @secure
+ * @response `200` `{
+    results?: (CustomContentBulk)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested custom content is returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the space is not found. Returned if the type of custom content is not found. Note, this is distinct from the type being present, but no instances of the type, which would be a 200 with empty results.
+ */
     getCustomContentByTypeInSpace: (
       id: number,
       query: {
@@ -8064,6 +9057,10 @@ export class Api<
      * @summary Get permitted operations for space
      * @request GET:/spaces/{id}/operations
      * @secure
+     * @response `200` `PermittedOperationsResponse` Returned if the requested operations are returned.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the space or the space was not found.
      */
     getSpaceOperations: (id: number, params: RequestParams = {}) =>
       this.request<PermittedOperationsResponse, void>({
@@ -8075,14 +9072,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns all pages in a space. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission) and 'View' permission for the space. Only pages that the user has permission to view will be returned.
-     *
-     * @tags Page
-     * @name GetPagesInSpace
-     * @summary Get pages in space
-     * @request GET:/spaces/{id}/pages
-     * @secure
-     */
+ * @description Returns all pages in a space. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission) and 'View' permission for the space. Only pages that the user has permission to view will be returned.
+ *
+ * @tags Page
+ * @name GetPagesInSpace
+ * @summary Get pages in space
+ * @request GET:/spaces/{id}/pages
+ * @secure
+ * @response `200` `{
+    results?: (PageBulk)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested pages are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the specified space or the space was not found.
+ */
     getPagesInSpace: (
       id: number,
       query?: {
@@ -8128,14 +9133,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns all properties for the given space. Space properties are a key-value storage associated with a space. The limit parameter specifies the maximum number of results returned in a single response. Use the `link` response header to paginate through additional results. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission) and 'View' permission for the space.
-     *
-     * @tags Space Properties
-     * @name GetSpaceProperties
-     * @summary Get space properties in space
-     * @request GET:/spaces/{space-id}/properties
-     * @secure
-     */
+ * @description Returns all properties for the given space. Space properties are a key-value storage associated with a space. The limit parameter specifies the maximum number of results returned in a single response. Use the `link` response header to paginate through additional results. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission) and 'View' permission for the space.
+ *
+ * @tags Space Properties
+ * @name GetSpaceProperties
+ * @summary Get space properties in space
+ * @request GET:/spaces/{space-id}/properties
+ * @secure
+ * @response `200` `{
+    results?: (SpaceProperty)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested space properties are returned. `results` may be empty if no results were found.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the specified space or the space was not found.
+ */
     getSpaceProperties: (
       spaceId: number,
       query?: {
@@ -8177,6 +9190,10 @@ export class Api<
      * @summary Create space property in space
      * @request POST:/spaces/{space-id}/properties
      * @secure
+     * @response `201` `SpaceProperty` Returned if the space property was created successfully.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified space or the space was not found.
      */
     createSpaceProperty: (
       spaceId: number,
@@ -8201,6 +9218,10 @@ export class Api<
      * @summary Get space property by id
      * @request GET:/spaces/{space-id}/properties/{property-id}
      * @secure
+     * @response `200` `SpaceProperty` Returned if the space property was retrieved.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified space or the space was not found.
      */
     getSpacePropertyById: (
       spaceId: number,
@@ -8223,6 +9244,10 @@ export class Api<
      * @summary Update space property by id
      * @request PUT:/spaces/{space-id}/properties/{property-id}
      * @secure
+     * @response `200` `SpaceProperty` Returned if the space property was updated successfully.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified space or the space was not found.
      */
     updateSpacePropertyById: (
       spaceId: number,
@@ -8248,6 +9273,10 @@ export class Api<
      * @summary Delete space property by id
      * @request DELETE:/spaces/{space-id}/properties/{property-id}
      * @secure
+     * @response `204` `void` Returned if the space property was deleted successfully.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified space or the space was not found.
      */
     deleteSpacePropertyById: (
       spaceId: number,
@@ -8262,14 +9291,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns space permission assignments for a specific space. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the space.
-     *
-     * @tags Space Permissions
-     * @name GetSpacePermissionsAssignments
-     * @summary Get space permissions assignments
-     * @request GET:/spaces/{id}/permissions
-     * @secure
-     */
+ * @description Returns space permission assignments for a specific space. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the space.
+ *
+ * @tags Space Permissions
+ * @name GetSpacePermissionsAssignments
+ * @summary Get space permissions assignments
+ * @request GET:/spaces/{id}/permissions
+ * @secure
+ * @response `200` `{
+    results?: (SpacePermissionAssignment)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested assignments are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the requested space permission assignments or the space was not found.
+ */
     getSpacePermissionsAssignments: (
       id: number,
       query?: {
@@ -8302,14 +9339,22 @@ export class Api<
       }),
 
     /**
-     * @description Retrieves the space role assignments. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the space.
-     *
-     * @tags Space Roles, EAP
-     * @name GetSpaceRoleAssignments
-     * @summary Get space role assignments
-     * @request GET:/spaces/{id}/role-assignments
-     * @secure
-     */
+ * @description Retrieves the space role assignments. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the space.
+ *
+ * @tags Space Roles, EAP
+ * @name GetSpaceRoleAssignments
+ * @summary Get space role assignments
+ * @request GET:/spaces/{id}/role-assignments
+ * @secure
+ * @response `200` `{
+    results?: (SpaceRoleAssignment)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested space role assignments are retrieved.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the space or the space was not found.
+ */
     getSpaceRoleAssignments: (
       id: number,
       query?: {
@@ -8350,14 +9395,23 @@ export class Api<
       }),
 
     /**
-     * @description Sets space role assignments as specified in the payload. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to manage roles in the space.
-     *
-     * @tags Space Roles, EAP
-     * @name SetSpaceRoleAssignments
-     * @summary Set space role assignments
-     * @request POST:/spaces/{id}/role-assignments
-     * @secure
-     */
+ * @description Sets space role assignments as specified in the payload. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to manage roles in the space.
+ *
+ * @tags Space Roles, EAP
+ * @name SetSpaceRoleAssignments
+ * @summary Set space role assignments
+ * @request POST:/spaces/{id}/role-assignments
+ * @secure
+ * @response `200` `{
+    results?: (SpaceRoleAssignment)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested update to space role assignments succeeds in its entirety.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to set roles in the space, or the space was not found.
+ * @response `413` `void` Returned if the request is too large in size (over 5 MB).
+ */
     setSpaceRoleAssignments: (
       id: number,
       data: {
@@ -8391,6 +9445,10 @@ export class Api<
      * @summary Get space default classification level
      * @request GET:/spaces/{id}/classification-level/default
      * @secure
+     * @response `200` `ClassificationLevel` Returned if the requested default classification level for a space is returned.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if: - Default classification level is not applied to the space - Site's edition does not have entitlement(s) for [data classification](https://support.atlassian.com/security-and-access-policies/docs/what-is-data-classification/) - The calling user does not have permission to view the specified space or the space was not found
      */
     getSpaceDefaultClassificationLevel: (
       id: number,
@@ -8412,6 +9470,10 @@ export class Api<
      * @summary Update space default classification level
      * @request PUT:/spaces/{id}/classification-level/default
      * @secure
+     * @response `204` `void` Returned if the default classification level was successfully updated.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if: - Site's edition does not have entitlement(s) for [data classification](https://support.atlassian.com/security-and-access-policies/docs/what-is-data-classification/) - The calling user does not have permission to view the specified space or the space was not found
      */
     putSpaceDefaultClassificationLevel: (
       id: number,
@@ -8437,6 +9499,10 @@ export class Api<
      * @summary Delete space default classification level
      * @request DELETE:/spaces/{id}/classification-level/default
      * @secure
+     * @response `204` `void` Returned if the default classification level was successfully deleted.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if: - Site's edition does not have entitlement(s) for [data classification](https://support.atlassian.com/security-and-access-policies/docs/what-is-data-classification/) - The calling user does not have permission to view the specified space or the space was not found
      */
     deleteSpaceDefaultClassificationLevel: (
       id: number,
@@ -8451,14 +9517,22 @@ export class Api<
   };
   spacePermissions = {
     /**
-     * @description Retrieves the available space permissions. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site.
-     *
-     * @tags Space Permissions, EAP
-     * @name GetAvailableSpacePermissions
-     * @summary Get available space permissions
-     * @request GET:/space-permissions
-     * @secure
-     */
+ * @description Retrieves the available space permissions. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site.
+ *
+ * @tags Space Permissions, EAP
+ * @name GetAvailableSpacePermissions
+ * @summary Get available space permissions
+ * @request GET:/space-permissions
+ * @secure
+ * @response `200` `{
+    results?: (SpacePermission)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested space permissions are retrieved.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the available space permissions.
+ */
     getAvailableSpacePermissions: (
       query?: {
         /** Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results. */
@@ -8491,14 +9565,22 @@ export class Api<
   };
   spaceRoles = {
     /**
-     * @description Retrieves the available space roles. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site; if requesting a certain space's roles, permission to view the space.
-     *
-     * @tags Space Roles, EAP
-     * @name GetAvailableSpaceRoles
-     * @summary Get available space roles
-     * @request GET:/space-roles
-     * @secure
-     */
+ * @description Retrieves the available space roles. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site; if requesting a certain space's roles, permission to view the space.
+ *
+ * @tags Space Roles, EAP
+ * @name GetAvailableSpaceRoles
+ * @summary Get available space roles
+ * @request GET:/space-roles
+ * @secure
+ * @response `200` `{
+    results?: (SpaceRole)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested space roles are retrieved.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the available space roles.
+ */
     getAvailableSpaceRoles: (
       query?: {
         /** The space ID for which to filter available space roles; if empty, return all available space roles for the tenant. */
@@ -8538,14 +9620,25 @@ export class Api<
       }),
 
     /**
-     * @description Retrieves the space role by ID. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site.
-     *
-     * @tags Space Roles, EAP
-     * @name GetSpaceRolesById
-     * @summary Get space role by ID
-     * @request GET:/space-roles/{id}
-     * @secure
-     */
+ * @description Retrieves the space role by ID. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site.
+ *
+ * @tags Space Roles, EAP
+ * @name GetSpaceRolesById
+ * @summary Get space role by ID
+ * @request GET:/space-roles/{id}
+ * @secure
+ * @response `200` `(SpaceRole & {
+    _links?: {
+  \** Base url of the Confluence site. *\
+    base?: string,
+
+},
+
+})` Returned if the requested space role is retrieved.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the space role.
+ */
     getSpaceRolesById: (id: number, params: RequestParams = {}) =>
       this.request<
         SpaceRole & {
@@ -8565,14 +9658,21 @@ export class Api<
   };
   footerComments = {
     /**
-     * @description Returns all footer comments. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the container and its corresponding space.
-     *
-     * @tags Comment
-     * @name GetFooterComments
-     * @summary Get footer comments
-     * @request GET:/footer-comments
-     * @secure
-     */
+ * @description Returns all footer comments. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the container and its corresponding space.
+ *
+ * @tags Comment
+ * @name GetFooterComments
+ * @summary Get footer comments
+ * @request GET:/footer-comments
+ * @secure
+ * @response `200` `{
+    results?: (FooterCommentModel)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested footer comments are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ */
     getFooterComments: (
       query?: {
         /** The content format type to be returned in the `body` field of the response. If available, the representation will be available under a response field of the same name under the `body` field. */
@@ -8608,14 +9708,25 @@ export class Api<
       }),
 
     /**
-     * @description Create a footer comment. The footer comment can be made against several locations: - at the top level (specifying pageId or blogPostId in the request body) - as a reply (specifying parentCommentId in the request body) - against an attachment (note: this is different than the comments added via the attachment properties page on the UI, which are referred to as version comments) - against a custom content **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page or blogpost and its corresponding space. Permission to create comments in the space.
-     *
-     * @tags Comment
-     * @name CreateFooterComment
-     * @summary Create footer comment
-     * @request POST:/footer-comments
-     * @secure
-     */
+ * @description Create a footer comment. The footer comment can be made against several locations: - at the top level (specifying pageId or blogPostId in the request body) - as a reply (specifying parentCommentId in the request body) - against an attachment (note: this is different than the comments added via the attachment properties page on the UI, which are referred to as version comments) - against a custom content **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page or blogpost and its corresponding space. Permission to create comments in the space.
+ *
+ * @tags Comment
+ * @name CreateFooterComment
+ * @summary Create footer comment
+ * @request POST:/footer-comments
+ * @secure
+ * @response `201` `(FooterCommentModel & {
+    _links?: {
+  \** Base url of the Confluence site. *\
+    base?: string,
+
+},
+
+})` Returned if the footer comment is created.
+ * @response `400` `void` Returned if an invalid request is provided
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if: - The page, blog post, parent comment, or attachment was not found - The calling user does not have permission to view the parent page/blog post - The user is forbidden from creating a comment tied to a resource they are allowed to view
+ */
     createFooterComment: (
       data: CreateFooterCommentModel,
       params: RequestParams = {},
@@ -8639,14 +9750,25 @@ export class Api<
       }),
 
     /**
-     * @description Retrieves a footer comment by id **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the container and its corresponding space.
-     *
-     * @tags Comment
-     * @name GetFooterCommentById
-     * @summary Get footer comment by id
-     * @request GET:/footer-comments/{comment-id}
-     * @secure
-     */
+ * @description Retrieves a footer comment by id **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the container and its corresponding space.
+ *
+ * @tags Comment
+ * @name GetFooterCommentById
+ * @summary Get footer comment by id
+ * @request GET:/footer-comments/{comment-id}
+ * @secure
+ * @response `200` `(FooterCommentModel & {
+    _links?: {
+  \** Base url of the Confluence site. *\
+    base?: string,
+
+},
+
+})` Returned if the footer comment is successfully retrieved.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the comment or the comment was not found.
+ */
     getFooterCommentById: (
       commentId: number,
       query?: {
@@ -8716,6 +9838,10 @@ export class Api<
      * @summary Update footer comment
      * @request PUT:/footer-comments/{comment-id}
      * @secure
+     * @response `200` `FooterCommentModel` Returned if the footer comment is updated successfully
+     * @response `400` `void` Returned if an invalid request is provided
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if: - The comment was not found - The calling user does not have permission to view the comment - The user is forbidden from updating a comment tied to a resource they are allowed to view
      */
     updateFooterComment: (
       commentId: number,
@@ -8745,6 +9871,10 @@ export class Api<
      * @summary Delete footer comment
      * @request DELETE:/footer-comments/{comment-id}
      * @secure
+     * @response `204` `void` Returned if the footer comment is deleted.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if: - The comment was not found - The calling user does not have permission to view the comment - The user is forbidden from deleting a comment tied to a resource they are allowed to view
      */
     deleteFooterComment: (commentId: number, params: RequestParams = {}) =>
       this.request<void, void>({
@@ -8755,14 +9885,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns the children footer comments of specific comment. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page and its corresponding space.
-     *
-     * @tags Comment
-     * @name GetFooterCommentChildren
-     * @summary Get children footer comments
-     * @request GET:/footer-comments/{id}/children
-     * @secure
-     */
+ * @description Returns the children footer comments of specific comment. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page and its corresponding space.
+ *
+ * @tags Comment
+ * @name GetFooterCommentChildren
+ * @summary Get children footer comments
+ * @request GET:/footer-comments/{id}/children
+ * @secure
+ * @response `200` `{
+    results?: (ChildrenCommentModel)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested footer comments are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the parent page/blog post or the page/blog post was not found.
+ */
     getFooterCommentChildren: (
       id: number,
       query?: {
@@ -8799,14 +9937,25 @@ export class Api<
       }),
 
     /**
-     * @description Returns the count of likes of specific footer comment. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page/blogpost and its corresponding space.
-     *
-     * @tags Like
-     * @name GetFooterLikeCount
-     * @summary Get like count for footer comment
-     * @request GET:/footer-comments/{id}/likes/count
-     * @secure
-     */
+ * @description Returns the count of likes of specific footer comment. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page/blogpost and its corresponding space.
+ *
+ * @tags Like
+ * @name GetFooterLikeCount
+ * @summary Get like count for footer comment
+ * @request GET:/footer-comments/{id}/likes/count
+ * @secure
+ * @response `200` `{
+  \**
+   * The count number
+   * @format int64
+   *\
+    count?: number,
+
+}` Returned if the requested count is returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the comment or the comment was not found.
+ */
     getFooterLikeCount: (id: number, params: RequestParams = {}) =>
       this.request<
         {
@@ -8826,14 +9975,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns the account IDs of likes of specific footer comment. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page/blogpost and its corresponding space.
-     *
-     * @tags Like
-     * @name GetFooterLikeUsers
-     * @summary Get account IDs of likes for footer comment
-     * @request GET:/footer-comments/{id}/likes/users
-     * @secure
-     */
+ * @description Returns the account IDs of likes of specific footer comment. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page/blogpost and its corresponding space.
+ *
+ * @tags Like
+ * @name GetFooterLikeUsers
+ * @summary Get account IDs of likes for footer comment
+ * @request GET:/footer-comments/{id}/likes/users
+ * @secure
+ * @response `200` `{
+    results?: (Like)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested account IDs are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the comment or the comment was not found.
+ */
     getFooterLikeUsers: (
       id: number,
       query?: {
@@ -8873,6 +10030,10 @@ export class Api<
      * @summary Get permitted operations for footer comment
      * @request GET:/footer-comments/{id}/operations
      * @secure
+     * @response `200` `PermittedOperationsResponse` Returned if the requested operations are returned.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the parent content of the requested footer comment or the footer comment was not found.
      */
     getFooterCommentOperations: (id: number, params: RequestParams = {}) =>
       this.request<PermittedOperationsResponse, void>({
@@ -8884,14 +10045,22 @@ export class Api<
       }),
 
     /**
-     * @description Retrieves the versions of the specified footer comment. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page or blog post and its corresponding space.
-     *
-     * @tags Version
-     * @name GetFooterCommentVersions
-     * @summary Get footer comment versions
-     * @request GET:/footer-comments/{id}/versions
-     * @secure
-     */
+ * @description Retrieves the versions of the specified footer comment. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page or blog post and its corresponding space.
+ *
+ * @tags Version
+ * @name GetFooterCommentVersions
+ * @summary Get footer comment versions
+ * @request GET:/footer-comments/{id}/versions
+ * @secure
+ * @response `200` `{
+    results?: (CommentVersion)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested footer comment versions are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the specified page or blog post, the footer comment was not found, or the version number does not exist.
+ */
     getFooterCommentVersions: (
       id: number,
       query?: {
@@ -8935,6 +10104,10 @@ export class Api<
      * @summary Get version details for footer comment version
      * @request GET:/footer-comments/{id}/versions/{version-number}
      * @secure
+     * @response `200` `DetailedVersion` Returned if the requested version details are successfully retrieved.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified page or blog post, the footer comment was not found, or the version number does not exist.
      */
     getFooterCommentVersionDetails: (
       id: number,
@@ -8951,14 +10124,21 @@ export class Api<
   };
   inlineComments = {
     /**
-     * @description Returns all inline comments. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page and its corresponding space.
-     *
-     * @tags Comment
-     * @name GetInlineComments
-     * @summary Get inline comments
-     * @request GET:/inline-comments
-     * @secure
-     */
+ * @description Returns all inline comments. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page and its corresponding space.
+ *
+ * @tags Comment
+ * @name GetInlineComments
+ * @summary Get inline comments
+ * @request GET:/inline-comments
+ * @secure
+ * @response `200` `{
+    results?: (InlineCommentModel)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested inline comments are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ */
     getInlineComments: (
       query?: {
         /** The content format type to be returned in the `body` field of the response. If available, the representation will be available under a response field of the same name under the `body` field. */
@@ -8994,14 +10174,25 @@ export class Api<
       }),
 
     /**
-     * @description Create an inline comment. This can be at the top level (specifying pageId or blogPostId in the request body) or as a reply (specifying parentCommentId in the request body). Note the inlineCommentProperties object in the request body is used to select the text the inline comment should be tied to. This is what determines the text highlighting when viewing a page in Confluence. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page or blogpost and its corresponding space. Permission to create comments in the space.
-     *
-     * @tags Comment
-     * @name CreateInlineComment
-     * @summary Create inline comment
-     * @request POST:/inline-comments
-     * @secure
-     */
+ * @description Create an inline comment. This can be at the top level (specifying pageId or blogPostId in the request body) or as a reply (specifying parentCommentId in the request body). Note the inlineCommentProperties object in the request body is used to select the text the inline comment should be tied to. This is what determines the text highlighting when viewing a page in Confluence. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page or blogpost and its corresponding space. Permission to create comments in the space.
+ *
+ * @tags Comment
+ * @name CreateInlineComment
+ * @summary Create inline comment
+ * @request POST:/inline-comments
+ * @secure
+ * @response `201` `(InlineCommentModel & {
+    _links?: {
+  \** Base url of the Confluence site. *\
+    base?: string,
+
+},
+
+})` Returned if the inline comment is created.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if: - The page/blog post was not found - The calling user does not have permission to view the parent page/blog post - The user is forbidden from creating a comment tied to a resource they are allowed to view
+ */
     createInlineComment: (
       data: CreateInlineCommentModel,
       params: RequestParams = {},
@@ -9025,14 +10216,25 @@ export class Api<
       }),
 
     /**
-     * @description Retrieves an inline comment by id **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page or blogpost and its corresponding space.
-     *
-     * @tags Comment
-     * @name GetInlineCommentById
-     * @summary Get inline comment by id
-     * @request GET:/inline-comments/{comment-id}
-     * @secure
-     */
+ * @description Retrieves an inline comment by id **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page or blogpost and its corresponding space.
+ *
+ * @tags Comment
+ * @name GetInlineCommentById
+ * @summary Get inline comment by id
+ * @request GET:/inline-comments/{comment-id}
+ * @secure
+ * @response `200` `(InlineCommentModel & {
+    _links?: {
+  \** Base url of the Confluence site. *\
+    base?: string,
+
+},
+
+})` Returned if the inline comment is successfully retrieved.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the comment or the comment was not found.
+ */
     getInlineCommentById: (
       commentId: number,
       query?: {
@@ -9095,14 +10297,25 @@ export class Api<
       }),
 
     /**
-     * @description Update an inline comment. This can be used to update the body text of a comment and/or to resolve the comment **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page or blogpost and its corresponding space. Permission to create comments in the space.
-     *
-     * @tags Comment
-     * @name UpdateInlineComment
-     * @summary Update inline comment
-     * @request PUT:/inline-comments/{comment-id}
-     * @secure
-     */
+ * @description Update an inline comment. This can be used to update the body text of a comment and/or to resolve the comment **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page or blogpost and its corresponding space. Permission to create comments in the space.
+ *
+ * @tags Comment
+ * @name UpdateInlineComment
+ * @summary Update inline comment
+ * @request PUT:/inline-comments/{comment-id}
+ * @secure
+ * @response `200` `(InlineCommentModel & {
+    _links?: {
+  \** Base url of the Confluence site. *\
+    base?: string,
+
+},
+
+})` Returned if the inline comment is updated successfully.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if: - The comment was not found - The calling user does not have permission to view the comment - The user is forbidden from updating a comment tied to a resource they are allowed to view
+ */
     updateInlineComment: (
       commentId: number,
       data: UpdateInlineCommentModel,
@@ -9134,6 +10347,10 @@ export class Api<
      * @summary Delete inline comment
      * @request DELETE:/inline-comments/{comment-id}
      * @secure
+     * @response `204` `void` Returned if the inline comment is deleted.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if: - The comment was not found - The calling user does not have permission to view the comment - The user is forbidden from deleting a comment tied to a resource they are allowed to view
      */
     deleteInlineComment: (commentId: number, params: RequestParams = {}) =>
       this.request<void, void>({
@@ -9144,14 +10361,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns the children inline comments of specific comment. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page and its corresponding space.
-     *
-     * @tags Comment
-     * @name GetInlineCommentChildren
-     * @summary Get children inline comments
-     * @request GET:/inline-comments/{id}/children
-     * @secure
-     */
+ * @description Returns the children inline comments of specific comment. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page and its corresponding space.
+ *
+ * @tags Comment
+ * @name GetInlineCommentChildren
+ * @summary Get children inline comments
+ * @request GET:/inline-comments/{id}/children
+ * @secure
+ * @response `200` `{
+    results?: (InlineCommentChildrenModel)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested footer comments are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the parent page/blog post or the page/blog post was not found.
+ */
     getInlineCommentChildren: (
       id: number,
       query?: {
@@ -9188,14 +10413,25 @@ export class Api<
       }),
 
     /**
-     * @description Returns the count of likes of specific inline comment. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page/blogpost and its corresponding space.
-     *
-     * @tags Like
-     * @name GetInlineLikeCount
-     * @summary Get like count for inline comment
-     * @request GET:/inline-comments/{id}/likes/count
-     * @secure
-     */
+ * @description Returns the count of likes of specific inline comment. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page/blogpost and its corresponding space.
+ *
+ * @tags Like
+ * @name GetInlineLikeCount
+ * @summary Get like count for inline comment
+ * @request GET:/inline-comments/{id}/likes/count
+ * @secure
+ * @response `200` `{
+  \**
+   * The count number
+   * @format int64
+   *\
+    count?: number,
+
+}` Returned if the requested count is returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the comment or the comment was not found.
+ */
     getInlineLikeCount: (id: number, params: RequestParams = {}) =>
       this.request<
         {
@@ -9215,14 +10451,22 @@ export class Api<
       }),
 
     /**
-     * @description Returns the account IDs of likes of specific inline comment. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page/blogpost and its corresponding space.
-     *
-     * @tags Like
-     * @name GetInlineLikeUsers
-     * @summary Get account IDs of likes for inline comment
-     * @request GET:/inline-comments/{id}/likes/users
-     * @secure
-     */
+ * @description Returns the account IDs of likes of specific inline comment. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page/blogpost and its corresponding space.
+ *
+ * @tags Like
+ * @name GetInlineLikeUsers
+ * @summary Get account IDs of likes for inline comment
+ * @request GET:/inline-comments/{id}/likes/users
+ * @secure
+ * @response `200` `{
+    results?: (Like)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested account IDs are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the comment or the comment was not found.
+ */
     getInlineLikeUsers: (
       id: number,
       query?: {
@@ -9262,6 +10506,10 @@ export class Api<
      * @summary Get permitted operations for inline comment
      * @request GET:/inline-comments/{id}/operations
      * @secure
+     * @response `200` `PermittedOperationsResponse` Returned if the requested operations are returned.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the parent content of the requested inline comment or the inline comment was not found.
      */
     getInlineCommentOperations: (id: number, params: RequestParams = {}) =>
       this.request<PermittedOperationsResponse, void>({
@@ -9273,14 +10521,22 @@ export class Api<
       }),
 
     /**
-     * @description Retrieves the versions of the specified inline comment. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page or blog post and its corresponding space.
-     *
-     * @tags Version
-     * @name GetInlineCommentVersions
-     * @summary Get inline comment versions
-     * @request GET:/inline-comments/{id}/versions
-     * @secure
-     */
+ * @description Retrieves the versions of the specified inline comment. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page or blog post and its corresponding space.
+ *
+ * @tags Version
+ * @name GetInlineCommentVersions
+ * @summary Get inline comment versions
+ * @request GET:/inline-comments/{id}/versions
+ * @secure
+ * @response `200` `{
+    results?: (CommentVersion)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested inline comment versions are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the specified page or blog post, the inline comment was not found, or the version number does not exist.
+ */
     getInlineCommentVersions: (
       id: number,
       query?: {
@@ -9324,6 +10580,10 @@ export class Api<
      * @summary Get version details for inline comment version
      * @request GET:/inline-comments/{id}/versions/{version-number}
      * @secure
+     * @response `200` `DetailedVersion` Returned if the requested version details are successfully retrieved.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified page or blog post, the inline comment was not found, or the version number does not exist.
      */
     getInlineCommentVersionDetails: (
       id: number,
@@ -9340,14 +10600,22 @@ export class Api<
   };
   comments = {
     /**
-     * @description Retrieves Content Properties attached to a specified comment. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the comment.
-     *
-     * @tags Content Properties
-     * @name GetCommentContentProperties
-     * @summary Get content properties for comment
-     * @request GET:/comments/{comment-id}/properties
-     * @secure
-     */
+ * @description Retrieves Content Properties attached to a specified comment. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the comment.
+ *
+ * @tags Content Properties
+ * @name GetCommentContentProperties
+ * @summary Get content properties for comment
+ * @request GET:/comments/{comment-id}/properties
+ * @secure
+ * @response `200` `{
+    results?: (ContentProperty)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested content properties are successfully retrieved.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to view the specified comment or the comment was not found.
+ */
     getCommentContentProperties: (
       commentId: number,
       query?: {
@@ -9391,6 +10659,10 @@ export class Api<
      * @summary Create content property for comment
      * @request POST:/comments/{comment-id}/properties
      * @secure
+     * @response `200` `ContentProperty` Returned if the content property was created successfully.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified page or the page was not found.
      */
     createCommentProperty: (
       commentId: number,
@@ -9415,6 +10687,10 @@ export class Api<
      * @summary Get content property for comment by id
      * @request GET:/comments/{comment-id}/properties/{property-id}
      * @secure
+     * @response `200` `ContentProperty` Returned if the requested content property is successfully retrieved.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified comment, the comment was not found, or the property was not found.
      */
     getCommentContentPropertiesById: (
       commentId: number,
@@ -9437,6 +10713,10 @@ export class Api<
      * @summary Update content property for comment by id
      * @request PUT:/comments/{comment-id}/properties/{property-id}
      * @secure
+     * @response `200` `ContentProperty` Returned if the content property was updated successfully.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified comment or the comment was not found.
      */
     updateCommentPropertyById: (
       commentId: number,
@@ -9462,6 +10742,10 @@ export class Api<
      * @summary Delete content property for comment by id
      * @request DELETE:/comments/{comment-id}/properties/{property-id}
      * @secure
+     * @response `204` `void` Returned if the content property was deleted successfully.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the specified comment or the comment was not found.
      */
     deleteCommentPropertyById: (
       commentId: number,
@@ -9477,14 +10761,21 @@ export class Api<
   };
   tasks = {
     /**
-     * @description Returns all tasks. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Only tasks that the user has permission to view will be returned.
-     *
-     * @tags Task
-     * @name GetTasks
-     * @summary Get tasks
-     * @request GET:/tasks
-     * @secure
-     */
+ * @description Returns all tasks. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). Only tasks that the user has permission to view will be returned.
+ *
+ * @tags Task
+ * @name GetTasks
+ * @summary Get tasks
+ * @request GET:/tasks
+ * @secure
+ * @response `200` `{
+    results?: (Task)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested tasks are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ */
     getTasks: (
       query?: {
         /** The content format types to be returned in the `body` field of the response. If available, the representation will be available under a response field of the same name under the `body` field. */
@@ -9594,6 +10885,10 @@ export class Api<
      * @summary Get task by id
      * @request GET:/tasks/{id}
      * @secure
+     * @response `200` `Task` Returned if the requested task is returned.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to view the requested task or the task was not found.
      */
     getTaskById: (
       id: number,
@@ -9620,6 +10915,10 @@ export class Api<
      * @summary Update task
      * @request PUT:/tasks/{id}
      * @secure
+     * @response `200` `Task` Returned if the requested task is updated.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if: - The provided task does not exist - The user does not have permissions to view the task - The user does not have the needed permissions to update the containing page or blog post in the corresponding space
      */
     updateTask: (
       id: number,
@@ -9681,14 +10980,21 @@ export class Api<
   };
   usersBulk = {
     /**
-     * @description Returns user details for the ids provided in the request body. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). The user must be able to view user profiles in the Confluence site.
-     *
-     * @tags User
-     * @name CreateBulkUserLookup
-     * @summary Create bulk user lookup using ids
-     * @request POST:/users-bulk
-     * @secure
-     */
+ * @description Returns user details for the ids provided in the request body. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission). The user must be able to view user profiles in the Confluence site.
+ *
+ * @tags User
+ * @name CreateBulkUserLookup
+ * @summary Create bulk user lookup using ids
+ * @request POST:/users-bulk
+ * @secure
+ * @response `200` `{
+    results?: (User)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the user info is returned for the account IDs. `results` may be empty if no account IDs were found.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `404` `void` Returned if the calling user does not have permission to use Confluence or view user profiles.
+ */
     createBulkUserLookup: (
       data: {
         /**
@@ -9717,14 +11023,25 @@ export class Api<
   };
   user = {
     /**
-     * @description Returns the list of emails from the input list that do not have access to site. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission).
-     *
-     * @tags User
-     * @name CheckAccessByEmail
-     * @summary Check site access for a list of emails
-     * @request POST:/user/access/check-access-by-email
-     * @secure
-     */
+ * @description Returns the list of emails from the input list that do not have access to site. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can use' global permission).
+ *
+ * @tags User
+ * @name CheckAccessByEmail
+ * @summary Check site access for a list of emails
+ * @request POST:/user/access/check-access-by-email
+ * @secure
+ * @response `200` `{
+  \** List of emails that do not have access to site. *\
+    emailsWithoutAccess?: (string)[],
+  \** List of invalid emails provided in the request. *\
+    invalidEmails?: (string)[],
+
+}` Returns object with list of emails without access to site.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ * @response `404` `void` Returned if the calling user does not have permission to check access for emails on site.
+ * @response `503` `void` Returned if API is disabled on site
+ */
     checkAccessByEmail: (
       data: {
         /**
@@ -9761,6 +11078,11 @@ export class Api<
      * @summary Invite a list of emails to the site
      * @request POST:/user/access/invite-by-email
      * @secure
+     * @response `200` `void` Returns object with list of emails without access to site.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if the calling user does not have permission to check access for emails on site.
+     * @response `503` `void` Returned if API is disabled on site
      */
     inviteByEmail: (
       data: {
@@ -9790,6 +11112,9 @@ export class Api<
      * @summary Get data policy metadata for the workspace
      * @request GET:/data-policies/metadata
      * @secure
+     * @response `200` `DataPolicyMetadata` Returned if the request is successful.
+     * @response `400` `void` Returned if the request is not valid.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing.
      */
     getDataPolicyMetadata: (params: RequestParams = {}) =>
       this.request<DataPolicyMetadata, void>({
@@ -9801,14 +11126,21 @@ export class Api<
       }),
 
     /**
-     * @description Returns all spaces. The results will be sorted by id ascending. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Only apps can make this request. Permission to access the Confluence site ('Can use' global permission). Only spaces that the app has permission to view will be returned.
-     *
-     * @tags Data Policies
-     * @name GetDataPolicySpaces
-     * @summary Get spaces with data policies
-     * @request GET:/data-policies/spaces
-     * @secure
-     */
+ * @description Returns all spaces. The results will be sorted by id ascending. The number of results is limited by the `limit` parameter and additional results (if available) will be available through the `next` URL present in the `Link` response header. **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Only apps can make this request. Permission to access the Confluence site ('Can use' global permission). Only spaces that the app has permission to view will be returned.
+ *
+ * @tags Data Policies
+ * @name GetDataPolicySpaces
+ * @summary Get spaces with data policies
+ * @request GET:/data-policies/spaces
+ * @secure
+ * @response `200` `{
+    results?: (DataPolicySpace)[],
+    _links?: MultiEntityLinks,
+
+}` Returned if the requested spaces are returned.
+ * @response `400` `void` Returned if an invalid request is provided.
+ * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+ */
     getDataPolicySpaces: (
       query?: {
         /**
@@ -9860,6 +11192,10 @@ export class Api<
      * @summary Get list of classification levels
      * @request GET:/classification-levels
      * @secure
+     * @response `200` `(ClassificationLevel)[]` Returned if classifications levels are returned.
+     * @response `400` `void` Returned if an invalid request is provided.
+     * @response `401` `void` Returned if the authentication credentials are incorrect or missing from the request.
+     * @response `404` `void` Returned if: - Classification levels do not exist - Site's edition does not have entitlement(s) for [data classification](https://support.atlassian.com/security-and-access-policies/docs/what-is-data-classification/) - The calling user does not have permissions to access the Confluence site
      */
     getClassificationLevels: (params: RequestParams = {}) =>
       this.request<ClassificationLevel[], void>({
@@ -9879,6 +11215,11 @@ export class Api<
      * @summary Create or update a Forge app property.
      * @request PUT:/app/properties/{propertyKey}
      * @secure
+     * @response `200` `void` Property updated.
+     * @response `201` `void` Property created.
+     * @response `400` `void` Property key longer than 127 characters, or request made with invalid JSON.
+     * @response `401` `void` The request did not originate from the Forge app.
+     * @response `403` `void` Returned when the request is forbidden due to one of the following: - The request attempts impersonation. Only requests made using `asApp()` are allowed. - The Forge app is not installed.
      */
     putForgeAppProperty: (
       propertyKey: string,
@@ -9902,6 +11243,10 @@ export class Api<
      * @summary Deletes a Forge app property.
      * @request DELETE:/app/properties/{propertyKey}
      * @secure
+     * @response `204` `void` Property deleted.
+     * @response `400` `void` Property key longer than 127 characters
+     * @response `401` `void` The request did not originate from the Forge app.
+     * @response `403` `void` Returned when the request is forbidden due to one of the following: - The request attempts impersonation. Only requests made using `asApp()` are allowed. - The Forge app is not installed.
      */
     deleteForgeAppProperty: (propertyKey: string, params: RequestParams = {}) =>
       this.request<void, void>({
