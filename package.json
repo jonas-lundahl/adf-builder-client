@@ -6,11 +6,13 @@
   "author": "",
   "type": "module",
   "scripts": {
-    "start": "node --env-file=.env --experimental-strip-types src/script.ts"
+    "start": "node --env-file=.env --experimental-strip-types src/script.ts",
+    "generate": "node --env-file=.env generate.ts"
   },
   "devDependencies": {
     "@types/node": "^24.1.0",
     "prettier": "^3.6.2",
+    "swagger-typescript-api": "^13.2.7",
     "typescript": "^5.9.2"
   },
   "dependencies": {
